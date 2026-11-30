@@ -177,7 +177,7 @@ Le mandat aide à transformer une demande en chantier. Il ne crée pas la demand
 
 Kairn paie la publicité, des particuliers demandent à être rappelés pour une pompe à chaleur, et chaque contact est envoyé à **vous seul**. Le contact pompe à chaleur coûte **28 € HT**, à partir de 50 contacts, sans engagement ni abonnement. Un doublon ou un contact hors de votre zone est remplacé après vérification. Kairn ne promet pas de chantiers : votre taux de signature dépend de votre rappel, de votre visite et de votre offre, mandat compris.
 
-Voyez [l'offre de leads pompe à chaleur](/leads-pompe-a-chaleur), calculez votre [coût par chantier signé](/calculateur-cout-par-chantier), comparez les [autres canaux pour trouver des clients en pompe à chaleur](/blog/trouver-des-clients-pompe-a-chaleur), ou [commandez vos premiers contacts](/commander).
+Voyez [l'offre de leads pompe à chaleur](/leads-pompe-a-chaleur), calculez votre [coût par chantier signé](/calculateur-cout-par-chantier), regardez le [prix d'un lead pompe à chaleur en 2026 et ce qu'il comprend](/blog/prix-lead-pompe-a-chaleur-isolation-photovoltaique-2026), comparez les [autres canaux pour trouver des clients en pompe à chaleur](/blog/trouver-des-clients-pompe-a-chaleur), ou [commandez vos premiers contacts](/commander).
 
 ## À retenir
 

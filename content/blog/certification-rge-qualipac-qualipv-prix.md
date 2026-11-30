@@ -191,7 +191,7 @@ Le label se rentabilise s'il fait signer. Voici où il pèse.
 - le logo et le lien vers l'annuaire France Rénov' sur votre fiche Google et votre site ;
 - une phrase au premier appel : « Nous sommes QualiPAC, vous pourrez donc demander MaPrimeRénov' et la prime CEE ; je vous explique les conditions à la visite. »
 
-**5. Le RGE ne fait pas venir les clients.** C'est une condition, pas un canal. Être listé ne remplit pas l'agenda : il faut encore des propriétaires qui demandent un devis. Pour comparer vos sources de contacts, calculez votre coût par chantier signé avec le [calculateur gratuit](/calculateur-cout-par-chantier).
+**5. Le RGE ne fait pas venir les clients.** C'est une condition, pas un canal. Être listé ne remplit pas l'agenda : il faut encore des propriétaires qui demandent un devis. Pour comparer vos sources de contacts, calculez votre coût par chantier signé avec le [calculateur gratuit](/calculateur-cout-par-chantier). Pour savoir ce que coûte un contact selon la thématique, voyez le [prix d'un lead pompe à chaleur, ITE et photovoltaïque en 2026](/blog/prix-lead-pompe-a-chaleur-isolation-photovoltaique-2026).
 
 ## Une fois certifié : trouver les chantiers
 
