@@ -266,68 +266,69 @@ export function Nav({ light = false, shop = false }) {
   );
 }
 
+// Pied de page refait le 01/12/2026 (Ugo : « c'est pas logique de faire le footer comme ca ») : la colonne Leads
+// (13 liens, « Leads » répété, sur deux lignes) est coupée en deux groupes aux libellés courts ; Agence et Services
+// réunis ; contact sous la marque ; liens légaux dans la barre du bas.
+const footLeads = (groupes) => PRETES.filter((t) => !t.parent && groupes.includes(t.groupe)).map((t) => ({ to: `/${t.slug}`, t: t.court }));
+const FOOT_RENO = footLeads(['renovation']);
+const FOOT_AUTRES = footLeads(['finance', 'services']);
+
 export function Footer() {
   return (
     <footer className="footer">
       <div className="wrap">
         <div className="footer-grid">
-          <div>
+          <div className="footer-brand">
             <Link to="/" className="brand"><KairnLogo /><span className="brand-word">Kairn</span></Link>
-            <p style={{ marginTop: 12, maxWidth: '34ch', fontSize: 15, color: 'var(--muted)' }}>
-              Agence de génération de leads : leads exclusifs payés au contact, ou campagnes Meta pilotées. Landing pages et CRM en complément.
-            </p>
+            <p>Agence de génération de leads : leads exclusifs payés au contact, ou campagnes Meta pilotées. Landing pages et CRM en complément.</p>
+            <ul className="footer-actions">
+              <li><a href="#reserver">Réserver un appel</a></li>
+              {WHATSAPP_NUMBER && (
+                <li><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+              )}
+            </ul>
+          </div>
+          <div>
+            <h3>Leads rénovation</h3>
+            <ul>
+              {FOOT_RENO.map((x) => <li key={x.to}><Link to={x.to}>{x.t}</Link></li>)}
+            </ul>
+          </div>
+          <div>
+            <h3>Leads assurance, crédit et services</h3>
+            <ul>
+              {FOOT_AUTRES.map((x) => <li key={x.to}><Link to={x.to}>{x.t}</Link></li>)}
+              <li><Link to="/leads" className="footer-more">Toutes les thématiques</Link></li>
+            </ul>
           </div>
           <div>
             <h3>Agence</h3>
             <ul>
-              <li><Link to="/#systeme">Le système</Link></li>
-              <li><Link to="/#methode">Méthode</Link></li>
+              <li><Link to="/generation-de-leads">Génération de leads</Link></li>
+              <li><Link to="/plateforme">Plateforme client</Link></li>
               <li><Link to="/realisations">Réalisations</Link></li>
+              <li><Link to="/#methode">Méthode</Link></li>
+              <li><Link to="/calculateur-cout-par-chantier">Calculateur gratuit</Link></li>
               <li><Link to="/agence-bordeaux">Agence à Bordeaux</Link></li>
             </ul>
           </div>
           <div>
-            <h3>Leads</h3>
-            <ul>
-              {LEADS.map((x) => <li key={x.to}><Link to={x.to}>{x.t}</Link></li>)}
-              <li><Link to="/leads">Toutes les thématiques</Link></li>
-              <li><Link to="/calculateur-cout-par-chantier">Calculateur de coût par chantier</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h3>Services</h3>
-            <ul>
-              <li><Link to="/generation-de-leads">Génération de leads</Link></li>
-              <li><Link to="/plateforme">Plateforme client</Link></li>
-            </ul>
             {/* Création web au second plan (Ugo, 09/11/2026 : « la création web c'est un second plan »). */}
-            <h3 className="footer-sub">En complément</h3>
+            <h3>En complément</h3>
             <ul>
-              <li><Link to="/creation-site-internet">Création de site internet</Link></li>
-              <li><Link to="/creation-landing-page">Création de landing page</Link></li>
+              <li><Link to="/creation-site-internet">Site internet</Link></li>
+              <li><Link to="/creation-landing-page">Landing page</Link></li>
               <li><Link to="/crm-sur-mesure">CRM sur mesure</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h3>Contact</h3>
-            <ul>
-              {WHATSAPP_NUMBER && (
-                <li><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-              )}
-              <li><a href="#reserver">Réserver un appel</a></li>
-            </ul>
-          </div>
-          <div>
-            <h3>Légal</h3>
-            <ul>
-              <li><Link to="/mentions-legales">Mentions légales</Link></li>
-              <li><Link to="/confidentialite">Confidentialité</Link></li>
-              <li><Link to="/cgv">CGV</Link></li>
             </ul>
           </div>
         </div>
         <div className="footer-base">
-          <span>© {new Date().getFullYear()} Kairn</span>
+          <span className="footer-legal">
+            © {new Date().getFullYear()} Kairn
+            <Link to="/mentions-legales">Mentions légales</Link>
+            <Link to="/confidentialite">Confidentialité</Link>
+            <Link to="/cgv">CGV</Link>
+          </span>
           <span className="footer-contact"><PhoneReveal className="footer-tel" label="Afficher le téléphone" /> · <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></span>
         </div>
       </div>
