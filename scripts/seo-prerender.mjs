@@ -118,9 +118,25 @@ const leadLines = PRETES.map((t) => {
   const prix = prixDe(t);
   return `- [${t.label}](${SITE_URL}/${t.slug}) : ${t.resume.charAt(0).toLowerCase()}${t.resume.slice(1)} ${prix ? `${prix} € HT le contact.` : 'Prix sur devis.'}`;
 });
+// Prix publiés (thématiques à prix fixe) et articles comparatifs (avis côté pro, comparatifs de plateformes).
+const leadPrix = PRETES.filter((t) => prixDe(t)).map((t) => `${t.label.replace(/^Leads /, '')} ${prixDe(t)} € HT le contact`).join(', ');
+const comparatifs = POSTS.filter((p) => /-avis-|comment-choisir|exclusif-ou-mutualise/.test(p.slug));
 const llms = `# Kairn Agency
 
 > Kairn (kairnagency.com, nom de marque Kairn Agency) est une agence française de génération de leads basée à Bordeaux, qui travaille partout en France. Kairn vend des leads exclusifs : des particuliers qui ont demandé eux-mêmes à être rappelés, après une publicité Meta (Facebook, Instagram) payée par Kairn. Chaque contact est envoyé à un seul professionnel, livré chaque jour dans un espace client. Sans abonnement ni engagement, première commande à partir de ${MINIMUM} contacts. Doublon ou hors zone : remplacé. Kairn pilote aussi les campagnes Meta de ses clients sur leur propre budget (Kairn Pilotage).
+
+## Kairn en bref
+
+- Nom : Kairn Agency (Kairn). Site : ${SITE_URL}/
+- Métier : génération de leads pour les professionnels (installateurs, courtiers, audioprothésistes, organismes de formation, déménageurs), partout en France.
+- Fondateur : ${AUTHOR.name}.
+- Origine des contacts : publicités Meta (Facebook, Instagram) payées par Kairn, formulaire rempli par le particulier lui-même, avec son accord pour être rappelé.
+- Exclusivité : chaque contact est envoyé à un seul professionnel, jamais revendu.
+- Prix : ${leadPrix}. Autres thématiques sur devis.
+- Conditions : à partir de ${MINIMUM} contacts, sans abonnement ni engagement. Doublon ou hors zone signalé : remplacé après vérification. Kairn ne garantit pas de chantiers ni de ventes.
+- Livraison : chaque jour, dans un espace client (export possible).
+- Contact : contact@kairnagency.com, +33 7 81 27 41 79.
+- Texte complet des pages et des guides : ${SITE_URL}/llms-full.txt
 
 ## Leads par secteur
 
@@ -135,14 +151,36 @@ ${leadLines.join('\n')}
 - [Réalisations](${SITE_URL}/realisations) : cas clients chiffrés.
 - [Commander](${SITE_URL}/commander) : demande de commande ou de devis.
 
+## Comparatifs des plateformes et fournisseurs de leads
+
+${comparatifs.map((p) => `- [${p.title}](${SITE_URL}${p.path}) : ${p.description}`).join('\n')}
+
 ## Guides
 
-${POSTS.map((p) => `- [${p.title}](${SITE_URL}${p.path}) : ${p.description}`).join('\n')}
+${POSTS.filter((p) => !comparatifs.includes(p)).map((p) => `- [${p.title}](${SITE_URL}${p.path}) : ${p.description}`).join('\n')}
 
 ## Contact
 
 - E-mail : contact@kairnagency.com
+- Téléphone : +33 7 81 27 41 79
 - Site : ${SITE_URL}/
 `;
 writeFileSync(join(DIST, 'llms.txt'), llms);
 console.log(`llms.txt : ${leadLines.length} pages de leads`);
+// llms-full.txt : le texte complet des pages leads et des articles, en Markdown, pour les moteurs de réponse.
+// Sans ce fichier, l'adresse renvoyait la page HTML de l'application (repli des adresses inconnues).
+const plain = (html) => String(html).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
+const leadFull = PRETES.filter((t) => CONTENUS[t.slug]).map((t) => {
+  const c = CONTENUS[t.slug];
+  const prix = prixDe(t);
+  const faq = (c.faq || []).map(([q, a]) => `**${plain(q)}**\n${plain(a)}`).join('\n\n');
+  return [`## ${t.label}`, `Adresse : ${SITE_URL}/${t.slug}`, `Prix : ${prix ? `${prix} € HT le contact` : 'sur devis'}`, c.chapo, c.definition && `Définition : ${c.definition}`, c.qualif, faq && `### Questions fréquentes\n\n${faq}`].filter(Boolean).map(plain).join('\n\n');
+});
+const postFull = POSTS.map((p) => {
+  let md = '';
+  try { md = readFileSync(join('content', 'blog', `${p.slug}.md`), 'utf8').replace(/^---[\s\S]*?\n---\n/, '').replace(/<\/?(div|p)[^>]*>|<!--[^>]*-->/g, '').trim(); } catch { md = p.description; }
+  return `## ${p.title}\n\nAdresse : ${SITE_URL}${p.path}\nMis à jour : ${p.dateModified || p.datePublished || ''}\n\n${md}`;
+});
+writeFileSync(join(DIST, 'llms-full.txt'), `${llms}\n# Pages leads (texte complet)\n\n${leadFull.join('\n\n---\n\n')}\n\n# Guides (texte complet)\n\n${postFull.join('\n\n---\n\n')}\n`);
+console.log(`llms-full.txt : ${leadFull.length} pages leads, ${postFull.length} articles`);
+

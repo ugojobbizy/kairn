@@ -174,7 +174,10 @@ const ORGANIZATION = {
   address: { '@type': 'PostalAddress', addressLocality: 'Bordeaux', addressRegion: 'Nouvelle-Aquitaine', addressCountry: 'FR' },
   areaServed: { '@type': 'Country', name: 'France' },
   description: PAGES['/'].description,
-  knowsAbout: ['Génération de leads', 'Leads exclusifs', 'Leads pompe à chaleur', 'Leads isolation thermique par l’extérieur', 'Leads photovoltaïque', 'Meta Ads', 'Création de landing pages', 'CRM sur mesure', 'Tracking serveur'],
+  // Fondateur relié à l'auteur du blog (même @id) : les IA rattachent la personne, ses articles et l'entreprise.
+  founder: { '@type': 'Person', '@id': `${SITE_URL}${BLOG_PATH}#auteur`, name: AUTHOR.name },
+  // Toutes les thématiques du catalogue, tirées des pages leads (une seule source).
+  knowsAbout: ['Génération de leads', 'Leads exclusifs', ...PRETES.map((t) => t.label), 'Meta Ads', 'Création de landing pages', 'CRM sur mesure', 'Tracking serveur'],
   hasMap: GOOGLE_PROFILE,
   sameAs: PROFILS,
 };
