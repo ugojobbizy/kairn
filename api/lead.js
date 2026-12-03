@@ -3,9 +3,16 @@
 // étape 1 = numéro seul, étape 2 = prénom, société, e-mail, étape 3 = créneau.
 // Chaque appel complète la même ligne (id tiré au hasard par le navigateur) dans la table leads_site
 // de la base Supabase « kairn », via la fonction SQL site_lead_upsert (la table n'est pas lisible avec la clé publique).
-// Un e-mail prévient Ugo au numéro (étape 1) puis aux coordonnées (étape 2), si Zoho est configuré.
+// Un seul message (e-mail et Telegram) par prospect : voir la fin du fichier.
 import nodemailer from 'nodemailer';
+import { waitUntil } from '@vercel/functions';
 import { send, readJson } from './_calendar.js';
+import { telegram } from './_telegram.js';
+import { adminFetch } from './_auth-admin.js';
+
+// Délai avant d'annoncer un prospect qui n'a pas (encore) réservé : le parcours complet prend 1 à 3 minutes.
+// Plafonné par maxDuration (vercel.json, 300 s).
+const ATTENTE = Number(process.env.LEAD_ATTENTE_MS) || 270e3;
 
 const SUPABASE_URL = 'https://bmqvlwdbwfnafuovzzhi.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_xyIez0a8masZaN3RM_GQIw_e4KyILCV';
@@ -36,6 +43,27 @@ async function notify(subject, lines) {
   const transport = nodemailer.createTransport({ host: process.env.ZOHO_SMTP_HOST || 'smtp.zoho.eu', port: 465, secure: true, auth: { user, pass } });
   await transport.sendMail({ from: `Site Kairn <${user}>`, to: process.env.LEAD_NOTIFY_TO || user, subject, text: lines.filter(Boolean).join('\n') });
   return true;
+}
+
+const creneau = (d) => new Date(d).toLocaleString('fr-FR', { timeZone: 'Europe/Paris', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+
+async function prevenir(r) {
+  const qui = [r.first_name, r.company && `(${r.company})`].filter(Boolean).join(' ') || r.phone;
+  const titre = r.slot ? `📅 RDV réservé : ${qui}` : `📞 Numéro laissé, pas de RDV : ${qui}`;
+  const lignes = [
+    r.slot ? `Créneau : ${creneau(r.slot)}` : (r.first_name || r.company ? 'A donné ses coordonnées, n’a pas choisi de créneau.' : 'A laissé son numéro seul, sans aller plus loin.'),
+    '',
+    `Téléphone : ${r.phone}`,
+    r.first_name && `Prénom : ${r.first_name}`,
+    r.company && `Société : ${r.company}`,
+    r.email && `E-mail : ${r.email}`,
+    r.page && `Page de la demande : ${r.page}`,
+    r.source && `Arrivé par : ${r.source}`,
+    r.utm_source && `UTM : ${[r.utm_source, r.utm_campaign, r.utm_content].filter(Boolean).join(' / ')}`,
+  ];
+  const [mail, tg] = await Promise.allSettled([notify(titre, lignes), telegram([titre, ...lignes].filter((l) => l !== null && l !== undefined && l !== false).join('\n'))]);
+  if (mail.status === 'rejected') console.error('[lead] e-mail en échec :', mail.reason?.message);
+  if (tg.status === 'rejected') console.error('[lead] Telegram en échec :', tg.reason?.message);
 }
 
 export default async function handler(req, res) {
@@ -75,28 +103,17 @@ export default async function handler(req, res) {
     return send(res, 502, { error: 'store_failed' });
   }
 
-  // Le créneau est déjà annoncé par Google Agenda : pas d'e-mail à l'étape 3.
-  let mailed = false;
-  if (!row.slot) {
-    const step2 = row.first_name || row.company || row.email;
-    try {
-      mailed = await notify(
-        step2 ? `Prospect site : ${row.first_name || ''} (${row.company || 'société non donnée'})` : `Nouveau numéro sur le site : ${phone}`,
-        [
-          step2 ? 'Le prospect a donné ses coordonnées (il n’a pas encore choisi de créneau).' : 'Un prospect a laissé son numéro (étape 1 de la réservation).',
-          '',
-          `Téléphone : ${phone}`,
-          row.first_name && `Prénom : ${row.first_name}`,
-          row.company && `Société : ${row.company}`,
-          row.email && `E-mail : ${row.email}`,
-          row.utm_source && `Source : ${[row.utm_source, row.utm_campaign, row.utm_content].filter(Boolean).join(' / ')}`,
-          row.page && `Page : ${row.page}`,
-          row.source && `Arrivé par : ${row.source}`,
-        ],
-      );
-    } catch (err) {
-      console.error('[lead] e-mail en échec :', err.message);
-    }
+  // Un seul message par prospect (Ugo, 03/12/2026 : « arrête de m'envoyer deux mails à chaque fois je veux un seul mail »),
+  // par e-mail et sur Telegram : tout de suite s'il réserve un créneau, sinon ATTENTE après le numéro,
+  // avec ce qu'il a rempli entre-temps (rien si un créneau a été réservé dans l'intervalle).
+  if (row.slot) await prevenir(row).catch((err) => console.error('[lead] alerte en échec :', err.message));
+  else if (!(row.first_name || row.company || row.email)) {
+    waitUntil(new Promise((r) => setTimeout(r, ATTENTE)).then(async () => {
+      const lu = await adminFetch(`/rest/v1/leads_site?select=*&id=eq.${id}`).catch(() => null);
+      const actuel = lu?.ok && lu.body?.[0] ? lu.body[0] : row;
+      if (actuel.slot) return; // déjà annoncé à la réservation
+      await prevenir(actuel);
+    }).catch((err) => console.error('[lead] alerte différée en échec :', err.message)));
   }
-  return send(res, 200, { ok: true, mailed });
+  return send(res, 200, { ok: true });
 }

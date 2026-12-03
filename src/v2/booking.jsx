@@ -115,6 +115,7 @@ export default function Booking({ idp = 'bk', title = 'Audit découverte Kairn',
     try {
       const r = await fetch('/api/lead', {
         method: 'POST',
+        keepalive: true, // la dernière écriture (créneau) doit partir même si l'onglet se ferme
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: leadId, phone: fullPhone, website: form.website, page: window.location.pathname, source: getSource(), ...getUtm(), ...extra }),
       });

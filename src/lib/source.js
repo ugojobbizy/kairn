@@ -4,6 +4,7 @@
 // Rien n'est envoyé tant que le visiteur ne remplit pas un formulaire. Gardé 90 jours.
 const KEY = 'kairn-source';
 const TTL = 90 * 24 * 3600 * 1000;
+const VISITE_SOURCE = 'kairn-source-visite';
 
 const NOMS = [
   [/(^|\.)google\./, 'Google'],
@@ -37,33 +38,46 @@ function lire() {
   return null;
 }
 
-export function captureSource() {
-  if (typeof window === 'undefined' || lire()) return;
+function origine() {
   let host = '';
   try {
     const r = document.referrer ? new URL(document.referrer) : null;
     if (r && r.hostname !== window.location.hostname) host = r.hostname;
   } catch { /* référent illisible */ }
   const p = new URLSearchParams(window.location.search);
-  const v = {
+  return {
     t: Date.now(),
     o: p.get('utm_source') ? `${p.get('utm_source')}${p.get('utm_medium') ? ` / ${p.get('utm_medium')}` : ''}` : nommer(host),
     l: window.location.pathname,
   };
+}
+
+// Deux origines (03/12/2026, Ugo : « tu me mets la même chose [...] alors qu'ils ne viennent pas de là ») :
+// la première visite (gardée 90 jours dans le navigateur) et la visite en cours (gardée le temps de l'onglet).
+export function captureSource() {
+  if (typeof window === 'undefined') return;
+  const v = origine();
+  try { if (!sessionStorage.getItem(VISITE_SOURCE)) sessionStorage.setItem(VISITE_SOURCE, JSON.stringify(v)); } catch { /* navigation privée */ }
+  if (lire()) return;
   try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* navigation privée */ }
   try { sessionStorage.setItem(KEY, JSON.stringify(v)); } catch { /* idem */ }
 }
 
-// Texte lisible, par ex. « Google → /leads-pompe-a-chaleur (12/11/2026) ».
+// Texte lisible : « Google → /leads-pompe-a-chaleur (12/11/2026) » si la demande vient de la première visite,
+// sinon « Cette visite : LinkedIn → /leads · 1re visite : Google → /blog/x (12/11/2026) ».
 export function getSource() {
   if (typeof window === 'undefined') return null;
   let v = lire();
   if (!v) {
     try { v = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch { v = null; }
   }
-  if (!v) return null;
-  const d = new Date(v.t).toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris' });
-  return `${v.o} → ${v.l} (${d})`;
+  let ici = null;
+  try { ici = JSON.parse(sessionStorage.getItem(VISITE_SOURCE) || 'null'); } catch { ici = null; }
+  const jour = (t) => new Date(t).toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris' });
+  if (!v && !ici) return null;
+  if (!ici || (v && v.o === ici.o && v.l === ici.l && jour(v.t) === jour(ici.t))) return `${v.o} → ${v.l} (${jour(v.t)})`;
+  if (!v) return `${ici.o} → ${ici.l} (${jour(ici.t)})`;
+  return `Cette visite : ${ici.o} → ${ici.l} · 1re visite : ${v.o} → ${v.l} (${jour(v.t)})`;
 }
 
 // Compteur de visites (22/11/2026) : une ligne par page vue dans la table visites (base kairn), sans cookie ni adresse IP :
