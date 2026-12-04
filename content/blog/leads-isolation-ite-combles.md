@@ -9,7 +9,7 @@ cover:
   caption: "d'isolation financé par MaPrimeRénov' par geste en métropole (service-public.gouv.fr)"
 servicePage: /leads-isolation-thermique-exterieur
 ctaTitle: "Vous isolez des maisons par l'extérieur ?"
-ctaText: "Kairn paie la publicité et vous envoie des propriétaires qui ont demandé à être rappelés pour isoler leurs murs : 27 € HT le contact, envoyé à vous seul. Dès 50 contacts, sans engagement ni abonnement."
+ctaText: "Kairn paie la publicité et vous envoie des propriétaires qui ont demandé à être rappelés pour isoler leurs murs : 27 € HT le contact, envoyé à vous seul. Dès 10 contacts, sans engagement ni abonnement."
 related:
   - acheter-des-leads-renovation-energetique
   - lead-exclusif-ou-mutualise
@@ -123,7 +123,7 @@ Les prix publics sont rares et rarement comparables. Voici ce que nous avons lu 
 | Sunleads | Grille exclusive : combles perdus 25 €, combles aménagés 30 €, ITI 35 €, ITE 45 € (page titrée 2025) | Remises selon le volume mensuel |
 | Welcome Lead | 28 à 50 € HT selon la zone pour un lead ITE exclusif | Plateforme |
 | One Online | Sur devis, à partir de 50 leads | Sans abonnement |
-| Kairn | 27 € HT par contact isolation par l'extérieur ; combles sur devis | Envoyé à un seul professionnel, dès 50 contacts, sans engagement |
+| Kairn | 27 € HT par contact isolation par l'extérieur ; combles sur devis | Envoyé à un seul professionnel, dès 10 contacts, sans engagement |
 
 Trois remarques avant de comparer :
 
@@ -166,10 +166,10 @@ Un rappel sur le cadre : vous rappelez une personne qui a fait la demande. Déma
 
 Kairn est un canal parmi d'autres : vos chantiers visibles, vos avis et vos prescripteurs restent les contacts les moins chers.
 
-- **Kairn Leads** : Kairn paie des publicités Meta auprès de propriétaires de maison. Chaque contact a rempli lui-même une demande de rappel pour isoler ses murs par l'extérieur, et il est envoyé à **un seul professionnel**. Le prix est de **27 € HT** le contact, dès 50 contacts, sans abonnement ni engagement. Un contact en doublon ou hors zone que vous signalez est remplacé après vérification. Le détail est sur la page [leads isolation par l'extérieur](/leads-isolation-thermique-exterieur). Pour les combles, les contacts sont sur devis : voir [leads isolation des combles](/leads-isolation-combles).
+- **Kairn Leads** : Kairn paie des publicités Meta auprès de propriétaires de maison. Chaque contact a rempli lui-même une demande de rappel pour isoler ses murs par l'extérieur, et il est envoyé à **un seul professionnel**. Le prix est de **27 € HT** le contact, dès 10 contacts, sans abonnement ni engagement. Un contact en doublon ou hors zone que vous signalez est remplacé après vérification. Le détail est sur la page [leads isolation par l'extérieur](/leads-isolation-thermique-exterieur). Pour les combles, les contacts sont sur devis : voir [leads isolation des combles](/leads-isolation-combles).
 - **Kairn Pilotage** : si vous voulez garder la main sur votre message, Kairn crée et pilote vos campagnes Meta, sur votre budget ([génération de leads](/generation-de-leads)).
 
-Kairn ne garantit ni chantier ni vente : ce que vous signez dépend de votre rappel, de votre visite, de votre devis et de votre zone. Le test honnête : [commander 50 contacts](/commander), noter chaque visite et chaque signature, puis faire le calcul du coût par chantier ci-dessus. Pour comparer avec vos propres campagnes, lisez aussi [acheter des leads ou produire les siens](/blog/acheter-des-leads-renovation-energetique).
+Kairn ne garantit ni chantier ni vente : ce que vous signez dépend de votre rappel, de votre visite, de votre devis et de votre zone. Le test honnête : [commander un premier lot](/commander) (dès 10 contacts, 50 donnent un chiffre plus fiable), noter chaque visite et chaque signature, puis faire le calcul du coût par chantier ci-dessus. Pour comparer avec vos propres campagnes, lisez aussi [acheter des leads ou produire les siens](/blog/acheter-des-leads-renovation-energetique).
 
 ## À retenir
 

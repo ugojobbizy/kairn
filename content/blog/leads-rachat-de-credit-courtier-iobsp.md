@@ -9,7 +9,7 @@ cover:
   caption: "nouvelle mention obligatoire sur toute publicité de crédit"
 servicePage: /leads-regroupement-de-credits
 ctaTitle: "Vous êtes courtier en regroupement de crédits ?"
-ctaText: "Chez Kairn, chaque contact a rempli lui-même sa demande et n'est envoyé qu'à un seul professionnel. Dès 50 contacts, sans engagement, prix sur devis."
+ctaText: "Chez Kairn, chaque contact a rempli lui-même sa demande et n'est envoyé qu'à un seul professionnel. Dès 10 contacts, sans engagement, prix sur devis."
 related:
   - leads-assurance-courtier-2026
   - lead-exclusif-ou-mutualise
@@ -26,7 +26,7 @@ faq:
   - q: "Peut-on appeler un lead rachat de crédit sans consentement depuis le 11 août 2026 ?"
     a: "Non. L'article L223-1 du Code de la consommation interdit d'appeler un consommateur qui n'a pas donné son accord préalable, et la demande d'accord doit nommer le professionnel qui appellera. La preuve est à la charge du professionnel, et un contrat conclu à la suite d'un appel illicite est nul."
   - q: "Combien coûte un lead rachat de crédit chez Kairn ?"
-    a: "Les leads regroupement de crédits sont sur devis. Kairn paie la publicité, vous payez au contact, dès 50 contacts, sans abonnement ni engagement. Kairn ne garantit ni dossiers financés ni taux de transformation."
+    a: "Les leads regroupement de crédits sont sur devis. Kairn paie la publicité, vous payez au contact, dès 10 contacts, sans abonnement ni engagement. Kairn ne garantit ni dossiers financés ni taux de transformation."
 ---
 
 Un lead rachat de crédit est la demande d'un particulier qui veut regrouper ses crédits et qui a demandé lui-même à être rappelé. Pour un courtier IOBSP, un bon lead coche trois cases : il est qualifié (montant des crédits, statut de propriétaire, revenus, situation professionnelle), il porte un consentement qui nomme votre cabinet, et il vient d'une publicité conforme aux règles du crédit, qui changent le 20 novembre 2026. Un fournisseur de leads qui affiche un taux ou une mensualité dans sa publicité vous expose, parce que c'est votre cabinet qui finit par rappeler.
@@ -132,7 +132,7 @@ Pour comparer ces sources, raisonnez en coût par dossier financé : prix du lea
 
 ## Ce que fait Kairn
 
-Kairn diffuse des publicités Meta à ses frais. Les particuliers qui remplissent eux-mêmes une demande sont transmis à **un seul professionnel**, chaque jour, dans un espace client (CRM, export). Il n'y a ni abonnement ni engagement, la première commande commence à 50 contacts, et un contact en doublon ou hors de votre zone est remplacé après vérification. Le paiement se fait sur bon de commande, par virement. En regroupement de crédits, les prix sont sur devis. Kairn ne garantit ni dossiers financés ni taux de transformation : ils dépendent de votre rappel, de vos partenaires bancaires et du profil des demandes. Les détails sont sur la page [leads regroupement de crédits](/leads-regroupement-de-credits) et sur la page [leads](/leads).
+Kairn diffuse des publicités Meta à ses frais. Les particuliers qui remplissent eux-mêmes une demande sont transmis à **un seul professionnel**, chaque jour, dans un espace client (CRM, export). Il n'y a ni abonnement ni engagement, un test est possible dès 10 contacts, et un contact en doublon ou hors de votre zone est remplacé après vérification. Le paiement se fait sur bon de commande, par virement. En regroupement de crédits, les prix sont sur devis. Kairn ne garantit ni dossiers financés ni taux de transformation : ils dépendent de votre rappel, de vos partenaires bancaires et du profil des demandes. Les détails sont sur la page [leads regroupement de crédits](/leads-regroupement-de-credits) et sur la page [leads](/leads).
 
 ## À retenir
 

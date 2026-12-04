@@ -7,7 +7,7 @@
 import { PRODUITS } from '../produits.js';
 import { THEMATIQUES_DEVIS } from './codes.js';
 
-export const MINIMUM = 50; // première commande, en contacts (FAQ de l'accueil, 30/10)
+export const MINIMUM = 10; // première commande, en contacts (Ugo, 04/12/2026 : « Test dès 10 leads », minimum de 50 supprimé partout)
 
 export const GROUPES = [
   { id: 'renovation', eyebrow: 'Rénovation et habitat', titre: ['Leads pour les', 'installateurs et artisans.'], intro: 'Des propriétaires qui ont un projet de travaux et ont demandé à être rappelés. Pompe à chaleur, isolation et solaire sont ouverts en continu.' },
@@ -26,9 +26,9 @@ export const THEMATIQUES = [
     court: 'Pompe à chaleur',
     label: 'Leads pompe à chaleur',
     resume: 'Des propriétaires qui veulent remplacer leur chauffage par une pompe à chaleur.',
-    maj: '2026-11-09',
-    title: 'Leads pompe à chaleur exclusifs (PAC) à 28 € HT · Kairn',
-    description: 'Leads PAC exclusifs : des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur. 28 € HT le contact, à vous seul, sans engagement.',
+    maj: '2026-12-04',
+    title: 'Leads pompe à chaleur exclusifs (PAC) dès 25 € HT · Kairn',
+    description: 'Leads PAC exclusifs : des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur. dès 25 € HT le contact, à vous seul, sans engagement, test dès 10 contacts.',
   },
 
   // Pages à rédiger (étape 2 du plan) : métadonnées seulement, pour le maillage une fois prêtes.
@@ -209,5 +209,6 @@ for (const t of THEMATIQUES) {
 export const PRETES = THEMATIQUES.filter((t) => t.pret);
 export const parSlug = (slug) => THEMATIQUES.find((t) => t.slug === slug);
 export const prixDe = (t) => (t.produit ? PRODUITS.find((p) => p.code === t.produit).prix : null);
+export const produitDe = (t) => (t.produit ? PRODUITS.find((p) => p.code === t.produit) : null);
 export const commandeHref = (t) => `/commander?thematique=${t.code}`;
 export const dateMaj = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });

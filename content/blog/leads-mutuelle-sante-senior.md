@@ -9,7 +9,7 @@ cover:
   caption: "celui de votre cabinet, écrit dans l'accord que le senior a donné avant votre appel"
 servicePage: /leads-mutuelle-sante
 ctaTitle: "Vous voulez des demandes de mutuelle que vous êtes seul à rappeler ?"
-ctaText: "Kairn vous envoie des particuliers, seniors surtout, qui ont demandé eux-mêmes à être rappelés pour revoir leur mutuelle, avec leur âge, leur régime et leur échéance. Envoyés à vous seul, dès 50 contacts, sans engagement, prix sur devis."
+ctaText: "Kairn vous envoie des particuliers, seniors surtout, qui ont demandé eux-mêmes à être rappelés pour revoir leur mutuelle, avec leur âge, leur régime et leur échéance. Envoyés à vous seul, dès 10 contacts, sans engagement, prix sur devis."
 related:
   - leads-assurance-courtier-2026
   - lead-exclusif-ou-mutualise
@@ -90,7 +90,7 @@ Les grilles publiques sont plus fréquentes en santé qu'en rénovation, mais el
 | ROI Performance (guide du 27/10/2026) | Seniors exclusifs dès 13 € HT, minimum 30 leads | Rappel conseillé avant midi pour les leads du matin |
 | ONE ONLINE (guide du 30/03/2026) | Exclusif : 18 à 30 € (formulaire seul), 30 à 50 € (requalifié par téléphone), 50 à 70 € (appel transféré) | Fourchettes de la page, qui cite aussi 25 à 45 € ailleurs |
 | Sunleads | Pas de grille ; exemple de 100 leads à 32 € | Option non exclusive moins chère, sans écart chiffré |
-| Kairn | Sur devis, selon la zone et le volume | Exclusif, dès 50 contacts, sans engagement |
+| Kairn | Sur devis, selon la zone et le volume | Exclusif, dès 10 contacts, sans engagement |
 
 Ces pages sont commerciales : elles disent ce que le vendeur propose, pas ce que vous signerez. Les taux de transformation qu'elles annoncent viennent des vendeurs eux-mêmes, sans méthode publiée : ne les prenez pas comme référence.
 
@@ -175,7 +175,7 @@ Lisez la grille dans l'ordre. Beaucoup de contacts qui **ne se souviennent pas d
 
 Kairn diffuse des publicités Meta, qu'il paie, auprès de particuliers qui veulent revoir leur complémentaire santé, seniors surtout. Chaque contact a rempli lui-même une demande de rappel. La fiche indique **l'âge de l'assuré et du conjoint**, le **régime obligatoire**, les **postes à mieux rembourser** et la **mutuelle actuelle, avec son échéance et sa cotisation mensuelle**. Le formulaire ne pose aucune question sur la santé, et l'accord nomme le professionnel qui rappellera.
 
-Chaque contact est envoyé à **un seul courtier ou organisme**. Les leads mutuelle sont **sur devis**, selon la zone et le volume, dès 50 contacts, sans abonnement ni engagement. Un contact en doublon ou hors zone que vous signalez est remplacé après vérification. Le détail des champs et des règles est sur la page [leads mutuelle santé](/leads-mutuelle-sante), et vous pouvez [demander un devis en ligne](/commander).
+Chaque contact est envoyé à **un seul courtier ou organisme**. Les leads mutuelle sont **sur devis**, selon la zone et le volume, dès 10 contacts, sans abonnement ni engagement. Un contact en doublon ou hors zone que vous signalez est remplacé après vérification. Le détail des champs et des règles est sur la page [leads mutuelle santé](/leads-mutuelle-sante), et vous pouvez [demander un devis en ligne](/commander).
 
 Kairn ne garantit pas de contrats signés : ce que vous signez dépend de votre rappel, de votre gamme et de votre zone. C'est pour cela que la grille de test ci-dessus vaut aussi pour nous.
 

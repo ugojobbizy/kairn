@@ -9,7 +9,7 @@ cover:
   caption: "le kWh de surplus racheté pour les projets déposés depuis le 5 juin 2026"
 servicePage: /leads-panneaux-solaires
 ctaTitle: "Vous installez des panneaux solaires ?"
-ctaText: "Recevez des propriétaires qui ont demandé eux-mêmes à être rappelés pour un projet photovoltaïque : 35 € HT le contact, envoyé à vous seul, dès 50 contacts et sans engagement."
+ctaText: "Recevez des propriétaires qui ont demandé eux-mêmes à être rappelés pour un projet photovoltaïque : 35 € HT le contact, envoyé à vous seul, dès 10 contacts et sans engagement."
 related:
   - trouver-des-clients-renovation-sans-demarchage
   - prix-lead-pompe-a-chaleur-isolation-photovoltaique-2026
@@ -125,7 +125,7 @@ Avec des **chiffres d'exemple** : un lead à 35 € qui signe une fois sur douze
 
 ## Ce que fait Kairn
 
-Kairn diffuse des publicités Meta, qu'il paie, auprès de propriétaires qui veulent produire leur propre électricité. Chaque contact a rempli lui-même une demande de rappel pour un projet photovoltaïque, et il n'est envoyé qu'à **un seul installateur**. Le prix est de **35 € HT** le contact, dès 50 contacts, sans abonnement ni engagement, sur bon de commande et par virement. Les contacts arrivent chaque jour dans votre espace client (CRM et export). Un contact en doublon ou hors zone que vous signalez est remplacé après vérification. Le détail est sur la page [leads panneaux solaires](/leads-panneaux-solaires), et les autres secteurs sur la page [leads exclusifs par secteur](/leads).
+Kairn diffuse des publicités Meta, qu'il paie, auprès de propriétaires qui veulent produire leur propre électricité. Chaque contact a rempli lui-même une demande de rappel pour un projet photovoltaïque, et il n'est envoyé qu'à **un seul installateur**. Le prix est de **35 € HT** le contact, dès 10 contacts, sans abonnement ni engagement, sur bon de commande et par virement. Les contacts arrivent chaque jour dans votre espace client (CRM et export). Un contact en doublon ou hors zone que vous signalez est remplacé après vérification. Le détail est sur la page [leads panneaux solaires](/leads-panneaux-solaires), et les autres secteurs sur la page [leads exclusifs par secteur](/leads).
 
 Kairn ne garantit pas de chantiers : ce que vous signez dépend de votre rappel, de votre devis et de votre zone.
 

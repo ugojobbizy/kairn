@@ -9,7 +9,7 @@ cover:
   caption: "délai moyen de paiement après travaux annoncé par l'Anah en mai 2025 (parcours par geste), sans aucun délai imposé par le décret"
 servicePage: /leads-pompe-a-chaleur
 ctaTitle: "Vous voulez des chantiers qui ne dépendent pas tous de l'Anah ?"
-ctaText: "Kairn vous envoie des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur, chacun envoyé à vous seul. Dès 50 contacts, sans abonnement ni engagement."
+ctaText: "Kairn vous envoie des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur, chacun envoyé à vous seul. Dès 10 contacts, sans abonnement ni engagement."
 related:
   - mandataire-maprimerenov-installateur
   - prime-cee-pompe-a-chaleur-novembre-2026
@@ -147,7 +147,7 @@ Le point 4 est souvent ignoré : même mandataire, vous ne pouvez pas contester 
 
 Kairn ne monte pas de dossiers MaPrimeRénov', n'avance aucune aide et ne raccourcit pas les délais de l'Anah. Kairn agit en amont : vous amener des propriétaires qui ont eux-mêmes demandé à être rappelés pour une pompe à chaleur, pour que vous choisissiez vos chantiers au lieu de les subir.
 
-- **Kairn Leads** : Kairn paie la publicité, vous payez au contact. Le [contact pompe à chaleur coûte 28 € HT](/leads-pompe-a-chaleur), à partir de 50 contacts, sans abonnement ni engagement. Chaque contact n'est envoyé qu'à vous. Un contact hors de votre zone ou en doublon signalé est remplacé après vérification.
+- **Kairn Leads** : Kairn paie la publicité, vous payez au contact. Le [contact pompe à chaleur coûte 28 € HT](/leads-pompe-a-chaleur) (25 € HT dès 100 leads), test possible dès 10 contacts, sans abonnement ni engagement. Chaque contact n'est envoyé qu'à vous. Un contact hors de votre zone ou en doublon signalé est remplacé après vérification.
 - **Kairn Pilotage** : Kairn crée et pilote vos campagnes Meta, sur votre budget, si vous préférez garder la main.
 
 Chaque contact indique notamment si la personne est propriétaire, son type de logement, son chauffage et sa surface : de quoi trier au premier appel avant de vous déplacer. La tranche de revenus, elle, se demande au téléphone (les questions sont dans [notre guide pour rappeler un lead rénovation](/blog/rappeler-un-lead-renovation)), et c'est elle qui vous dit si le chantier dépendra de l'Anah ou non. Kairn ne promet ni chantiers ni ventes : votre taux de signature dépend de votre rappel, de votre visite et de votre devis. Calculez votre [coût par chantier signé](/calculateur-cout-par-chantier), comparez les [autres façons de trouver des clients en pompe à chaleur](/blog/trouver-des-clients-pompe-a-chaleur), puis [commandez vos premiers contacts](/commander).

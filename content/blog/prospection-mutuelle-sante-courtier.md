@@ -9,7 +9,7 @@ cover:
   caption: "un contrat en cours, un accord donné avant l'appel, ou une demande venue du prospect lui-même"
 servicePage: /leads-mutuelle-sante
 ctaTitle: "Vous voulez des prospects mutuelle qui ont demandé à être rappelés ?"
-ctaText: "Kairn diffuse les publicités et vous envoie des particuliers, seniors surtout, qui ont rempli eux-mêmes une demande de rappel pour leur complémentaire santé. Chaque contact est envoyé à vous seul, dès 50 contacts, sans engagement, prix sur devis."
+ctaText: "Kairn diffuse les publicités et vous envoie des particuliers, seniors surtout, qui ont rempli eux-mêmes une demande de rappel pour leur complémentaire santé. Chaque contact est envoyé à vous seul, dès 10 contacts, sans engagement, prix sur devis."
 related:
   - leads-mutuelle-sante-senior
   - demarchage-telephonique-consentement-11-aout-2026
@@ -145,7 +145,7 @@ Chaque canal se juge sur le même chiffre : coût par contrat signé, temps comp
 
 Le canal le plus rapide reste la demande entrante, et c'est celui que Kairn produit pour vous. Kairn diffuse des publicités Meta, qu'il paie, auprès de particuliers qui veulent revoir leur complémentaire santé, seniors surtout. Chaque contact a rempli lui-même une demande de rappel : l'âge de l'assuré et du conjoint, le régime obligatoire, les postes à mieux rembourser, la mutuelle actuelle avec son échéance. Le formulaire ne pose aucune question sur la santé.
 
-Chaque contact est envoyé à **un seul courtier ou organisme**. Les leads mutuelle sont **sur devis**, selon la zone et le volume, dès 50 contacts, sans abonnement ni engagement. Un contact en doublon ou hors zone que vous signalez est remplacé après vérification. Le détail est sur la page [leads mutuelle santé](/leads-mutuelle-sante) ; vous pouvez [demander un devis en ligne](/commander).
+Chaque contact est envoyé à **un seul courtier ou organisme**. Les leads mutuelle sont **sur devis**, selon la zone et le volume, dès 10 contacts, sans abonnement ni engagement. Un contact en doublon ou hors zone que vous signalez est remplacé après vérification. Le détail est sur la page [leads mutuelle santé](/leads-mutuelle-sante) ; vous pouvez [demander un devis en ligne](/commander).
 
 Kairn ne garantit pas de contrats signés : ce que vous signez dépend de votre rappel, de votre gamme et de votre zone. Les cinq règles de l'appel de vente s'appliquent aussi aux leads que nous envoyons. Le bon usage : les traiter comme le test du mois 1, et les comparer à vos autres canaux sur le coût par contrat.
 

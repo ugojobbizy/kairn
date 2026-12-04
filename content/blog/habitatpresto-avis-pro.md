@@ -9,7 +9,7 @@ cover:
   caption: "reçoivent les coordonnées d'une même demande de devis (CGV Habitatpresto Pro)"
 servicePage: /leads
 ctaTitle: "Vous préférez payer au contact plutôt qu'au mois ?"
-ctaText: "Kairn paie la publicité et vous envoie des particuliers qui ont demandé à être rappelés, chaque contact à vous seul : 28 € HT en pompe à chaleur, 27 € HT en isolation par l'extérieur, 35 € HT en photovoltaïque. Dès 50 contacts, sans abonnement ni engagement."
+ctaText: "Kairn paie la publicité et vous envoie des particuliers qui ont demandé à être rappelés, chaque contact à vous seul : 28 € HT en pompe à chaleur (25 € HT dès 100 leads), 27 € HT en isolation par l'extérieur, 35 € HT en photovoltaïque. Dès 10 contacts, sans abonnement ni engagement."
 related:
   - lead-exclusif-ou-mutualise
   - fournisseur-de-leads-comment-choisir
@@ -176,11 +176,11 @@ Kairn est une autre façon d'acheter des contacts, utile surtout si vous travail
 Kairn paie la publicité (Meta, dans votre zone) et vous envoie des particuliers qui ont demandé à être rappelés. Les conditions, telles qu'elles sont publiées sur la page [leads exclusifs](/leads) :
 
 - **chaque contact est envoyé à un seul professionnel** : vous n'êtes pas en concurrence avec d'autres acheteurs sur ce contact ;
-- **vous payez au contact** : 28 € HT en [pompe à chaleur](/leads-pompe-a-chaleur), 27 € HT en [isolation par l'extérieur](/leads-isolation-thermique-exterieur), 35 € HT en [photovoltaïque](/leads-panneaux-solaires) ; les autres thématiques (toiture, fenêtres, combles, courtage) sont sur devis ;
-- **première commande à partir de 50 contacts, sans abonnement ni engagement** : vous arrêtez quand vous voulez ;
+- **vous payez au contact** : 28 € HT en [pompe à chaleur](/leads-pompe-a-chaleur) (25 € HT dès 100 leads), 27 € HT en [isolation par l'extérieur](/leads-isolation-thermique-exterieur), 35 € HT en [photovoltaïque](/leads-panneaux-solaires) ; les autres thématiques (toiture, fenêtres, combles, courtage) sont sur devis ;
+- **test possible dès 10 contacts, sans abonnement ni engagement** : vous arrêtez quand vous voulez ;
 - un contact en doublon ou hors zone que vous signalez est remplacé après vérification.
 
-Ce que Kairn ne fait pas : Kairn ne garantit ni chantiers ni ventes. Votre taux de signature dépend de votre rappel, de votre devis et de votre zone. Le ticket d'entrée est aussi réel : 50 contacts en pompe à chaleur représentent 1 400 € HT. Et Kairn ne couvre pas tous les métiers : pour un plombier, un peintre ou un électricien en petits travaux, une plateforme généraliste ou votre fiche Google seront plus adaptées.
+Ce que Kairn ne fait pas : Kairn ne garantit ni chantiers ni ventes. Votre taux de signature dépend de votre rappel, de votre devis et de votre zone. Le ticket d'entrée est aussi réel : un test de 10 contacts en pompe à chaleur représente 280 € HT. Et Kairn ne couvre pas tous les métiers : pour un plombier, un peintre ou un électricien en petits travaux, une plateforme généraliste ou votre fiche Google seront plus adaptées.
 
 Avant de choisir entre un abonnement et des contacts exclusifs, faites le même calcul pour les deux dans le [calculateur](/calculateur-cout-par-chantier). Si le résultat penche vers les contacts exclusifs, vous pouvez [commander vos premiers contacts](/commander). Et quelle que soit la source, le premier rappel décide de la suite : voici [comment rappeler un lead de rénovation](/blog/rappeler-un-lead-renovation).
 

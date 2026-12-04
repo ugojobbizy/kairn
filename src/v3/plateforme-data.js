@@ -15,7 +15,7 @@ export const ETAPES = [
   {
     img: 'commandes', tag: 'Mes commandes', h: 'Chaque commande,', i: 'lead par lead.',
     p: 'Vous pré-commandez depuis le catalogue ; nous validons votre zone et émettons le bon de commande. Ensuite, vous voyez la livraison avancer : livrés, plafond, restant.',
-    points: ['Pré-commande en ligne, à partir de 50 leads', 'Bon de commande numéroté, HT et TTC', 'Avancement en direct'],
+    points: ['Pré-commande en ligne, dès 10 leads', 'Bon de commande numéroté, HT et TTC', 'Avancement en direct'],
   },
   {
     img: 'compta', tag: 'Comptabilité', h: 'Vos règlements,', i: 'sans relance.',

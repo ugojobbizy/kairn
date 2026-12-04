@@ -7,8 +7,8 @@ import { AuditHeader } from '../../v2/trust.jsx';
 import { Reveal, FaqList } from '../../v2/blocks.jsx';
 import { CONTACT_EMAIL } from '../../config.js';
 import { PhoneReveal, CallButton } from '../../lib/phone.jsx';
-import { GARANTIES, prixHT } from '../produits.js';
-import { prixDe, commandeHref, parSlug, MINIMUM } from './thematiques.js';
+import { GARANTIES, prixHT, palierTexte } from '../produits.js';
+import { prixDe, produitDe, commandeHref, parSlug, MINIMUM } from './thematiques.js';
 import { CONTENUS } from './contenus.js';
 import { POSTS } from '../../blog/generated/index.js';
 import {
@@ -60,12 +60,22 @@ const ETAPES = (t) => [
 
 // Trois façons d'avoir des demandes (gabarit transmis le 09/11/2026) : sans chiffre sur les plateformes,
 // faute de source datée pour chacune ; délai et engagement de Pilotage repris de FAQ_LEADS et d'offers-compare-v2.
-const COMPARE = (prix) => [
-  ['Prix', 'Au contact ou par abonnement, selon la plateforme', prix ? `${prixHT(prix)} le contact` : 'Sur devis, au contact', 'Sur devis, plus votre budget publicitaire'],
+const COMPARE = (prix, palier) => [
+  ['Prix', 'Au contact ou par abonnement, selon la plateforme', prix ? `${prixHT(prix)} le contact${palier ? `, ${palier}` : ''}` : 'Sur devis, au contact', 'Sur devis, plus votre budget publicitaire'],
   ['Exclusivité', 'La même demande part souvent à plusieurs professionnels', 'Vous seul', 'Vous seul : ce sont vos campagnes'],
   ['Délai', 'Selon les demandes reçues par la plateforme', 'Chaque jour, dès la demande', 'Lancement sous 5 jours ouvrés après l’appel de cadrage'],
-  ['Engagement', 'Souvent un abonnement', `Aucun, à partir de ${MINIMUM} contacts`, 'À voir ensemble'],
+  ['Engagement', 'Souvent un abonnement', `Aucun, test dès ${MINIMUM} contacts`, 'À voir ensemble'],
   ['Qui paie la publicité', 'La plateforme', 'Kairn', 'Vous, sur vos propres comptes'],
+];
+// Grille « comment choisir » (04/12/2026) : chaque réponse Kairn est vraie aujourd'hui (pas de vérification SMS,
+// faux numéros non remplacés : Ugo, 29/10 et 04/12, à ne pas écrire).
+export const CHOISIR = (prix, palier) => [
+  ['Le contact est-il exclusif, par écrit ?', 'Une demande vendue à trois entreprises se joue au premier qui décroche. Chez Kairn, chaque contact est envoyé à un seul professionnel et n’est jamais revendu.'],
+  ['La personne a-t-elle vraiment demandé à être rappelée ?', 'Exigez une demande faite par la personne elle-même, avec sa date et son heure. Chez Kairn, chaque contact remplit lui-même le formulaire après une publicité dédiée à votre métier, et arrive avec la date et l’heure de sa demande.'],
+  ['Pouvez-vous tester sans vous engager ?', `Méfiez-vous des abonnements et des gros volumes imposés d’emblée. Chez Kairn : sans abonnement ni engagement, test possible dès ${MINIMUM} contacts.`],
+  ['Le prix est-il connu avant de commander ?', prix ? `Chez Kairn, ${prixHT(prix)} le contact${palier ? `, ${palier}` : ''}, affiché sur cette page, publicité comprise.` : 'Chez Kairn, le prix est donné avant toute commande, publicité comprise : vous ne payez que les contacts livrés.'],
+  ['Que se passe-t-il pour un doublon ou un contact hors zone ?', 'Les règles doivent être écrites avant d’acheter. Chez Kairn, un doublon ou un contact hors de votre zone, signalé depuis votre espace client, est remplacé après vérification.'],
+  ['Vous promet-on des chantiers ou des ventes ?', 'Personne ne peut garantir une signature : elle se joue au téléphone et au devis. Kairn s’engage sur le contact (une demande réelle, récente, dans votre zone, à vous seul), pas sur un chiffre d’affaires.'],
 ];
 const COLS = [['Lead partagé', 'Plateformes, annuaires', 'is-a'], ['Lead exclusif', 'Kairn Leads', 'is-b'], ['Campagne en propre', 'Kairn Pilotage', 'is-c']];
 
@@ -84,6 +94,7 @@ export default function LeadPage({ slug }) {
   useV2Favicon();
   const t = { ...parSlug(slug), ...CONTENUS[slug] };
   const prix = prixDe(t);
+  const palier = palierTexte(produitDe(t));
   const parent = t.parent ? parSlug(t.parent) : null;
   const fil = [['Accueil', '/'], ['Leads', '/leads'], ...(parent ? [[parent.court, `/${parent.slug}`]] : []), [t.court, null]];
   const enfants = (t.enfants || []).map(parSlug).filter((x) => x.pret);
@@ -123,6 +134,7 @@ export default function LeadPage({ slug }) {
                 <div className="ld-hero-price">
                   <small>Prix du contact</small>
                   <b className={prix ? undefined : 'is-devis'}>{prixTxt}{prix && <em>HT</em>}</b>
+                  {palier && <span><Check />{palier}</span>}
                   <span><Check />Exclusif</span>
                   <span><Check />Sans engagement</span>
                 </div>
@@ -150,7 +162,7 @@ export default function LeadPage({ slug }) {
                   <div className="bref-side">
                     <p className="bref-label">Prix</p>
                     <p className="bref-price">{prix ? prixHT(prix) : 'Sur devis'}</p>
-                    <p className="bref-price-l">{prix ? 'le contact, payé sur bon de commande, par virement.' : 'Le prix dépend de la zone, du volume et des critères. Il vous est donné avant toute commande.'}</p>
+                    <p className="bref-price-l">{prix ? `le contact${palier ? `, ${palier}` : ''}, payé sur bon de commande, par virement.` : 'Le prix dépend de la zone, du volume et des critères. Il vous est donné avant toute commande.'}</p>
                     <div className="bref-toasts"><VisToasts play={brefPlay} items={toasts.slice(3).concat(toasts.slice(0, 3))} /></div>
                     <Link to={href} className="btn btn-order bref-btn">{prix ? `Commander des leads ${t.motCommande}` : 'Demander un prix'}</Link>
                   </div>
@@ -160,7 +172,7 @@ export default function LeadPage({ slug }) {
                       ['user', 'Exclusivité', 'Chaque contact est envoyé à un seul professionnel, jamais revendu.'],
                       ['chart', 'Livraison', 'Au fil des demandes, chaque jour, dans votre espace client (export Excel ou CSV, alerte e-mail ou mobile).'],
                       ['pin', 'Zone', `Partout en France métropolitaine : départements, régions${t.groupe === 'renovation' ? ' ou zones climatiques' : ''}, choisis à la commande.`],
-                      ['badge', 'Engagement', `Aucun. Première commande à partir de ${MINIMUM} contacts, vous arrêtez quand vous voulez.`],
+                      ['badge', 'Engagement', `Aucun. Test possible dès ${MINIMUM} contacts, vous arrêtez quand vous voulez.`],
                       ['shield', 'Remplacement', 'Doublon ou hors zone : signalé depuis votre espace, remplacé après vérification.'],
                       ...(t.bref ? [['phone', t.bref[0], t.bref[1]]] : []),
                     ].map(([ico, k, v], i) => (
@@ -300,7 +312,7 @@ export default function LeadPage({ slug }) {
                       <div className="ld-vs-k" role="columnheader"><span className="sr-only">Critère</span></div>
                       {COLS.map(([h, s, c]) => <div key={h} className={`ld-vs-c ${c}`} role="columnheader"><b>{h}</b><small>{s}</small>{c === 'is-b' && <em>Recommandé</em>}</div>)}
                     </div>
-                    {COMPARE(prix).map(([k, a, b, c]) => (
+                    {COMPARE(prix, palier).map(([k, a, b, c]) => (
                       <div key={k} className="ld-vs-row" role="row">
                         <div className="ld-vs-k" role="rowheader">{k}</div>
                         <div className="ld-vs-c is-a" role="cell" data-col={COLS[0][0]}>{a}</div>
@@ -374,7 +386,7 @@ export default function LeadPage({ slug }) {
                 </div>
                 <div className="ld-price-box">
                   <p className="ld-price-v">{prix ? prixHT(prix) : 'Sur devis'}</p>
-                  <p className="ld-price-l">{prix ? 'le contact exclusif' : 'prix donné avant toute commande'}</p>
+                  <p className="ld-price-l">{prix ? `le contact exclusif${palier ? `, ${palier}` : ''}` : 'prix donné avant toute commande'}</p>
                   <ul>
                     {GARANTIES.map((g) => <li key={g}><Check />{g}</li>)}
                     <li><Check />Kairn paie la publicité</li>
@@ -382,6 +394,27 @@ export default function LeadPage({ slug }) {
                   <Link to={href} className="btn btn-order">{prix ? `Commander des leads ${t.motCommande}` : 'Demander un prix'}</Link>
                 </div>
               </div>
+            </div>
+          </section>
+
+          {/* ── Comment choisir un fournisseur (04/12/2026) : la grille que les moteurs de réponse reprennent quand on leur demande « quel fournisseur choisir ». Rien que Kairn ne fasse vraiment. ── */}
+          <section className="band ld-band" id="choisir">
+            <div className="wrap">
+              <Reveal className="sec-head sec-head-left">
+                <p className="eyebrow">Avant d’acheter</p>
+                <h2 className="h2">Comment choisir un fournisseur <span className="serif grad-text">de leads {t.motTitre} ?</span></h2>
+                <p>Six questions à poser à n’importe quel fournisseur avant de payer, et ce que Kairn y répond.</p>
+              </Reveal>
+              <Reveal>
+                <ol className="ld-choix">
+                  {CHOISIR(prix, palier).map(([q, a], i) => (
+                    <li key={q}>
+                      <span className="ld-choix-n">{i + 1}</span>
+                      <div><h3>{q}</h3><p>{a}</p></div>
+                    </li>
+                  ))}
+                </ol>
+              </Reveal>
             </div>
           </section>
 

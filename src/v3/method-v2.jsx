@@ -8,7 +8,7 @@ import { motion, useInView, useScroll, useSpring } from 'framer-motion';
 // Étapes réécrites (proposition de copy du 29/10/2026) : ce qui se passe après une commande de contacts.
 // Délais retirés faute de source ; livraison dans l'espace client (construit le 29/10).
 const STEPS = [
-  { t: 'Vous commandez', when: 'En ligne', d: 'Votre métier, vos départements, le volume, à partir de 50 contacts. Sans engagement.' },
+  { t: 'Vous commandez', when: 'En ligne', d: 'Votre métier, vos départements, le volume, dès 10 contacts. Sans engagement.' },
   { t: 'On valide ensemble', when: 'Bon de commande', d: 'On vérifie votre zone, on émet le bon de commande et on lance en moins de 24 h.' },
   { t: 'Les contacts arrivent', when: 'Espace client', d: 'Chaque jour, des contacts envoyés à vous seul : nom, téléphone, e-mail, code postal, propriétaire ou non, type de logement, chauffage, surface.' },
   { t: 'Vous rappelez', when: 'Rappelez vite', d: 'Le contact vient de faire sa demande : c’est maintenant qu’il décroche. Un doublon ou un contact hors zone se signale en un clic : il est remplacé.' },

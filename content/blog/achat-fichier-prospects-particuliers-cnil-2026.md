@@ -9,7 +9,7 @@ cover:
   caption: "organismes sanctionnés pour prospection dans le bilan CNIL du 17/11/2026"
 servicePage: /leads
 ctaTitle: "Des contacts qui vous ont nommé avant que vous appeliez"
-ctaText: "Chez Kairn, le particulier remplit lui-même une demande sur un formulaire qui porte le nom de votre entreprise, et le contact n'est envoyé qu'à vous. Dès 50 contacts, sans engagement ni abonnement."
+ctaText: "Chez Kairn, le particulier remplit lui-même une demande sur un formulaire qui porte le nom de votre entreprise, et le contact n'est envoyé qu'à vous. Dès 10 contacts, sans engagement ni abonnement."
 related:
   - fournisseur-de-leads-comment-choisir
   - demarchage-telephonique-consentement-11-aout-2026
@@ -151,9 +151,9 @@ C'est le seul chiffre qui tranche entre deux sources : **le coût par client sig
 
 Kairn ne vend pas de fichiers. Kairn Leads fonctionne à l'inverse : Kairn paie la publicité Meta, le particulier remplit lui-même une demande, et le formulaire de la campagne porte **le nom de votre entreprise**, comme l'exige le Code de la consommation depuis le 11 août 2026. Chaque contact n'est envoyé **qu'à un seul professionnel** et n'est pas revendu.
 
-Les conditions sont les mêmes pour tous : à partir de **50 contacts**, sans engagement ni abonnement. Les prix au contact sont publics : **28 € HT** en [pompe à chaleur](/leads-pompe-a-chaleur), **27 € HT** en [isolation par l'extérieur](/leads-isolation-thermique-exterieur), **35 € HT** en [photovoltaïque](/leads-panneaux-solaires) ; les autres secteurs (mutuelle santé, assurance emprunteur, audition, déménagement, formation, toiture, fenêtres) sont sur devis. Un contact hors zone ou en doublon que vous signalez est remplacé après vérification.
+Les conditions sont les mêmes pour tous : dès **10 contacts**, sans engagement ni abonnement. Les prix au contact sont publics : **28 € HT** en [pompe à chaleur](/leads-pompe-a-chaleur) (25 € HT dès 100 leads), **27 € HT** en [isolation par l'extérieur](/leads-isolation-thermique-exterieur), **35 € HT** en [photovoltaïque](/leads-panneaux-solaires) ; les autres secteurs (mutuelle santé, assurance emprunteur, audition, déménagement, formation, toiture, fenêtres) sont sur devis. Un contact hors zone ou en doublon que vous signalez est remplacé après vérification.
 
-Ce que Kairn ne fait pas : Kairn ne garantit ni rendez-vous ni ventes. Ce que vous signez dépend de la rapidité de votre rappel, de votre offre et de votre zone. Le ticket d'entrée est réel : 50 contacts en pompe à chaleur représentent 1 400 € HT. Toutes les thématiques sont sur la page [leads exclusifs par secteur](/leads), et vous pouvez [commander vos premiers contacts](/commander).
+Ce que Kairn ne fait pas : Kairn ne garantit ni rendez-vous ni ventes. Ce que vous signez dépend de la rapidité de votre rappel, de votre offre et de votre zone. Le ticket d'entrée est réel : un test de 10 contacts en pompe à chaleur représente 280 € HT. Toutes les thématiques sont sur la page [leads exclusifs par secteur](/leads), et vous pouvez [commander vos premiers contacts](/commander).
 
 ## À retenir
 

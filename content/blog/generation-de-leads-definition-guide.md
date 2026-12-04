@@ -9,7 +9,7 @@ cover:
   caption: "on juge une méthode au coût par vente, pas au prix du lead"
 servicePage: /generation-de-leads
 ctaTitle: "Vous voulez des demandes de particuliers ?"
-ctaText: "Achetez des leads exclusifs par secteur, dès 50 contacts et sans engagement, ou confiez-nous vos campagnes Meta sur votre budget. Dans les deux cas, chaque contact a fait lui-même la demande."
+ctaText: "Achetez des leads exclusifs par secteur, dès 10 contacts et sans engagement, ou confiez-nous vos campagnes Meta sur votre budget. Dans les deux cas, chaque contact a fait lui-même la demande."
 related:
   - cout-par-lead-calcul
   - lead-exclusif-ou-mutualise
@@ -193,9 +193,9 @@ Quel que soit le choix, la règle est la même : **suivez chaque lead jusqu'au b
 
 ## Ce que fait Kairn
 
-Kairn produit des leads B2C par de la publicité Meta qu'il paie lui-même. Chaque contact est un particulier qui a rempli lui-même une demande, et il n'est envoyé qu'à **un seul professionnel**. Les contacts arrivent chaque jour dans un espace client (CRM et export), sans abonnement ni engagement, dès 50 contacts, sur bon de commande et par virement. Un contact en doublon ou hors zone que vous signalez est remplacé après vérification.
+Kairn produit des leads B2C par de la publicité Meta qu'il paie lui-même. Chaque contact est un particulier qui a rempli lui-même une demande, et il n'est envoyé qu'à **un seul professionnel**. Les contacts arrivent chaque jour dans un espace client (CRM et export), sans abonnement ni engagement, dès 10 contacts, sur bon de commande et par virement. Un contact en doublon ou hors zone que vous signalez est remplacé après vérification.
 
-Les prix publiés : **28 € HT** en pompe à chaleur, **27 € HT** en isolation par l'extérieur, **35 € HT** en photovoltaïque. Les autres secteurs, comme l'[assurance emprunteur](/leads-assurance-emprunteur) ou le [déménagement](/leads-demenagement), sont sur devis : la liste complète est sur la page [leads exclusifs par secteur](/leads). Pour les entreprises qui préfèrent garder leurs propres campagnes, **Kairn Pilotage** gère les campagnes Meta sur le budget du client.
+Les prix publiés : **28 € HT** en pompe à chaleur (25 € HT dès 100 leads), **27 € HT** en isolation par l'extérieur, **35 € HT** en photovoltaïque. Les autres secteurs, comme l'[assurance emprunteur](/leads-assurance-emprunteur) ou le [déménagement](/leads-demenagement), sont sur devis : la liste complète est sur la page [leads exclusifs par secteur](/leads). Pour les entreprises qui préfèrent garder leurs propres campagnes, **Kairn Pilotage** gère les campagnes Meta sur le budget du client.
 
 Kairn ne garantit ni chantiers, ni ventes, ni taux : ce que vous signez dépend de votre rappel, de votre offre et de votre zone.
 

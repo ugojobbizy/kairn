@@ -180,11 +180,11 @@ export default function CalculateurPage() {
                 <div>
                   <p className="eyebrow">Et ensuite</p>
                   <h2 className="h2">Des leads exclusifs, <span className="serif grad-text">payés au contact.</span></h2>
-                  <p>Pour mesurer vos taux, suivez chaque lead jusqu’à la signature. Pour en acheter, Kairn vend des leads exclusifs : envoyés à un seul professionnel, sans abonnement ni engagement, à partir de 50 contacts.</p>
+                  <p>Pour mesurer vos taux, suivez chaque lead jusqu’à la signature. Pour en acheter, Kairn vend des leads exclusifs : envoyés à un seul professionnel, sans abonnement ni engagement, dès 10 contacts.</p>
                 </div>
                 <div className="ld-price-box">
                   <p className="ld-price-v">28 € HT</p>
-                  <p className="ld-price-l">le lead pompe à chaleur exclusif</p>
+                  <p className="ld-price-l">le lead pompe à chaleur exclusif, 25 € HT dès 100</p>
                   <ul>
                     <li><Check />ITE 27 € HT, photovoltaïque 35 € HT</li>
                     <li><Check />Autres secteurs sur devis</li>

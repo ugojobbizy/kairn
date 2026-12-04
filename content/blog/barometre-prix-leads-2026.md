@@ -9,7 +9,7 @@ cover:
   caption: "fournisseurs de leads et plateformes qui publient un prix au contact (pages lues le 01/12/2026)"
 servicePage: /leads
 ctaTitle: "Vous voulez un prix clair, et un contact pour vous seul ?"
-ctaText: "Kairn publie ses prix : 28 € HT en pompe à chaleur, 27 € HT en isolation par l'extérieur, 35 € HT en photovoltaïque. Chaque contact est envoyé à un seul professionnel, à partir de 50 contacts, sans abonnement."
+ctaText: "Kairn publie ses prix : 28 € HT en pompe à chaleur (25 € HT dès 100 leads), 27 € HT en isolation par l'extérieur, 35 € HT en photovoltaïque. Chaque contact est envoyé à un seul professionnel, dès 10 contacts, sans abonnement."
 related:
   - prix-lead-pompe-a-chaleur-isolation-photovoltaique-2026
   - lead-exclusif-ou-mutualise
@@ -71,7 +71,7 @@ Le chiffre le plus utile pour un acheteur n'est pas le prix, c'est le **partage*
 | [Callead](https://callead.fr/secteur-activite/pompe-a-chaleur/) | Campagnes dans le compte du client | Non public (les 36 € affichés en PAC sont un coût obtenu, pas un tarif) | 1 | Non écrit |
 | [Sunleads](https://sunleads.fr/generation-de-leads/leads-mutuelle-sante/) | Au lead, au rendez-vous ou en pack | Non public | 1 en exclusif | Non écrit |
 | Batiweb, France Marchés, 123devis, VertuoWork | | Non vérifiable le 01/12/2026 (pas d'offre de leads vue, page bloquée, site injoignable, domaine en vente) | | |
-| **Kairn** (éditeur du baromètre) | Prix au contact | **28 € HT** (pompe à chaleur), **27 € HT** (isolation par l'extérieur), **35 € HT** (photovoltaïque), autres sur devis | **1** | Sans abonnement, 50 contacts minimum |
+| **Kairn** (éditeur du baromètre) | Prix au contact | **28 € HT** (pompe à chaleur, 25 € HT dès 100 leads), **27 € HT** (isolation par l'extérieur), **35 € HT** (photovoltaïque), autres sur devis | **1** | Sans abonnement, test possible dès 10 contacts |
 
 Trois lectures de ce tableau :
 
@@ -142,7 +142,7 @@ Les douze questions complètes sont dans notre guide [fournisseur de leads : com
 
 ## Ce que fait Kairn
 
-Kairn publie ses prix et envoie chaque contact à **un seul professionnel** : 28 € HT en [pompe à chaleur](/leads-pompe-a-chaleur), 27 € HT en [isolation par l'extérieur](/leads-isolation-thermique-exterieur), 35 € HT en [photovoltaïque](/leads-panneaux-solaires), les autres thématiques sur devis. Les particuliers ont demandé eux-mêmes à être rappelés, après une publicité Meta payée par Kairn. À partir de 50 contacts, sans abonnement ni engagement. Un contact en doublon ou hors zone signalé est remplacé après vérification. Kairn ne garantit pas de chantiers : votre taux de signature dépend aussi de votre rappel et de votre offre.
+Kairn publie ses prix et envoie chaque contact à **un seul professionnel** : 28 € HT en [pompe à chaleur](/leads-pompe-a-chaleur) (25 € HT dès 100 leads), 27 € HT en [isolation par l'extérieur](/leads-isolation-thermique-exterieur), 35 € HT en [photovoltaïque](/leads-panneaux-solaires), les autres thématiques sur devis. Les particuliers ont demandé eux-mêmes à être rappelés, après une publicité Meta payée par Kairn. Test possible dès 10 contacts, sans abonnement ni engagement. Un contact en doublon ou hors zone signalé est remplacé après vérification. Kairn ne garantit pas de chantiers : votre taux de signature dépend aussi de votre rappel et de votre offre.
 
 Pour voir toutes les thématiques : [le catalogue des leads](/leads). Pour commander ou demander un devis : [commander](/commander).
 

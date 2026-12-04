@@ -9,7 +9,7 @@ cover:
   caption: "coefficient Coup de pouce PAC des ménages en précarité non très modestes"
 servicePage: /leads-pompe-a-chaleur
 ctaTitle: "Vous installez des pompes à chaleur ?"
-ctaText: "Kairn paie la publicité et vous envoie des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur, chaque contact à vous seul. Dès 50 contacts, sans engagement ni abonnement."
+ctaText: "Kairn paie la publicité et vous envoie des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur, chaque contact à vous seul. Dès 10 contacts, sans engagement ni abonnement."
 related:
   - demarchage-telephonique-renovation-energetique-2026
   - rappeler-un-lead-renovation
@@ -174,7 +174,7 @@ Côté acquisition, la nouvelle règle pousse à revoir deux choses :
 
 ## Si vous voulez des contacts sans démarcher
 
-Kairn vend des leads pompe à chaleur exclusifs : des propriétaires qui ont rempli eux-mêmes une demande pour être rappelés, après une publicité Meta payée par Kairn. Chaque contact n'est envoyé qu'**à un seul installateur**, au prix de **28 € HT** le contact, à partir de 50 contacts, sans engagement ni abonnement. Un contact hors zone ou en doublon que vous signalez est remplacé après vérification.
+Kairn vend des leads pompe à chaleur exclusifs : des propriétaires qui ont rempli eux-mêmes une demande pour être rappelés, après une publicité Meta payée par Kairn. Chaque contact n'est envoyé qu'**à un seul installateur**, au prix de **28 € HT** le contact (**25 € HT** dès 100 leads), test possible dès 10 contacts, sans engagement ni abonnement. Un contact hors zone ou en doublon que vous signalez est remplacé après vérification.
 
 Kairn ne garantit pas de chantiers : ce que vous signez dépend de votre rappel, de votre chiffrage et de votre devis. C'est justement là que les nouvelles règles comptent : posez les trois questions ci-dessus au premier appel, et vous chiffrez juste dès la visite. Le détail de l'offre est sur la page [leads pompe à chaleur](/leads-pompe-a-chaleur), et vous pouvez [commander vos premiers contacts](/commander). Pour comparer avec d'autres fournisseurs, lisez [notre article sur le prix d'un lead pompe à chaleur](/blog/prix-lead-pompe-a-chaleur-isolation-photovoltaique-2026).
 

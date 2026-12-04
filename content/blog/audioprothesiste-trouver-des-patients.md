@@ -9,7 +9,7 @@ cover:
   caption: "le seul objet légitime d'un appel à un futur patient"
 servicePage: /leads-appareils-auditifs
 ctaTitle: "Votre agenda de bilans a des creux ?"
-ctaText: "Kairn envoie à un seul centre des personnes qui ont demandé elles-mêmes un bilan auditif près de chez elles. Sur devis, dès 50 contacts, sans engagement."
+ctaText: "Kairn envoie à un seul centre des personnes qui ont demandé elles-mêmes un bilan auditif près de chez elles. Sur devis, dès 10 contacts, sans engagement."
 related:
   - lead-exclusif-ou-mutualise
   - cout-par-lead-calcul
@@ -26,7 +26,7 @@ faq:
   - q: "Quel est le meilleur canal pour trouver des patients en centre auditif ?"
     a: "Il n'y en a pas un seul. Les médecins prescripteurs et votre fiche d'établissement sur Google amènent des personnes déjà décidées ; la publicité locale (Meta, Google) et les leads exclusifs remplissent l'agenda de bilans quand le bouche-à-oreille ne suffit pas. Comparez-les sur le coût par appareillage, pas sur le coût par contact."
   - q: "Combien coûte un lead audition chez Kairn ?"
-    a: "Le prix est sur devis : il dépend de la zone autour de votre centre, du volume et des critères retenus, comme la tranche d'âge. Kairn paie la publicité, sans abonnement, dès 50 contacts. Chaque contact n'est envoyé qu'à un seul centre. Kairn ne garantit ni bilans ni appareillages."
+    a: "Le prix est sur devis : il dépend de la zone autour de votre centre, du volume et des critères retenus, comme la tranche d'âge. Kairn paie la publicité, sans abonnement, dès 10 contacts. Chaque contact n'est envoyé qu'à un seul centre. Kairn ne garantit ni bilans ni appareillages."
 ---
 
 Pour trouver des patients, un audioprothésiste a trois leviers : les prescripteurs (ORL, médecins traitants), sa visibilité locale (fiche Google, vitrine, bouche-à-oreille) et l'acquisition payante (publicité locale ou leads de personnes qui demandent un bilan). La règle qui encadre les deux derniers est simple : chaque contact doit mener à un **bilan dans votre centre**, jamais à une vente à distance ou à domicile, que l'article L4361-7 du Code de la santé publique interdit.
@@ -139,7 +139,7 @@ Nous ne donnons pas de « taux de transformation moyen » du lead à l'appareill
 
 ## Ce que fait Kairn
 
-Kairn diffuse des publicités Meta, payées par Kairn, ciblées sur la zone de votre centre. Les personnes intéressées remplissent elles-mêmes une demande de bilan auditif dans un formulaire qui **nomme votre centre**, sans aucune question de santé : tranche d'âge, code postal, délai. Chaque contact n'est envoyé qu'à **un seul audioprothésiste** et arrive chaque jour dans votre espace client (CRM, export). Le prix est sur devis, sans abonnement ni engagement, dès 50 contacts. Un contact en doublon ou hors zone est remplacé après vérification. Kairn ne garantit ni bilans ni appareillages : c'est votre appel et votre bilan qui font la suite. Le détail est sur la page [leads appareils auditifs](/leads-appareils-auditifs), et les autres secteurs sur [la page leads](/leads).
+Kairn diffuse des publicités Meta, payées par Kairn, ciblées sur la zone de votre centre. Les personnes intéressées remplissent elles-mêmes une demande de bilan auditif dans un formulaire qui **nomme votre centre**, sans aucune question de santé : tranche d'âge, code postal, délai. Chaque contact n'est envoyé qu'à **un seul audioprothésiste** et arrive chaque jour dans votre espace client (CRM, export). Le prix est sur devis, sans abonnement ni engagement, dès 10 contacts. Un contact en doublon ou hors zone est remplacé après vérification. Kairn ne garantit ni bilans ni appareillages : c'est votre appel et votre bilan qui font la suite. Le détail est sur la page [leads appareils auditifs](/leads-appareils-auditifs), et les autres secteurs sur [la page leads](/leads).
 
 ## À retenir
 

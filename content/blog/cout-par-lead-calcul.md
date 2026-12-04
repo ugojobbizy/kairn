@@ -146,6 +146,6 @@ C'est la condition pour répondre à la seule question qui compte : **quelle pub
 
 - [Calculateur gratuit : votre coût par chantier signé et le prix maximum d’un lead](/calculateur-cout-par-chantier)
 - [Tous nos leads exclusifs, par secteur](/leads)
-- [Leads pompe à chaleur exclusifs (28 € HT le contact)](/leads-pompe-a-chaleur)
+- [Leads pompe à chaleur exclusifs (28 € HT le contact, 25 € HT dès 100 leads)](/leads-pompe-a-chaleur)
 - [Génération de leads : définition, méthodes, coûts et règles en France (guide 2026)](/blog/generation-de-leads-definition-guide)
 - [Fournisseur de leads : 12 questions à poser avant d'acheter des leads qualifiés](/blog/fournisseur-de-leads-comment-choisir)

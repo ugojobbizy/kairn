@@ -9,7 +9,7 @@ cover:
   caption: "à connaître avant d'appeler un lead photovoltaïque : statut, logement, toit, facture"
 servicePage: /leads-panneaux-solaires
 ctaTitle: "Vous voulez des leads solaires que vous êtes seul à rappeler ?"
-ctaText: "Kairn vous envoie des propriétaires qui ont demandé eux-mêmes à être rappelés pour des panneaux solaires, avec leur toiture et leur facture : 35 € HT le contact, envoyé à vous seul, dès 50 contacts et sans engagement."
+ctaText: "Kairn vous envoie des propriétaires qui ont demandé eux-mêmes à être rappelés pour des panneaux solaires, avec leur toiture et leur facture : 35 € HT le contact, envoyé à vous seul, dès 10 contacts et sans engagement."
 related:
   - installateur-photovoltaique-trouver-des-clients-2026
   - prix-lead-pompe-a-chaleur-isolation-photovoltaique-2026
@@ -18,7 +18,7 @@ faq:
   - q: "Qu'est-ce qu'un bon lead photovoltaïque ?"
     a: "C'est un particulier qui a demandé lui-même à être rappelé pour un projet de panneaux solaires, et dont la fiche vous dit avant l'appel s'il est propriétaire, s'il vit en maison, comment est orienté son toit et combien il paie d'électricité. Avec ces quatre informations, vous écartez au téléphone les projets impossibles avant de vous déplacer."
   - q: "Combien coûte un lead photovoltaïque en 2026 ?"
-    a: "Chez Kairn, 35 € HT pour un lead exclusif, envoyé à un seul installateur, dès 50 contacts. Ailleurs, les prix publics vont par exemple de 30 € HT à 79 € HT chez ECOdevis selon le niveau de qualification, avec jusqu'à trois professionnels par demande. Le seul chiffre comparable d'une offre à l'autre est le coût par chantier signé."
+    a: "Chez Kairn, 35 € HT pour un lead exclusif, envoyé à un seul installateur, dès 10 contacts. Ailleurs, les prix publics vont par exemple de 30 € HT à 79 € HT chez ECOdevis selon le niveau de qualification, avec jusqu'à trois professionnels par demande. Le seul chiffre comparable d'une offre à l'autre est le coût par chantier signé."
   - q: "Faut-il acheter des leads photovoltaïques exclusifs ou partagés ?"
     a: "Un lead partagé coûte souvent moins cher à l'unité, mais plusieurs installateurs rappellent la même personne et la comparent sur le prix. Un lead exclusif coûte plus cher, mais vous êtes seul à présenter votre étude. Mesurez votre taux de signature sur chaque source et divisez le prix du lead par ce taux pour trancher."
   - q: "Quelles questions poser à un vendeur de leads solaires avant de commander ?"
@@ -122,7 +122,7 @@ Les grilles de prix publiques sont rares dans le photovoltaïque. Voici ce qui e
 
 | Vendeur | Prix affiché | Nombre d'installateurs par contact |
 |---|---|---|
-| Kairn | 35 € HT, dès 50 contacts, sans engagement | 1 (exclusif) |
+| Kairn | 35 € HT, dès 10 contacts, sans engagement | 1 (exclusif) |
 | ECOdevis (les-energies-renouvelables.eu) | 30 € HT « photovoltaïque classique », 79 € HT « photovoltaïque qualifié » (page intitulée « tarifs de lancement ») | Jusqu'à 3, les trois premiers à répondre |
 | Habitatpresto Pro | Fourchette annoncée de 25 à 70 € par lead qualifié, sans grille détaillée | Non précisé sur la page |
 | Effy Pro | Aucun prix affiché, leads « mutualisés ou exclusifs selon la formule » | Non précisé sur la page |
@@ -161,7 +161,7 @@ Pour aller plus loin dans le choix d'un vendeur, [notre article sur le choix d'u
 
 Kairn diffuse dans votre zone des publicités Meta, qu'il paie, centrées sur la facture d'électricité et l'autoconsommation. Chaque contact a rempli lui-même une demande de rappel pour un projet de panneaux solaires, et la fiche indique son **statut** (propriétaire ou locataire), son **logement** (maison ou appartement), sa **toiture** (orientation et couverture) et la **tranche de sa facture d'électricité**. Vous arrivez au premier appel en sachant si le projet tient.
 
-Chaque contact est envoyé à **un seul installateur**. Le prix est de **35 € HT** le contact, dès 50 contacts, sans abonnement ni engagement. Les contacts arrivent dans votre espace client. Un contact en doublon ou hors zone que vous signalez est remplacé après vérification. Le détail est sur la page [leads panneaux solaires](/leads-panneaux-solaires), et vous pouvez [passer commande en ligne](/commander).
+Chaque contact est envoyé à **un seul installateur**. Le prix est de **35 € HT** le contact, dès 10 contacts, sans abonnement ni engagement. Les contacts arrivent dans votre espace client. Un contact en doublon ou hors zone que vous signalez est remplacé après vérification. Le détail est sur la page [leads panneaux solaires](/leads-panneaux-solaires), et vous pouvez [passer commande en ligne](/commander).
 
 Kairn ne garantit pas de chantiers : ce que vous signez dépend de votre rappel, de votre étude et de votre zone. C'est pour cela que la grille de test ci-dessus vaut aussi pour nous.
 

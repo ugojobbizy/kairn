@@ -9,7 +9,7 @@ cover:
   caption: "des déménagements ont lieu de juin à septembre"
 servicePage: /leads-demenagement
 ctaTitle: "Vos camions restent au dépôt hors saison ?"
-ctaText: "Kairn envoie à un seul déménageur des particuliers qui ont demandé eux-mêmes un devis, avec le volume, la date, le trajet et l'étage. Sur devis, dès 50 contacts, sans engagement."
+ctaText: "Kairn envoie à un seul déménageur des particuliers qui ont demandé eux-mêmes un devis, avec le volume, la date, le trajet et l'étage. Sur devis, dès 10 contacts, sans engagement."
 related:
   - lead-exclusif-ou-mutualise
   - cout-par-lead-calcul
@@ -26,7 +26,7 @@ faq:
   - q: "Le devis de déménagement est-il obligatoire ?"
     a: "Oui. Le déménageur doit remettre un devis gratuit avant la signature du contrat, avec des mentions obligatoires dont le volume du mobilier, d'après service-public.fr (page vérifiée le 23/01/2026). La déclaration de valeur et la lettre de voiture complètent le dossier."
   - q: "Combien coûte un lead déménagement chez Kairn ?"
-    a: "Le prix est sur devis : il dépend de votre zone, du volume commandé et des critères retenus, par exemple un minimum de m³ ou la longue distance seule. Kairn paie la publicité, sans abonnement, dès 50 contacts. Chaque demande n'est envoyée qu'à un seul déménageur. Kairn ne garantit pas de déménagements signés."
+    a: "Le prix est sur devis : il dépend de votre zone, du volume commandé et des critères retenus, par exemple un minimum de m³ ou la longue distance seule. Kairn paie la publicité, sans abonnement, dès 10 contacts. Chaque demande n'est envoyée qu'à un seul déménageur. Kairn ne garantit pas de déménagements signés."
 ---
 
 Un déménageur trouve des clients par trois voies : la recommandation (anciens clients, agences immobilières, entreprises), sa visibilité locale (fiche Google, avis, site) et l'acquisition payante (publicité ou demandes de devis achetées). Les deux premières suivent la saison ; la troisième se règle mois par mois, ce qui en fait l'outil pour remplir les camions **d'octobre à mai**, quand la demande spontanée baisse.
@@ -122,7 +122,7 @@ Un exemple, avec des chiffres d'illustration et non des moyennes de marché : 50
 
 ## Ce que fait Kairn
 
-Kairn diffuse des publicités Meta, payées par Kairn, ciblées sur votre zone. Les particuliers intéressés remplissent eux-mêmes une demande de devis dans un formulaire qui **nomme votre entreprise** : volume estimé en m³, date souhaitée, villes de départ et d'arrivée, étage et ascenseur. Chaque demande n'est envoyée qu'à **un seul déménageur** et arrive chaque jour dans votre espace client (CRM, export), avec la date et l'heure de la demande. Vous choisissez le volume à chaque commande, sans abonnement ni engagement, dès 50 contacts : moins en haute saison, davantage quand le planning a des trous. Un seuil de volume ou une zone de départ et d'arrivée se règlent avec vous avant le lancement. Le prix est sur devis. Un contact en doublon ou hors zone est remplacé après vérification. Kairn ne garantit pas de déménagements signés. Le détail est sur la page [leads déménagement](/leads-demenagement), et les autres secteurs sur [la page leads](/leads).
+Kairn diffuse des publicités Meta, payées par Kairn, ciblées sur votre zone. Les particuliers intéressés remplissent eux-mêmes une demande de devis dans un formulaire qui **nomme votre entreprise** : volume estimé en m³, date souhaitée, villes de départ et d'arrivée, étage et ascenseur. Chaque demande n'est envoyée qu'à **un seul déménageur** et arrive chaque jour dans votre espace client (CRM, export), avec la date et l'heure de la demande. Vous choisissez le volume à chaque commande, sans abonnement ni engagement, dès 10 contacts : moins en haute saison, davantage quand le planning a des trous. Un seuil de volume ou une zone de départ et d'arrivée se règlent avec vous avant le lancement. Le prix est sur devis. Un contact en doublon ou hors zone est remplacé après vérification. Kairn ne garantit pas de déménagements signés. Le détail est sur la page [leads déménagement](/leads-demenagement), et les autres secteurs sur [la page leads](/leads).
 
 ## À retenir
 

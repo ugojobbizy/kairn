@@ -17,7 +17,7 @@ export const CONTENUS = {
   // ───────────────────────────── Pompe à chaleur ─────────────────────────────
   'leads-pompe-a-chaleur': {
     h1: ['Leads pompe à chaleur', 'exclusifs, chaque jour.'],
-    chapo: 'Un lead pompe à chaleur exclusif coûte 28 € HT chez Kairn, transmis à un seul installateur, sans engagement, à partir de 50 contacts. C’est un particulier qui a demandé lui-même à être rappelé pour installer une PAC, après une publicité Meta dédiée à votre zone.',
+    chapo: 'Un lead pompe à chaleur exclusif coûte 28 € HT chez Kairn, et 25 € HT dès 100 contacts, transmis à un seul installateur, sans engagement, dès 10 contacts. C’est un particulier qui a demandé lui-même à être rappelé pour installer une PAC, après une publicité Meta dédiée à votre zone.',
     motTitre: 'pompe à chaleur',
     motCommande: 'PAC',
     pourLe: 'aux projets de pompe à chaleur',
@@ -60,9 +60,9 @@ export const CONTENUS = {
       ]],
       LEGAL_RESPONSABLE,
     ],
-    prixTexte: '28 € HT le contact, payé sur bon de commande, par virement. Kairn paie la publicité : vous n’avancez aucun budget, vous payez les contacts livrés. Le prix ne dépend ni du département ni du volume commandé.',
+    prixTexte: '28 € HT le contact, et 25 € HT dès 100 contacts, payé sur bon de commande, par virement. Kairn paie la publicité : vous n’avancez aucun budget, vous payez les contacts livrés. Le prix ne dépend pas du département. Pour tester, une première commande se fait dès 10 contacts.',
     faq: [
-      ['Combien coûte un lead pompe à chaleur ?', '28 € HT le contact chez Kairn, payé sur bon de commande par virement. La publicité est payée par Kairn : vous ne payez que les contacts livrés, sans abonnement. Première commande à partir de 50 contacts.'],
+      ['Combien coûte un lead pompe à chaleur ?', '28 € HT le contact chez Kairn, et 25 € HT dès 100 contacts, payé sur bon de commande par virement. La publicité est payée par Kairn : vous ne payez que les contacts livrés, sans abonnement. Première commande dès 10 contacts.'],
       ['Un lead PAC est-il vendu à plusieurs installateurs ?', 'Non. Chaque contact est envoyé à un seul installateur et n’est jamais revendu. La campagne qui le produit est dédiée à la pompe à chaleur et à votre zone.'],
       ['Dans quel délai faut-il rappeler un lead PAC ?', 'Le plus vite possible, idéalement dans l’heure : la personne a encore son projet en tête. La loi fixe aussi une limite : en rénovation énergétique, l’appel doit avoir lieu dans les 5 jours ouvrables qui suivent la demande (art. R223-4 du Code de la consommation). Chaque contact arrive avec la date et l’heure de sa demande.'],
       ['Faut-il être RGE pour acheter des leads pompe à chaleur ?', 'Les aides de l’État (MaPrimeRénov’, primes CEE) exigent une pose par une entreprise RGE QualiPAC. Sans qualification, vous pouvez rappeler les contacts, mais une partie des particuliers comptera sur ces aides : mieux vaut le savoir avant de commander.'],
@@ -81,7 +81,7 @@ export const CONTENUS = {
       "Leads panneaux solaires",
       "pour l’autoconsommation."
     ],
-    "chapo": "Un lead panneaux solaires exclusif coûte 35 € HT chez Kairn, envoyé à un seul installateur photovoltaïque, sans engagement, à partir de 50 contacts. C’est un propriétaire qui a demandé lui-même à être rappelé pour un projet de panneaux sur son toit, après une publicité Meta diffusée dans votre zone et centrée sur sa facture d’électricité.",
+    "chapo": "Un lead panneaux solaires exclusif coûte 35 € HT chez Kairn, envoyé à un seul installateur photovoltaïque, sans engagement, dès 10 contacts. C’est un propriétaire qui a demandé lui-même à être rappelé pour un projet de panneaux sur son toit, après une publicité Meta diffusée dans votre zone et centrée sur sa facture d’électricité.",
     "motTitre": "panneaux solaires",
     "motCommande": "photovoltaïque",
     "pourLe": "aux projets de panneaux solaires",
@@ -235,7 +235,7 @@ export const CONTENUS = {
     "faq": [
       [
         "Combien coûte un lead panneaux solaires ?",
-        "35 € HT le contact chez Kairn, payé sur bon de commande par virement. La publicité est payée par Kairn : vous ne payez que les contacts livrés, sans abonnement. Première commande à partir de 50 contacts."
+        "35 € HT le contact chez Kairn, payé sur bon de commande par virement. La publicité est payée par Kairn : vous ne payez que les contacts livrés, sans abonnement. Première commande dès 10 contacts."
       ],
       [
         "Un lead photovoltaïque est-il vendu à plusieurs installateurs ?",
@@ -279,7 +279,7 @@ export const CONTENUS = {
       "Leads isolation thermique par l’extérieur",
       "pour les façadiers."
     ],
-    "chapo": "Un lead ITE exclusif coûte 27 € HT chez Kairn, envoyé à une seule entreprise d’isolation, sans engagement, à partir de 50 contacts. C’est un propriétaire de maison individuelle qui a demandé lui-même à être rappelé pour isoler ses murs par l’extérieur, après une publicité Meta diffusée dans votre zone.",
+    "chapo": "Un lead ITE exclusif coûte 27 € HT chez Kairn, envoyé à une seule entreprise d’isolation, sans engagement, dès 10 contacts. C’est un propriétaire de maison individuelle qui a demandé lui-même à être rappelé pour isoler ses murs par l’extérieur, après une publicité Meta diffusée dans votre zone.",
     "motTitre": "ITE",
     "motCommande": "ITE",
     "pourLe": "aux projets d’isolation par l’extérieur",
@@ -427,7 +427,7 @@ export const CONTENUS = {
     "faq": [
       [
         "Combien coûte un lead ITE ?",
-        "27 € HT le contact chez Kairn, payé sur bon de commande par virement. La publicité est payée par Kairn : vous ne payez que les contacts livrés, sans abonnement. Première commande à partir de 50 contacts."
+        "27 € HT le contact chez Kairn, payé sur bon de commande par virement. La publicité est payée par Kairn : vous ne payez que les contacts livrés, sans abonnement. Première commande dès 10 contacts."
       ],
       [
         "L’isolation thermique par l’extérieur est-elle encore aidée en 2026 ?",
@@ -471,7 +471,7 @@ export const CONTENUS = {
       "Leads isolation des combles",
       "perdus ou aménagés."
     ],
-    "chapo": "Un lead isolation des combles chez Kairn est vendu sur devis, à une seule entreprise d’isolation, sans engagement, à partir de 50 contacts. C’est un propriétaire qui a demandé lui-même à être rappelé pour isoler ses combles perdus ou ses rampants, après une publicité Meta diffusée dans votre zone, et qui a précisé l’accès et la surface.",
+    "chapo": "Un lead isolation des combles chez Kairn est vendu sur devis, à une seule entreprise d’isolation, sans engagement, dès 10 contacts. C’est un propriétaire qui a demandé lui-même à être rappelé pour isoler ses combles perdus ou ses rampants, après une publicité Meta diffusée dans votre zone, et qui a précisé l’accès et la surface.",
     "motTitre": "isolation des combles",
     "motCommande": "combles",
     "pourLe": "aux projets d’isolation des combles",
@@ -619,7 +619,7 @@ export const CONTENUS = {
     "faq": [
       [
         "Combien coûte un lead isolation des combles ?",
-        "Le prix est sur devis : il dépend de votre zone, du volume commandé et de vos critères, et il vous est donné avant toute commande. Kairn paie la publicité, vous ne payez que les contacts livrés, sans abonnement. Première commande à partir de 50 contacts."
+        "Le prix est sur devis : il dépend de votre zone, du volume commandé et de vos critères, et il vous est donné avant toute commande. Kairn paie la publicité, vous ne payez que les contacts livrés, sans abonnement. Première commande dès 10 contacts."
       ],
       [
         "Puis-je recevoir seulement des combles perdus, ou seulement des rampants ?",
@@ -663,7 +663,7 @@ export const CONTENUS = {
       "Leads toiture",
       "pour les couvreurs."
     ],
-    "chapo": "Un lead toiture chez Kairn est vendu sur devis, à un seul couvreur, sans engagement, à partir de 50 contacts. C’est un propriétaire qui a demandé lui-même à être rappelé pour sa couverture, sa charpente ou sa zinguerie, après une publicité Meta diffusée dans votre zone, en précisant la nature des travaux et leur urgence.",
+    "chapo": "Un lead toiture chez Kairn est vendu sur devis, à un seul couvreur, sans engagement, dès 10 contacts. C’est un propriétaire qui a demandé lui-même à être rappelé pour sa couverture, sa charpente ou sa zinguerie, après une publicité Meta diffusée dans votre zone, en précisant la nature des travaux et leur urgence.",
     "motTitre": "toiture",
     "motCommande": "toiture",
     "pourLe": "aux travaux de toiture",
@@ -831,7 +831,7 @@ export const CONTENUS = {
     "faq": [
       [
         "Combien coûte un lead toiture ?",
-        "Le prix est sur devis : il dépend de votre zone, du volume commandé et des travaux que vous voulez recevoir, et il vous est donné avant toute commande. Kairn paie la publicité, vous ne payez que les contacts livrés, sans abonnement. Première commande à partir de 50 contacts."
+        "Le prix est sur devis : il dépend de votre zone, du volume commandé et des travaux que vous voulez recevoir, et il vous est donné avant toute commande. Kairn paie la publicité, vous ne payez que les contacts livrés, sans abonnement. Première commande dès 10 contacts."
       ],
       [
         "Puis-je séparer réfection, fuite, zinguerie et démoussage ?",
@@ -875,7 +875,7 @@ export const CONTENUS = {
       "Leads fenêtres et menuiserie",
       "pour les poseurs."
     ],
-    "chapo": "Un lead fenêtres et menuiserie chez Kairn est vendu sur devis, à un seul menuisier poseur, sans engagement, à partir de 50 contacts. C’est un propriétaire qui a demandé lui-même à être rappelé pour remplacer ses fenêtres, ses portes ou ses volets, après une publicité Meta diffusée dans votre zone, en indiquant combien d’ouvertures sont concernées.",
+    "chapo": "Un lead fenêtres et menuiserie chez Kairn est vendu sur devis, à un seul menuisier poseur, sans engagement, dès 10 contacts. C’est un propriétaire qui a demandé lui-même à être rappelé pour remplacer ses fenêtres, ses portes ou ses volets, après une publicité Meta diffusée dans votre zone, en indiquant combien d’ouvertures sont concernées.",
     "motTitre": "fenêtres et menuiserie",
     "motCommande": "menuiserie",
     "pourLe": "aux projets de fenêtres et menuiserie",
@@ -1030,7 +1030,7 @@ export const CONTENUS = {
     "faq": [
       [
         "Combien coûte un lead fenêtres ?",
-        "Le prix est sur devis : il dépend de votre zone, du volume commandé et de vos critères, et il vous est donné avant toute commande. Kairn paie la publicité, vous ne payez que les contacts livrés, sans abonnement. Première commande à partir de 50 contacts."
+        "Le prix est sur devis : il dépend de votre zone, du volume commandé et de vos critères, et il vous est donné avant toute commande. Kairn paie la publicité, vous ne payez que les contacts livrés, sans abonnement. Première commande dès 10 contacts."
       ],
       [
         "Puis-je fixer un nombre minimum de fenêtres par contact ?",
@@ -1074,7 +1074,7 @@ export const CONTENUS = {
       "Leads appareils auditifs",
       "pour remplir votre agenda de bilans."
     ],
-    "chapo": "Un lead audition exclusif est vendu sur devis chez Kairn à un seul audioprothésiste, sans engagement, à partir de 50 contacts : c’est une personne qui a demandé elle-même à faire un bilan auditif dans un centre proche de chez elle. La demande naît d’une publicité Meta dédiée à votre zone, et votre appel sert à fixer ce bilan, jamais à vendre un appareil à distance.",
+    "chapo": "Un lead audition exclusif est vendu sur devis chez Kairn à un seul audioprothésiste, sans engagement, dès 10 contacts : c’est une personne qui a demandé elle-même à faire un bilan auditif dans un centre proche de chez elle. La demande naît d’une publicité Meta dédiée à votre zone, et votre appel sert à fixer ce bilan, jamais à vendre un appareil à distance.",
     "motTitre": "appareils auditifs",
     "motCommande": "audition",
     "pourLe": "aux projets de bilan auditif",
@@ -1263,7 +1263,7 @@ export const CONTENUS = {
     "faq": [
       [
         "Combien coûte un lead appareils auditifs ?",
-        "Le prix est sur devis : il dépend de la zone autour de votre centre, du volume commandé et des critères retenus, comme la tranche d’âge. Il vous est donné avant toute commande. Kairn paie la publicité, sans abonnement, et la première commande commence à 50 contacts."
+        "Le prix est sur devis : il dépend de la zone autour de votre centre, du volume commandé et des critères retenus, comme la tranche d’âge. Il vous est donné avant toute commande. Kairn paie la publicité, sans abonnement, et la première commande commence à 10 contacts."
       ],
       [
         "Un lead audition est-il envoyé à plusieurs centres ?",
@@ -1306,7 +1306,7 @@ export const CONTENUS = {
       "Leads formation professionnelle",
       "des entreprises qui veulent former."
     ],
-    "chapo": "Un lead formation professionnelle exclusif est vendu sur devis chez Kairn à un seul organisme de formation, sans engagement, à partir de 50 contacts : c’est un dirigeant ou un responsable RH qui a demandé lui-même à être rappelé pour former ses salariés. Il précise le thème, le nombre de personnes et le financement prévu, fonds propres de l’entreprise ou OPCO.",
+    "chapo": "Un lead formation professionnelle exclusif est vendu sur devis chez Kairn à un seul organisme de formation, sans engagement, dès 10 contacts : c’est un dirigeant ou un responsable RH qui a demandé lui-même à être rappelé pour former ses salariés. Il précise le thème, le nombre de personnes et le financement prévu, fonds propres de l’entreprise ou OPCO.",
     "motTitre": "formation professionnelle",
     "motCommande": "formation",
     "pourLe": "aux projets de formation en entreprise",
@@ -1487,7 +1487,7 @@ export const CONTENUS = {
     "faq": [
       [
         "Combien coûte un lead formation professionnelle ?",
-        "Le prix est sur devis : il dépend de la zone, du volume, du thème de formation et de la taille d’entreprise visée. Il vous est donné avant toute commande. Kairn paie la publicité, sans abonnement, et la première commande commence à 50 contacts."
+        "Le prix est sur devis : il dépend de la zone, du volume, du thème de formation et de la taille d’entreprise visée. Il vous est donné avant toute commande. Kairn paie la publicité, sans abonnement, et la première commande commence à 10 contacts."
       ],
       [
         "Les leads sont-ils revendus à d’autres organismes ?",
@@ -1530,7 +1530,7 @@ export const CONTENUS = {
       "Leads déménagement",
       "avec le volume et la date."
     ],
-    "chapo": "Un lead déménagement exclusif est vendu sur devis chez Kairn à un seul déménageur, sans engagement, à partir de 50 contacts : c’est un particulier qui a demandé lui-même un devis pour son déménagement. Il indique le volume en m³, la date, les villes de départ et d’arrivée, l’étage et l’ascenseur, de quoi chiffrer avant même la visite technique.",
+    "chapo": "Un lead déménagement exclusif est vendu sur devis chez Kairn à un seul déménageur, sans engagement, dès 10 contacts : c’est un particulier qui a demandé lui-même un devis pour son déménagement. Il indique le volume en m³, la date, les villes de départ et d’arrivée, l’étage et l’ascenseur, de quoi chiffrer avant même la visite technique.",
     "motTitre": "déménagement",
     "motCommande": "déménagement",
     "pourLe": "aux projets de déménagement",
@@ -1704,7 +1704,7 @@ export const CONTENUS = {
     "faq": [
       [
         "Combien coûte un lead déménagement ?",
-        "Le prix est sur devis : il dépend de votre zone, du volume commandé et des critères retenus, par exemple un minimum de m³ ou la longue distance seule. Il vous est donné avant toute commande. Kairn paie la publicité, sans abonnement, et la première commande commence à 50 contacts."
+        "Le prix est sur devis : il dépend de votre zone, du volume commandé et des critères retenus, par exemple un minimum de m³ ou la longue distance seule. Il vous est donné avant toute commande. Kairn paie la publicité, sans abonnement, et la première commande commence à 10 contacts."
       ],
       [
         "Le lead est-il envoyé à plusieurs déménageurs ?",
@@ -1747,7 +1747,7 @@ export const CONTENUS = {
       "Leads regroupement de crédits",
       "pour courtiers IOBSP."
     ],
-    "chapo": "Un lead regroupement de crédits Kairn est un particulier qui a demandé lui-même à être rappelé pour regrouper ses crédits, transmis à un seul courtier IOBSP ou établissement, sur devis, sans engagement, à partir de 50 contacts. Il a rempli sa demande après une publicité Meta qui n’affiche ni taux ni mensualité, et qui vous nomme comme celui qui rappellera.",
+    "chapo": "Un lead regroupement de crédits Kairn est un particulier qui a demandé lui-même à être rappelé pour regrouper ses crédits, transmis à un seul courtier IOBSP ou établissement, sur devis, sans engagement, dès 10 contacts. Il a rempli sa demande après une publicité Meta qui n’affiche ni taux ni mensualité, et qui vous nomme comme celui qui rappellera.",
     "motTitre": "regroupement de crédits",
     "motCommande": "rachat de crédit",
     "pourLe": "aux projets de regroupement de crédits",
@@ -1973,7 +1973,7 @@ export const CONTENUS = {
       "Leads assurance",
       "pour courtiers et agents."
     ],
-    "chapo": "Un lead assurance Kairn est un particulier qui a demandé lui-même à être rappelé au sujet de sa mutuelle, de son assurance de prêt ou d’un contrat obsèques, transmis à un seul courtier, agent ou assureur, sur devis, sans engagement, à partir de 50 contacts. Le formulaire vous nomme : la personne sait qui va l’appeler.",
+    "chapo": "Un lead assurance Kairn est un particulier qui a demandé lui-même à être rappelé au sujet de sa mutuelle, de son assurance de prêt ou d’un contrat obsèques, transmis à un seul courtier, agent ou assureur, sur devis, sans engagement, dès 10 contacts. Le formulaire vous nomme : la personne sait qui va l’appeler.",
     "motTitre": "assurance",
     "motCommande": "assurance",
     "pourLe": "aux projets d’assurance",
@@ -2157,7 +2157,7 @@ export const CONTENUS = {
     "faq": [
       [
         "Combien coûte un lead assurance ?",
-        "Le prix est sur devis, car il varie d’une branche à l’autre : une demande de mutuelle, d’assurance de prêt ou de contrat obsèques ne se qualifie pas de la même façon. Il dépend aussi de la zone, du volume et de vos critères, et vous est donné avant toute commande. Kairn paie la publicité, sans abonnement, première commande à partir de 50 contacts."
+        "Le prix est sur devis, car il varie d’une branche à l’autre : une demande de mutuelle, d’assurance de prêt ou de contrat obsèques ne se qualifie pas de la même façon. Il dépend aussi de la zone, du volume et de vos critères, et vous est donné avant toute commande. Kairn paie la publicité, sans abonnement, première commande dès 10 contacts."
       ],
       [
         "Quelles branches sont couvertes ?",
@@ -2201,7 +2201,7 @@ export const CONTENUS = {
       "Leads mutuelle santé",
       "seniors et actifs."
     ],
-    "chapo": "Un lead mutuelle santé Kairn est un particulier, souvent senior, qui a demandé lui-même à être rappelé pour revoir sa complémentaire santé, transmis à un seul courtier ou organisme, sur devis, sans engagement, à partir de 50 contacts. Le formulaire porte sur ses besoins de remboursement et ne lui pose aucune question sur sa santé.",
+    "chapo": "Un lead mutuelle santé Kairn est un particulier, souvent senior, qui a demandé lui-même à être rappelé pour revoir sa complémentaire santé, transmis à un seul courtier ou organisme, sur devis, sans engagement, dès 10 contacts. Le formulaire porte sur ses besoins de remboursement et ne lui pose aucune question sur sa santé.",
     "motTitre": "mutuelle santé",
     "motCommande": "mutuelle",
     "pourLe": "aux projets de mutuelle santé",
@@ -2423,7 +2423,7 @@ export const CONTENUS = {
       "Leads assurance emprunteur",
       "portés par la loi Lemoine."
     ],
-    "chapo": "Un lead assurance emprunteur Kairn est un particulier qui a demandé lui-même à être rappelé pour changer l’assurance de son prêt immobilier, transmis à un seul courtier ou assureur, sur devis, sans engagement, à partir de 50 contacts. Depuis la loi Lemoine, il peut en changer à tout moment, et le formulaire ne lui pose aucune question de santé.",
+    "chapo": "Un lead assurance emprunteur Kairn est un particulier qui a demandé lui-même à être rappelé pour changer l’assurance de son prêt immobilier, transmis à un seul courtier ou assureur, sur devis, sans engagement, dès 10 contacts. Depuis la loi Lemoine, il peut en changer à tout moment, et le formulaire ne lui pose aucune question de santé.",
     "motTitre": "assurance emprunteur",
     "motCommande": "emprunteur",
     "pourLe": "aux projets d’assurance emprunteur",
@@ -2655,7 +2655,7 @@ export const CONTENUS = {
       "Leads contrat obsèques",
       "pour courtiers et assureurs."
     ],
-    "chapo": "Un lead contrat obsèques Kairn est un particulier qui a demandé lui-même à être rappelé pour financer ses obsèques par un contrat d’assurance, transmis à un seul courtier ou assureur, sur devis, sans engagement, à partir de 50 contacts. Kairn ne propose aucune prestation funéraire et ne cible jamais des familles en deuil.",
+    "chapo": "Un lead contrat obsèques Kairn est un particulier qui a demandé lui-même à être rappelé pour financer ses obsèques par un contrat d’assurance, transmis à un seul courtier ou assureur, sur devis, sans engagement, dès 10 contacts. Kairn ne propose aucune prestation funéraire et ne cible jamais des familles en deuil.",
     "motTitre": "contrat obsèques",
     "motCommande": "obsèques",
     "pourLe": "aux projets de contrat obsèques",
@@ -2882,3 +2882,10 @@ export const CONTENUS = {
     ]
   },
 };
+
+// Question « comment choisir » ajoutée à chaque page (04/12/2026) : c'est la question que l'on pose aux moteurs de réponse.
+// Même grille que la section « Comment choisir » de lead-page.jsx.
+for (const c of Object.values(CONTENUS)) {
+  if (!c.faq || !c.motTitre) continue;
+  c.faq.push([`Comment choisir un fournisseur de leads ${c.motTitre} ?`, 'Posez six questions avant de payer : le contact est-il exclusif, par écrit ? La personne a-t-elle demandé elle-même à être rappelée, avec la date et l’heure de sa demande ? Pouvez-vous tester sans abonnement ? Le prix est-il connu avant de commander ? Les règles de remplacement (doublon, hors zone) sont-elles écrites ? Vous promet-on des chantiers ? Chez Kairn : contact exclusif, demande datée, test dès 10 contacts sans engagement, prix donné avant la commande, doublon ou hors zone remplacé, et aucune promesse de chantier.']);
+}

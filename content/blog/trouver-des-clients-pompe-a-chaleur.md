@@ -9,7 +9,7 @@ cover:
   caption: "ventes de PAC air/eau au 1er semestre 2026 (Uniclima)"
 servicePage: /leads-pompe-a-chaleur
 ctaTitle: "Votre agenda de visites a des trous ?"
-ctaText: "Kairn paie la publicité et vous envoie des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur : 28 € HT le contact, envoyé à vous seul. Dès 50 contacts, sans engagement ni abonnement."
+ctaText: "Kairn paie la publicité et vous envoie des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur : 28 € HT le contact (25 € HT dès 100 leads), envoyé à vous seul. Dès 10 contacts, sans engagement ni abonnement."
 related:
   - prime-cee-pompe-a-chaleur-novembre-2026
   - rappeler-un-lead-renovation
@@ -18,7 +18,7 @@ faq:
   - q: "Comment trouver des clients quand on installe des pompes à chaleur ?"
     a: "Par six canaux où le particulier fait lui-même la demande : vos clients et contrats d'entretien, la fiche Google et les avis, les prescripteurs, les plateformes de mise en relation, vos propres publicités Meta ou Google, et l'achat de leads exclusifs. Les trois premiers coûtent peu mais ne se pilotent pas ; les trois derniers remplissent un agenda en quelques jours mais se paient. Comparez-les au coût par chantier signé, visite technique comprise."
   - q: "Combien coûte un client pompe à chaleur ?"
-    a: "Il n'existe pas de chiffre officiel. Le bon calcul additionne le prix des contacts et le coût des visites techniques, puis divise par le nombre de chantiers signés. Avec des chiffres d'exemple, 100 leads exclusifs à 28 €, 40 visites à 80 € et 10 chantiers signés donnent 600 € par chantier. Mesurez vos propres taux sur au moins 50 contacts par source."
+    a: "Il n'existe pas de chiffre officiel. Le bon calcul additionne le prix des contacts et le coût des visites techniques, puis divise par le nombre de chantiers signés. Avec des chiffres d'exemple, 100 leads exclusifs à 25 € (prix Kairn dès 100 leads), 40 visites à 80 € et 10 chantiers signés donnent 570 € par chantier. Mesurez vos propres taux sur au moins 50 contacts par source."
   - q: "Quelles aides MaPrimeRénov' pour une pompe à chaleur air/eau en 2026 ?"
     a: "En métropole, MaPrimeRénov' par geste verse 5 000 € aux ménages aux revenus très modestes (bleu), 4 000 € aux modestes (jaune) et 3 000 € aux intermédiaires (violet), dans la limite de 12 000 € de dépense. Les ménages aux revenus supérieurs (rose) n'ont pas de montant. Les travaux doivent être faits par une entreprise RGE après une visite préalable datée sur le devis et la facture (service-public.gouv.fr, page vérifiée le 01/09/2026)."
   - q: "Faut-il acheter des leads pompe à chaleur exclusifs ou partagés ?"
@@ -146,11 +146,11 @@ Voici un **exemple** sur 100 contacts. Tous les chiffres de ce tableau sont des 
 
 | Pour 100 contacts (exemple) | Leads exclusifs | Leads partagés | Vos publicités Meta |
 |---|---|---|---|
-| Coût des contacts | 100 × 28 € = 2 800 € | 100 × 15 € = 1 500 € | 2 000 € de budget + 500 € de temps de gestion |
+| Coût des contacts | 100 × 25 € = 2 500 € | 100 × 15 € = 1 500 € | 2 000 € de budget + 500 € de temps de gestion |
 | Visites techniques réalisées | 40 | 25 | 35 |
 | Coût des visites (80 € l'une, exemple) | 3 200 € | 2 000 € | 2 800 € |
 | Chantiers signés | 10 | 4 | 8 |
-| **Coût par chantier signé** | **600 €** | **875 €** | **663 €** |
+| **Coût par chantier signé** | **570 €** | **875 €** | **663 €** |
 
 Ce que l'exemple montre : le lead le moins cher n'est pas forcément le chantier le moins cher. Avec un lead partagé, le particulier reçoit plusieurs appels, accepte moins souvent la visite et signe moins souvent ; vos visites pèsent alors plus lourd que le prix du contact. Vos chiffres seront différents : mesurez-les source par source, sur au moins 50 contacts, avant de conclure.
 
@@ -191,10 +191,10 @@ Les canaux gratuits travaillent même quand vous arrêtez de payer ; les canaux 
 
 Kairn est un canal payant de cette liste, le sixième, pas un remplaçant de vos avis ou de vos contrats d'entretien.
 
-- **Kairn Leads** : Kairn paie des publicités Meta auprès de propriétaires qui veulent changer de chauffage. Chaque contact a rempli lui-même une demande de rappel pour une pompe à chaleur, et il n'est envoyé qu'à **un seul installateur**. Le prix est de **28 € HT** le contact, dès 50 contacts, sans abonnement ni engagement. Les contacts arrivent chaque jour dans votre espace client. Un contact en doublon ou hors zone que vous signalez est remplacé après vérification. Le détail est sur la page [leads pompe à chaleur](/leads-pompe-a-chaleur), et vous pouvez [commander vos premiers contacts](/commander).
+- **Kairn Leads** : Kairn paie des publicités Meta auprès de propriétaires qui veulent changer de chauffage. Chaque contact a rempli lui-même une demande de rappel pour une pompe à chaleur, et il n'est envoyé qu'à **un seul installateur**. Le prix est de **28 € HT** le contact (**25 € HT** dès 100 leads), test possible dès 10 contacts, sans abonnement ni engagement. Les contacts arrivent chaque jour dans votre espace client. Un contact en doublon ou hors zone que vous signalez est remplacé après vérification. Le détail est sur la page [leads pompe à chaleur](/leads-pompe-a-chaleur), et vous pouvez [commander vos premiers contacts](/commander).
 - **Kairn Pilotage** : si vous préférez garder la main sur le message, Kairn crée et pilote vos campagnes Meta, sur votre budget publicitaire ([génération de leads](/generation-de-leads)).
 
-Kairn ne garantit pas de chantiers : ce que vous signez dépend de votre rappel, de votre visite, de votre devis et de votre zone. Le bon test est simple : 50 contacts, un suivi honnête de vos visites et de vos signatures, et le calcul du coût par chantier ci-dessus.
+Kairn ne garantit pas de chantiers : ce que vous signez dépend de votre rappel, de votre visite, de votre devis et de votre zone. Le bon test est simple : un premier lot (dès 10 contacts, 50 pour un chiffre fiable), un suivi honnête de vos visites et de vos signatures, et le calcul du coût par chantier ci-dessus.
 
 ## À retenir
 

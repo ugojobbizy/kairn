@@ -9,7 +9,7 @@ cover:
   caption: "celui du courtier qui rappelle, écrit dans le consentement"
 servicePage: /leads-assurance
 ctaTitle: "Vous cherchez des clients en mutuelle, emprunteur ou obsèques ?"
-ctaText: "Chez Kairn, chaque contact a rempli lui-même sa demande et n'est envoyé qu'à un seul professionnel. Dès 50 contacts, sans engagement, prix sur devis selon le contrat."
+ctaText: "Chez Kairn, chaque contact a rempli lui-même sa demande et n'est envoyé qu'à un seul professionnel. Dès 10 contacts, sans engagement, prix sur devis selon le contrat."
 related:
   - lead-exclusif-ou-mutualise
   - cout-par-lead-calcul
@@ -28,7 +28,7 @@ faq:
   - q: "Lead mutuelle senior : qui faut-il cibler ?"
     a: "Les personnes de 60 ans et plus, souvent retraitées ou en fin de contrat collectif, pour qui la cotisation pèse le plus : selon la Drees, la prime mensuelle d'un contrat individuel passe de 33 € à 20 ans à 146 € à 85 ans pour l'assuré de référence. Les 65 ans ou plus représentent 22,2 % de la population au 1er janvier 2026 (INSEE)."
   - q: "Combien coûte un lead assurance chez Kairn ?"
-    a: "Les leads assurance sont sur devis, selon le contrat et la zone. Kairn paie la publicité, vous payez au contact, dès 50 contacts, sans abonnement ni engagement. Kairn ne garantit pas de contrats signés."
+    a: "Les leads assurance sont sur devis, selon le contrat et la zone. Kairn paie la publicité, vous payez au contact, dès 10 contacts, sans abonnement ni engagement. Kairn ne garantit pas de contrats signés."
 ---
 
 Acheter des leads assurance reste permis en 2026, mais depuis le 11 août 2026 vous ne pouvez rappeler un particulier que s'il a donné son accord avant, et cet accord doit nommer le professionnel qui appellera. Pour un courtier ou un agent, un bon lead assurance est donc une demande récente, faite par le particulier lui-même, transmise à vous seul, avec une preuve de consentement que vous pouvez produire. Le reste (mutuelle, emprunteur, obsèques) se joue sur la qualification, sans jamais demander l'état de santé dans le formulaire.
@@ -153,7 +153,7 @@ Pour juger ensuite la rentabilité, raisonnez en coût par contrat signé (prix 
 
 ## Ce que fait Kairn
 
-Kairn diffuse des publicités Meta à ses frais. Les particuliers qui remplissent eux-mêmes une demande sont transmis à **un seul professionnel**, chaque jour, dans un espace client (CRM, export). Il n'y a ni abonnement ni engagement, la première commande commence à 50 contacts, et un contact en doublon ou hors de votre zone est remplacé après vérification. Le paiement se fait sur bon de commande, par virement. En assurance, les prix sont sur devis, selon le contrat et la zone. Kairn ne garantit ni contrats signés ni taux de transformation : ils dépendent de votre rappel, de votre offre et de votre zone. Les détails sont sur la page [leads assurance](/leads-assurance) et sur la page [leads](/leads).
+Kairn diffuse des publicités Meta à ses frais. Les particuliers qui remplissent eux-mêmes une demande sont transmis à **un seul professionnel**, chaque jour, dans un espace client (CRM, export). Il n'y a ni abonnement ni engagement, un test est possible dès 10 contacts, et un contact en doublon ou hors de votre zone est remplacé après vérification. Le paiement se fait sur bon de commande, par virement. En assurance, les prix sont sur devis, selon le contrat et la zone. Kairn ne garantit ni contrats signés ni taux de transformation : ils dépendent de votre rappel, de votre offre et de votre zone. Les détails sont sur la page [leads assurance](/leads-assurance) et sur la page [leads](/leads).
 
 ## À retenir
 

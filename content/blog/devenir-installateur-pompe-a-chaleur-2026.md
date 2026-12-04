@@ -9,7 +9,7 @@ cover:
   caption: "les nouvelles catégories d'attestation pour manipuler les fluides frigorigènes s'appliquent"
 servicePage: /leads-pompe-a-chaleur
 ctaTitle: "Vous lancez votre activité de pose de pompes à chaleur ?"
-ctaText: "Kairn vous envoie des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur, chacun envoyé à vous seul. Dès 50 contacts, sans abonnement ni engagement."
+ctaText: "Kairn vous envoie des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur, chacun envoyé à vous seul. Dès 10 contacts, sans abonnement ni engagement."
 related:
   - certification-rge-qualipac-qualipv-prix
   - trouver-des-clients-pompe-a-chaleur
@@ -24,7 +24,7 @@ faq:
   - q: "Combien de temps faut-il pour devenir installateur RGE de pompe à chaleur ?"
     a: "Comptez plusieurs mois si vous avez déjà la qualification professionnelle. L'organisme agréé a 2 mois pour répondre à une demande d'attestation de capacité, la formation QualiPAC dure 5 jours, et Qualit'EnR instruit un dossier en 1 mois en moyenne. Sans références de chantiers, vous obtenez une qualification probatoire de 24 mois au plus, le temps de réaliser vos premières poses."
   - q: "Comment trouver ses premiers clients quand on devient installateur de pompe à chaleur ?"
-    a: "Combinez le bouche-à-oreille et le réseau local (anciens employeurs, plombiers sans RGE, négoces), un profil Google à jour, et un canal payant mesuré au coût par chantier signé. Avant de payer des contacts, sachez combien de visites il vous faut pour signer un chantier. Kairn vend des contacts PAC exclusifs à 28 € HT, dès 50 contacts et sans engagement, sans promesse de chantiers signés."
+    a: "Combinez le bouche-à-oreille et le réseau local (anciens employeurs, plombiers sans RGE, négoces), un profil Google à jour, et un canal payant mesuré au coût par chantier signé. Avant de payer des contacts, sachez combien de visites il vous faut pour signer un chantier. Kairn vend des contacts PAC exclusifs à 28 € HT (25 € HT dès 100 leads), test possible dès 10 contacts et sans engagement, sans promesse de chantiers signés."
 ---
 
 Pour devenir installateur de pompe à chaleur en 2026, il faut cinq choses, dans cet ordre : la qualification professionnelle du métier (CAP, brevet professionnel, titre RNCP ou 3 ans d'expérience), une entreprise immatriculée, une attestation de capacité pour les fluides frigorigènes (avec une attestation d'aptitude pour chaque technicien), les assurances responsabilité civile et décennale, puis la qualification RGE QualiPAC pour que vos clients touchent les aides. Une date change le calendrier : **à partir du 1er janvier 2027**, les attestations fluides suivent les nouvelles catégories de l'[arrêté du 21 novembre 2025](https://aida.ineris.fr/reglementation/arrete-211125-relatif-a-delivrance-attestations-capacite-operateurs-prevues-a) (Journal officiel du 6 décembre 2025, lu le 02/12/2026).
@@ -170,7 +170,7 @@ Faites ce calcul avec vos propres chiffres dans le [calculateur de coût par cha
 
 Kairn ne forme pas, ne délivre aucune qualification et ne remplace pas votre organisme RGE. Kairn s'occupe de la partie qui vient après : vous amener des propriétaires qui ont eux-mêmes demandé à être rappelés pour une pompe à chaleur.
 
-- **Kairn Leads** : Kairn paie la publicité, vous payez au contact. Le [contact pompe à chaleur coûte 28 € HT](/leads-pompe-a-chaleur), à partir de 50 contacts, sans abonnement ni engagement. Chaque contact n'est envoyé qu'à vous. Un contact hors de votre zone ou en doublon signalé est remplacé après vérification.
+- **Kairn Leads** : Kairn paie la publicité, vous payez au contact. Le [contact pompe à chaleur coûte 28 € HT](/leads-pompe-a-chaleur) (25 € HT dès 100 leads), test possible dès 10 contacts, sans abonnement ni engagement. Chaque contact n'est envoyé qu'à vous. Un contact hors de votre zone ou en doublon signalé est remplacé après vérification.
 - **Kairn Pilotage** : si vous préférez garder la main sur votre budget, Kairn crée et pilote vos campagnes Meta, sur votre compte publicitaire.
 
 Kairn ne garantit ni chantiers ni ventes : le taux de signature dépend de votre rappel, de votre visite et de votre devis. Pour une entreprise en probatoire, commencer par un petit lot et mesurer le coût par chantier signé est la façon la plus prudente de tester. Pour comparer avec d'autres fournisseurs, voyez [le prix d'un lead PAC, ITE et photovoltaïque](/blog/prix-lead-pompe-a-chaleur-isolation-photovoltaique-2026), puis [passez commande](/commander) quand vous êtes prêt.

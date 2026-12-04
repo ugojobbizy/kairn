@@ -84,7 +84,7 @@ Et seulement si Kairn peut vendre ce métier : des particuliers qui demandent à
 
 Comment :
 1. Copie le modèle d'une page **sur devis** existante (une entrée de `src/v3/leads/thematiques.js` sans `produit`, et son texte dans `src/v3/leads/contenus.js`), avec le code de la thématique dans `src/v3/leads/codes.js` (`THEMATIQUES_DEVIS`) pour que le formulaire Commander l'accepte. Prix : **sur devis**, jamais un prix inventé.
-2. Même structure que les autres pages, mêmes promesses vraies (exclusif, dès 50 contacts, sans engagement), FAQ de 5 questions, liens vers 2 articles et `/commander`.
+2. Même structure que les autres pages, mêmes promesses vraies (exclusif, dès 10 contacts, sans engagement), FAQ de 5 questions, liens vers 2 articles et `/commander`.
 3. `npm run build` doit passer et la page doit apparaître dans le sitemap et `llms.txt` (le build les génère).
 4. **Une page nouvelle par semaine au plus.**
 5. Dès qu'elle répond 200 en ligne : message Telegram immédiat (section 7) avec le lien, pour qu'Ugo la contrôle. Note-la dans `content/journal-modifs.md`.

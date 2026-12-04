@@ -9,7 +9,7 @@ cover:
   caption: "un audit de chantier QualiPAC chez Qualit'EnR en 2026"
 servicePage: /leads-pompe-a-chaleur
 ctaTitle: "Vous êtes RGE : il reste à remplir l'agenda"
-ctaText: "Kairn paie la publicité et vous envoie des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur (28 € HT) ou des panneaux solaires (35 € HT), envoyés à vous seul. Dès 50 contacts, sans engagement ni abonnement."
+ctaText: "Kairn paie la publicité et vous envoie des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur (28 € HT, 25 € HT dès 100 leads) ou des panneaux solaires (35 € HT), envoyés à vous seul. Dès 10 contacts, sans engagement ni abonnement."
 related:
   - trouver-des-clients-pompe-a-chaleur
   - installateur-photovoltaique-trouver-des-clients-2026
@@ -207,7 +207,7 @@ Rappel utile : depuis le 11 août 2026, l'appel commercial à froid demande l'ac
 
 Kairn intervient après la certification, quand il faut des propriétaires à rappeler.
 
-- **Kairn Leads** : Kairn paie des publicités Meta auprès de propriétaires qui veulent changer de chauffage ou produire leur électricité. Chaque contact a rempli lui-même une demande de rappel et il n'est envoyé qu'à **un seul installateur**. Prix en vigueur : **28 € HT** le contact pompe à chaleur ([leads pompe à chaleur](/leads-pompe-a-chaleur)) et **35 € HT** le contact photovoltaïque ([leads panneaux solaires](/leads-panneaux-solaires)), dès 50 contacts, sans abonnement ni engagement. Un contact en doublon ou hors zone que vous signalez est remplacé après vérification.
+- **Kairn Leads** : Kairn paie des publicités Meta auprès de propriétaires qui veulent changer de chauffage ou produire leur électricité. Chaque contact a rempli lui-même une demande de rappel et il n'est envoyé qu'à **un seul installateur**. Prix en vigueur : **28 € HT** le contact pompe à chaleur (25 € HT dès 100 leads) ([leads pompe à chaleur](/leads-pompe-a-chaleur)) et **35 € HT** le contact photovoltaïque ([leads panneaux solaires](/leads-panneaux-solaires)), dès 10 contacts, sans abonnement ni engagement. Un contact en doublon ou hors zone que vous signalez est remplacé après vérification.
 - **Kairn Pilotage** : Kairn crée et pilote vos propres campagnes Meta, sur votre budget publicitaire ([génération de leads](/generation-de-leads)).
 
 Kairn ne garantit pas de chantiers : ce que vous signez dépend de votre rappel, de votre visite technique et de votre devis. Votre qualification RGE en fait partie : mettez-la en avant dès le premier appel. Pour démarrer, vous pouvez [commander vos premiers contacts](/commander).

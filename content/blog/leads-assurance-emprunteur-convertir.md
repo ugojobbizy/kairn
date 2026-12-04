@@ -9,7 +9,7 @@ cover:
   caption: "le délai du prêteur pour l'avenant, à partir du dossier complet"
 servicePage: /leads-assurance-emprunteur
 ctaTitle: "Vous voulez des emprunteurs qui ont demandé à être rappelés ?"
-ctaText: "Chez Kairn, chaque emprunteur a rempli lui-même sa demande (année du prêt, capital restant dû, âges, banque) et n'est envoyé qu'à vous. Dès 50 contacts, sans engagement, prix sur devis."
+ctaText: "Chez Kairn, chaque emprunteur a rempli lui-même sa demande (année du prêt, capital restant dû, âges, banque) et n'est envoyé qu'à vous. Dès 10 contacts, sans engagement, prix sur devis."
 related:
   - leads-assurance-courtier-2026
   - lead-exclusif-ou-mutualise
@@ -24,7 +24,7 @@ faq:
   - q: "Un lead assurance emprunteur doit-il contenir des informations de santé ?"
     a: "Non. Les données de santé sont des données sensibles, et la loi Lemoine interdit à l'assureur de poser des questions de santé quand la part assurée des crédits immobiliers ne dépasse pas 200 000 € par assuré et que le prêt se termine avant 60 ans. La fiche doit contenir l'année du prêt, le capital restant dû, l'âge des emprunteurs et la banque : cela suffit pour savoir si le dossier entre dans ce cadre."
   - q: "Combien coûte un lead assurance emprunteur chez Kairn ?"
-    a: "Les leads assurance emprunteur sont sur devis, selon la zone et le volume. Kairn paie la publicité, vous payez au contact, dès 50 contacts, sans abonnement ni engagement. Chaque contact n'est envoyé qu'à un seul professionnel. Kairn ne garantit pas de contrats signés."
+    a: "Les leads assurance emprunteur sont sur devis, selon la zone et le volume. Kairn paie la publicité, vous payez au contact, dès 10 contacts, sans abonnement ni engagement. Chaque contact n'est envoyé qu'à un seul professionnel. Kairn ne garantit pas de contrats signés."
 ---
 
 Un lead assurance emprunteur se convertit quand vous l'appelez avec un chiffre (l'économie possible sur la durée restante du prêt) et un plan (un dossier de substitution que vous montez pour lui, que la banque doit traiter sous 10 jours ouvrés une fois complet). La demande existe : 496 654 demandes de substitution en 2024 contre 198 530 en 2021, acceptées à 93,91 %, selon l'[avis du CCSF du 26 mai 2026](https://www.banque-france.fr/system/files/2026-06/CCSF_Avis_ADE_1_adopte_260526.pdf) (lu le 01/12/2026). Ce qui fait perdre un dossier, c'est rarement le refus de la banque : c'est un emprunteur qu'on n'a pas rappelé vite, une économie mal chiffrée, ou une substitution qui ouvre un trou de garantie.
@@ -159,7 +159,7 @@ Kairn diffuse des publicités Meta à destination des emprunteurs qui veulent ch
 
 Les conditions :
 - **Prix sur devis**, selon la zone et le volume. Kairn paie la publicité, vous payez au contact.
-- **Dès 50 contacts**, sans abonnement ni engagement.
+- **Dès 10 contacts**, sans abonnement ni engagement.
 - **Un contact hors zone ou en doublon signalé est remplacé** après vérification.
 - Kairn ne garantit ni contrats signés ni substitutions acceptées : la conversion dépend de votre rappel, de votre offre et du dossier.
 

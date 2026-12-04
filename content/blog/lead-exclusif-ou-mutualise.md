@@ -9,7 +9,7 @@ cover:
   caption: "entreprises au bout du fil pour le même particulier"
 servicePage: /generation-de-leads
 ctaTitle: "Vous hésitez entre exclusif et mutualisé ?"
-ctaText: "Comparez sur votre propre coût par chantier signé. Chez Kairn, chaque contact n'est envoyé qu'à un seul professionnel, dès 50 contacts et sans engagement."
+ctaText: "Comparez sur votre propre coût par chantier signé. Chez Kairn, chaque contact n'est envoyé qu'à un seul professionnel, dès 10 contacts et sans engagement."
 related:
   - acheter-des-leads-renovation-energetique
   - demarchage-telephonique-renovation-energetique-2026
@@ -24,7 +24,7 @@ faq:
   - q: "Combien de temps ai-je pour rappeler un lead ?"
     a: "5 jours ouvrables à compter de la demande du particulier, et uniquement pour l'objet demandé, selon la fiche de la DGCCRF du 27/07/2026. Le délai court depuis la demande, pas depuis le moment où le lead vous est livré."
   - q: "Combien coûte un lead exclusif chez Kairn ?"
-    a: "28 € HT pour une pompe à chaleur, 27 € HT pour l'isolation par l'extérieur, 35 € HT pour le photovoltaïque. Kairn paie la publicité, vous payez au contact, dès 50 contacts, sans engagement. Kairn ne garantit pas de chantiers."
+    a: "28 € HT pour une pompe à chaleur (25 € HT dès 100 leads), 27 € HT pour l'isolation par l'extérieur, 35 € HT pour le photovoltaïque. Kairn paie la publicité, vous payez au contact, dès 10 contacts, sans engagement. Kairn ne garantit pas de chantiers."
 ---
 
 Pour un installateur de rénovation énergétique, le lead exclusif est le plus souvent le meilleur choix, à une condition : le comparer au lead mutualisé sur le coût par chantier signé, pas sur le prix du lead. Le lead exclusif vous retire la course au premier appel, protège votre prix de vente et répond plus simplement à la question de conformité posée depuis le 11 août 2026.
@@ -141,7 +141,7 @@ Si l'une de ces conditions manque, le prix bas du lead a de bonnes chances de se
 
 ## Ce que fait Kairn
 
-Chez Kairn, chaque contact n'est envoyé qu'à **un seul professionnel**. Kairn paie la publicité, vous payez au contact : **28 € HT** pour une pompe à chaleur, **27 € HT** pour l'isolation par l'extérieur, **35 € HT** pour le photovoltaïque, dès 50 contacts et sans engagement. Les contacts arrivent chaque jour dans votre espace client. Un contact hors zone ou en doublon que vous signalez est remplacé après vérification. Kairn ne garantit pas de chantiers : votre taux de signature dépend de votre rappel, de votre devis et de votre zone, et c'est à vous de le mesurer. Le détail est sur la page [génération de leads](/generation-de-leads).
+Chez Kairn, chaque contact n'est envoyé qu'à **un seul professionnel**. Kairn paie la publicité, vous payez au contact : **28 € HT** pour une pompe à chaleur (25 € HT dès 100 leads), **27 € HT** pour l'isolation par l'extérieur, **35 € HT** pour le photovoltaïque, dès 10 contacts et sans engagement. Les contacts arrivent chaque jour dans votre espace client. Un contact hors zone ou en doublon que vous signalez est remplacé après vérification. Kairn ne garantit pas de chantiers : votre taux de signature dépend de votre rappel, de votre devis et de votre zone, et c'est à vous de le mesurer. Le détail est sur la page [génération de leads](/generation-de-leads).
 
 ## À retenir
 
@@ -152,7 +152,7 @@ Chez Kairn, chaque contact n'est envoyé qu'à **un seul professionnel**. Kairn 
 
 ## Pour aller plus loin
 
-- [Leads pompe à chaleur exclusifs (28 € HT le contact)](/leads-pompe-a-chaleur)
+- [Leads pompe à chaleur exclusifs (28 € HT le contact, 25 € HT dès 100 leads)](/leads-pompe-a-chaleur)
 - [Leads isolation thermique par l’extérieur (ITE)](/leads-isolation-thermique-exterieur)
 - [Leads panneaux solaires et photovoltaïque](/leads-panneaux-solaires)
 - [Fournisseur de leads : 12 questions à poser avant d'acheter des leads qualifiés](/blog/fournisseur-de-leads-comment-choisir)

@@ -7,6 +7,8 @@ export const PRODUITS = [
     code: 'PAC',
     nom: 'Pompe à chaleur',
     prix: 28,
+    // Ugo, 04/12/2026 (choix cliqué) : « 25 € dès 100 leads », 28 € en dessous.
+    palier: { des: 100, prix: 25 },
     accroche: 'Des particuliers qui ont demandé à être rappelés pour installer une pompe à chaleur.',
   },
   {
@@ -32,3 +34,5 @@ export const GARANTIES = [
 ];
 
 export const prixHT = (n) => `${n} € HT`;
+// Prix dégressif : « 25 € HT dès 100 contacts » (null si le produit n'en a pas).
+export const palierTexte = (p) => (p && p.palier ? `${p.palier.prix} € HT dès ${p.palier.des} contacts` : null);

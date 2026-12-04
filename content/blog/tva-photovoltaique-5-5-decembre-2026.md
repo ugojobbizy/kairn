@@ -9,7 +9,7 @@ cover:
   caption: "à remplir tous pour facturer 5,5 % de TVA sur une installation solaire de 9 kWc ou moins"
 servicePage: /leads-panneaux-solaires
 ctaTitle: "Vous posez des panneaux solaires chez les particuliers ?"
-ctaText: "Kairn paie la publicité et vous envoie des propriétaires qui ont demandé à être rappelés pour un projet photovoltaïque, chaque contact à vous seul. Dès 50 contacts, sans engagement ni abonnement."
+ctaText: "Kairn paie la publicité et vous envoie des propriétaires qui ont demandé à être rappelés pour un projet photovoltaïque, chaque contact à vous seul. Dès 10 contacts, sans engagement ni abonnement."
 related:
   - leads-photovoltaique-juger-avant-achat
   - installateur-photovoltaique-trouver-des-clients-2026
@@ -161,7 +161,7 @@ Pour les autres canaux de prospection (recommandation, fiche Google, partenariat
 
 ## Si vous voulez des contacts sans démarcher
 
-Kairn vend des leads photovoltaïque exclusifs : des propriétaires qui ont rempli eux-mêmes une demande pour être rappelés, après une publicité Meta payée par Kairn. Chaque contact n'est envoyé qu'**à un seul installateur**, au prix de **35 € HT** le contact, à partir de 50 contacts, sans engagement ni abonnement. Un contact hors zone ou en doublon que vous signalez est remplacé après vérification.
+Kairn vend des leads photovoltaïque exclusifs : des propriétaires qui ont rempli eux-mêmes une demande pour être rappelés, après une publicité Meta payée par Kairn. Chaque contact n'est envoyé qu'**à un seul installateur**, au prix de **35 € HT** le contact, dès 10 contacts, sans engagement ni abonnement. Un contact hors zone ou en doublon que vous signalez est remplacé après vérification.
 
 Kairn ne garantit pas de chantiers : ce que vous signez dépend de votre rappel, de votre matériel et de votre devis. Avec les règles du 1er décembre, les cinq questions ci-dessus font gagner du temps dès l'appel. Le détail de l'offre est sur la page [leads panneaux solaires](/leads-panneaux-solaires), vous pouvez calculer votre [coût par chantier signé](/calculateur-cout-par-chantier) ou [commander vos premiers contacts](/commander). Pour comparer avec d'autres fournisseurs, lisez [notre article sur le prix d'un lead photovoltaïque](/blog/prix-lead-pompe-a-chaleur-isolation-photovoltaique-2026).
 

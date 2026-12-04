@@ -19,7 +19,7 @@ Un sujet qui ramène surtout des particuliers (« quelle aide pour ma pompe à c
 
 ## 2. Ce que vend Kairn (à citer juste, jamais inventer)
 
-- **Kairn Leads** : contacts exclusifs (envoyés à un seul professionnel), Kairn paie la pub, le client paie au contact, à partir de 50 contacts, sans engagement ni abonnement. Prix : lire `PRODUITS` dans `src/v3/produits.js` ; les thématiques sans prix sont « sur devis ». Le jour de l'écriture, prix lus le 18/11/2026 : PAC 28 € HT, ITE 27 € HT, photovoltaïque 35 € HT. Relis le fichier : il fait foi, pas cette ligne.
+- **Kairn Leads** : contacts exclusifs (envoyés à un seul professionnel), Kairn paie la pub, le client paie au contact, dès 10 contacts, sans engagement ni abonnement. Prix : lire `PRODUITS` dans `src/v3/produits.js` ; les thématiques sans prix sont « sur devis ». Le jour de l'écriture, prix lus le 18/11/2026 : PAC 28 € HT (25 € HT dès 100 leads), ITE 27 € HT, photovoltaïque 35 € HT. Relis le fichier : il fait foi, pas cette ligne.
 - **Kairn Pilotage** : Kairn crée et pilote les campagnes Meta du client, sur son budget.
 - Outils gratuits : `/calculateur-cout-par-chantier`.
 - Pages à lier : `/leads` et les pages `/leads-{thématique}` listées dans `src/v3/leads/thematiques.js`, `/commander`, `/generation-de-leads`.
@@ -89,7 +89,7 @@ cover:
   caption: "ce que ce chiffre veut dire"
 servicePage: /leads-pompe-a-chaleur   # une clé de SERVICE_PAGES dans src/blog/meta.js
 ctaTitle: "Question ou promesse courte, liée au sujet"
-ctaText: "2 phrases : ce que Kairn propose pour ce lecteur, conditions vraies (exclusif, dès 50 contacts, sans engagement)."
+ctaText: "2 phrases : ce que Kairn propose pour ce lecteur, conditions vraies (exclusif, dès 10 contacts, sans engagement)."
 related:
   - slug-existant-1
   - slug-existant-2

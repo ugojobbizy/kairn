@@ -21,13 +21,13 @@ const THEMATIQUES = [
   ...THEMATIQUES_DEVIS.map((t) => [t.code, `${t.nom} (sur devis)`]),
   ['Autre', 'Autre métier'],
 ];
-const VOLUMES = ['50', '100', '200', '+ de 200'];
+const VOLUMES = ['10', '50', '100', '200', '+ de 200']; // test dès 10 (Ugo, 04/12/2026)
 
 // Promesses déjà validées par Ugo (produits.js GARANTIES, chapôs des pages leads) : rien de neuf ici.
 const GARANTIES_OD = [
   ['Exclusif', 'Chaque contact part chez un seul installateur : vous.'],
   ['Remplacé', 'Un doublon ou un contact hors de votre zone est remplacé.'],
-  ['Sans engagement', 'À partir de 50 contacts. Vous arrêtez quand vous voulez.'],
+  ['Sans engagement', 'Dès 10 contacts. Vous arrêtez quand vous voulez.'],
   ['Rien à payer en ligne', 'Bon de commande, puis virement.'],
 ];
 
@@ -170,7 +170,7 @@ export default function OrderPage() {
                   {PRODUITS.map((p) => (
                     <li key={p.code}>
                       <span className="od-p-name">{p.nom}</span>
-                      <span className="od-p-price">{p.prix} €<small>HT / contact</small></span>
+                      <span className="od-p-price">{p.prix} €<small>HT / contact{p.palier ? ` · ${p.palier.prix} € dès ${p.palier.des}` : ''}</small></span>
                     </li>
                   ))}
                 </ul>

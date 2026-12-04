@@ -11,7 +11,7 @@ const SUPABASE_KEY = 'sb_publishable_xyIez0a8masZaN3RM_GQIw_e4KyILCV';
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const SOUHAITS = { leads: 'Acheter des leads', accompagnement: 'Être accompagné' };
 const THEMATIQUES = ['PAC', 'ITE', 'PPV', ...THEMATIQUES_DEVIS.map((t) => t.code), 'Autre'];
-const VOLUMES = ['50', '100', '200', '+ de 200'];
+const VOLUMES = ['10', '50', '100', '200', '+ de 200']; // même liste que src/v3/order.jsx
 
 const clean = (v, max) => {
   const s = String(v ?? '').trim();

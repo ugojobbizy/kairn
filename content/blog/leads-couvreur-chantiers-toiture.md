@@ -9,7 +9,7 @@ cover:
   caption: "pour remplir l'agenda d'un couvreur, comparés"
 servicePage: /leads-toiture
 ctaTitle: "Vous voulez des chantiers de toiture dans votre secteur ?"
-ctaText: "Kairn diffuse la publicité dans votre zone et vous envoie des demandes de toiture que vous êtes seul à recevoir. Prix sur devis, à partir de 50 contacts, sans engagement ni abonnement."
+ctaText: "Kairn diffuse la publicité dans votre zone et vous envoie des demandes de toiture que vous êtes seul à recevoir. Prix sur devis, dès 10 contacts, sans engagement ni abonnement."
 related:
   - lead-exclusif-ou-mutualise
   - rappeler-un-lead-renovation
@@ -188,7 +188,7 @@ Si vous voulez des demandes de toiture sans démarcher, c'est le problème que K
 - Kairn crée et paie les publicités Meta diffusées dans votre zone. Vous payez au contact reçu.
 - Chaque contact est **envoyé à un seul couvreur**. Votre visite a un sens.
 - La fiche indique la nature des travaux (réfection, fuite, zinguerie, charpente), le type de couverture (tuiles, ardoise, zinc, bac acier), l'urgence et le statut de propriétaire. Vous savez qui rappeler en premier.
-- Le prix est **sur devis**, selon votre zone et le volume. La commande commence à **50 contacts**, sans engagement ni abonnement.
+- Le prix est **sur devis**, selon votre zone et le volume. Un test est possible dès **10 contacts**, sans engagement ni abonnement.
 - Un contact hors zone ou en doublon que vous signalez est remplacé après vérification.
 
 Kairn **ne garantit pas** de chantiers : la signature dépend de votre rappel, de votre visite et de votre devis. Ce que Kairn vous évite, c'est de chercher la demande.

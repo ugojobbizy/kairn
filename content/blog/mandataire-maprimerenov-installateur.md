@@ -9,7 +9,7 @@ cover:
   caption: "part des aides Anah à encaisser à 5 semaines, 3 mois et 6 mois dans le calcul de trésorerie exigé du mandataire (arrêté du 16 juin 2025)"
 servicePage: /leads-pompe-a-chaleur
 ctaTitle: "Vous savez monter le dossier, il vous manque des demandes ?"
-ctaText: "Kairn paie la publicité et vous envoie des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur, chaque contact envoyé à vous seul. Dès 50 contacts, sans engagement ni abonnement."
+ctaText: "Kairn paie la publicité et vous envoie des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur, chaque contact envoyé à vous seul. Dès 10 contacts, sans engagement ni abonnement."
 related:
   - trouver-des-clients-pompe-a-chaleur
   - rappeler-un-lead-renovation
@@ -175,7 +175,7 @@ Notre lecture : le mandat administratif est un **service de vente** peu risqué 
 
 Le mandat aide à transformer une demande en chantier. Il ne crée pas la demande. Pour qu'il serve, il faut des propriétaires qui ont eux-mêmes demandé un devis.
 
-Kairn paie la publicité, des particuliers demandent à être rappelés pour une pompe à chaleur, et chaque contact est envoyé à **vous seul**. Le contact pompe à chaleur coûte **28 € HT**, à partir de 50 contacts, sans engagement ni abonnement. Un doublon ou un contact hors de votre zone est remplacé après vérification. Kairn ne promet pas de chantiers : votre taux de signature dépend de votre rappel, de votre visite et de votre offre, mandat compris.
+Kairn paie la publicité, des particuliers demandent à être rappelés pour une pompe à chaleur, et chaque contact est envoyé à **vous seul**. Le contact pompe à chaleur coûte **28 € HT** (**25 € HT** dès 100 leads), test possible dès 10 contacts, sans engagement ni abonnement. Un doublon ou un contact hors de votre zone est remplacé après vérification. Kairn ne promet pas de chantiers : votre taux de signature dépend de votre rappel, de votre visite et de votre offre, mandat compris.
 
 Voyez [l'offre de leads pompe à chaleur](/leads-pompe-a-chaleur), calculez votre [coût par chantier signé](/calculateur-cout-par-chantier), regardez le [prix d'un lead pompe à chaleur en 2026 et ce qu'il comprend](/blog/prix-lead-pompe-a-chaleur-isolation-photovoltaique-2026), comparez les [autres canaux pour trouver des clients en pompe à chaleur](/blog/trouver-des-clients-pompe-a-chaleur), ou [commandez vos premiers contacts](/commander).
 

@@ -179,7 +179,7 @@ Pour trouver de nouveaux contacts sans démarcher, voyez [notre article sur les 
 
 ## Ce que fait Kairn
 
-Kairn vend des leads exclusifs : des particuliers qui ont rempli eux-mêmes une demande après une publicité Meta payée par Kairn. Chaque contact n'est envoyé qu'à **un seul professionnel**, et il arrive chaque jour dans votre espace client, ce qui vous laisse le temps de rappeler dans les délais. Il n'y a ni abonnement ni engagement, la première commande commence à 50 contacts. Kairn ne garantit ni ventes ni taux de transformation. Avant toute commande, posez-nous les questions de cet article : comment la demande est recueillie, qui est nommé, quelle preuve vous recevez. Le détail par secteur est sur la page [leads](/leads).
+Kairn vend des leads exclusifs : des particuliers qui ont rempli eux-mêmes une demande après une publicité Meta payée par Kairn. Chaque contact n'est envoyé qu'à **un seul professionnel**, et il arrive chaque jour dans votre espace client, ce qui vous laisse le temps de rappeler dans les délais. Il n'y a ni abonnement ni engagement, un test est possible dès 10 contacts. Kairn ne garantit ni ventes ni taux de transformation. Avant toute commande, posez-nous les questions de cet article : comment la demande est recueillie, qui est nommé, quelle preuve vous recevez. Le détail par secteur est sur la page [leads](/leads).
 
 ## À retenir
 

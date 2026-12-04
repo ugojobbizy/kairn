@@ -1,7 +1,7 @@
 ---
 title: "Prix d'un lead pompe à chaleur, isolation par l'extérieur et photovoltaïque en 2026"
 seoTitle: "Prix d'un lead pompe à chaleur, ITE, photovoltaïque en 2026"
-description: "Prix d'un lead exclusif en 2026 : 28 € HT en pompe à chaleur, 27 € en isolation par l'extérieur, 35 € en photovoltaïque chez Kairn. Comment juger un prix."
+description: "Prix d'un lead exclusif en 2026 : 28 € HT en pompe à chaleur (25 € HT dès 100 leads), 27 € en isolation par l'extérieur, 35 € en photovoltaïque chez Kairn. Comment juger un prix."
 category: metiers
 datePublished: "2026-11-09"
 cover:
@@ -9,16 +9,16 @@ cover:
   caption: "prix HT d'un lead exclusif chez Kairn, PAC, ITE, PV"
 servicePage: /generation-de-leads
 ctaTitle: "Vous comparez des prix de leads ?"
-ctaText: "Donnez-nous le prix que vous payez aujourd'hui et votre taux de signature : on calcule ensemble votre coût par chantier signé. Chez Kairn, chaque contact est envoyé à un seul professionnel, à partir de 50 contacts, sans abonnement."
+ctaText: "Donnez-nous le prix que vous payez aujourd'hui et votre taux de signature : on calcule ensemble votre coût par chantier signé. Chez Kairn, chaque contact est envoyé à un seul professionnel, dès 10 contacts, sans abonnement."
 related:
   - acheter-des-leads-renovation-energetique
   - cout-par-lead-calcul
   - demarchage-telephonique-renovation-energetique-2026
 faq:
   - q: "Combien coûte un lead pompe à chaleur en 2026 ?"
-    a: "Chez Kairn, un lead pompe à chaleur exclusif coûte 28 € HT, envoyé à un seul professionnel. Les grilles de prix publiques du marché sont rares : la plupart des vendeurs donnent leur tarif sur devis, selon la zone, le volume et le nombre d'entreprises qui reçoivent le même contact."
+    a: "Chez Kairn, un lead pompe à chaleur exclusif coûte 28 € HT (25 € HT dès 100 leads), envoyé à un seul professionnel. Les grilles de prix publiques du marché sont rares : la plupart des vendeurs donnent leur tarif sur devis, selon la zone, le volume et le nombre d'entreprises qui reçoivent le même contact."
   - q: "Quel est le prix d'un lead isolation par l'extérieur ou photovoltaïque ?"
-    a: "Chez Kairn, 27 € HT pour un lead isolation par l'extérieur et 35 € HT pour un lead photovoltaïque, chacun envoyé à un seul professionnel. La commande commence à 50 contacts, sans engagement ni abonnement."
+    a: "Chez Kairn, 27 € HT pour un lead isolation par l'extérieur et 35 € HT pour un lead photovoltaïque, chacun envoyé à un seul professionnel. Un test est possible dès 10 contacts, sans engagement ni abonnement."
   - q: "Lead exclusif ou partagé : lequel revient le moins cher ?"
     a: "Le lead partagé coûte moins cher à l'unité, mais plusieurs entreprises appellent le même particulier, ce qui fait baisser le taux de signature. Le seul calcul qui tranche est le coût par chantier signé : prix du lead divisé par le taux de signature que vous mesurez vous-même."
   - q: "Comment savoir si un prix de lead est bon ?"
@@ -27,7 +27,7 @@ faq:
     a: "Non. Kairn livre des contacts de particuliers qui ont demandé à être rappelés pour leur projet. La signature dépend de votre rappel, de votre devis et de votre zone. Un contact hors zone ou en doublon signalé est remplacé après vérification."
 ---
 
-En 2026, un lead exclusif coûte chez Kairn **28 € HT en pompe à chaleur, 27 € HT en isolation par l'extérieur et 35 € HT en photovoltaïque**, et le seul moyen de savoir si un prix est bon est de le diviser par votre taux de signature pour obtenir le coût d'un chantier signé.
+En 2026, un lead exclusif coûte chez Kairn **28 € HT en pompe à chaleur (25 € HT dès 100 leads), 27 € HT en isolation par l'extérieur et 35 € HT en photovoltaïque**, et le seul moyen de savoir si un prix est bon est de le diviser par votre taux de signature pour obtenir le coût d'un chantier signé.
 
 Cet article répond aux trois questions qu'un installateur se pose avant de commander : combien ça coûte ailleurs, pourquoi les prix varient autant, et comment comparer deux offres sans se tromper. Il s'adresse aux entreprises de pompes à chaleur, d'isolation thermique par l'extérieur et de photovoltaïque.
 
@@ -46,11 +46,11 @@ Conséquence pratique : un prix seul ne vous dit presque rien. Il faut savoir ce
 
 ## Les prix Kairn en 2026
 
-| Thématique | Prix HT par contact | Commande minimum (50 contacts) |
+| Thématique | Prix HT par contact | Premier test (10 contacts) |
 |---|---|---|
-| Pompe à chaleur | 28 € | 1 400 € HT |
-| Isolation par l'extérieur | 27 € | 1 350 € HT |
-| Photovoltaïque | 35 € | 1 750 € HT |
+| Pompe à chaleur | 28 €, 25 € dès 100 leads | 280 € HT |
+| Isolation par l'extérieur | 27 € | 270 € HT |
+| Photovoltaïque | 35 € | 350 € HT |
 
 Ce que ce prix comprend :
 
@@ -60,7 +60,7 @@ Ce que ce prix comprend :
 - **La livraison** chaque jour dans votre espace client.
 - **Le remplacement** d'un contact hors zone ou en doublon que vous signalez, après vérification.
 
-La commande commence à 50 contacts, sans engagement ni abonnement. Kairn ne garantit pas de chantiers : la signature dépend de votre rappel, de votre devis et de votre zone.
+Un test est possible dès 10 contacts, sans engagement ni abonnement. Kairn ne garantit pas de chantiers : la signature dépend de votre rappel, de votre devis et de votre zone.
 
 ## Exclusif ou partagé : ce qui change vraiment
 
@@ -129,7 +129,7 @@ Le calcul ne vaut que si le taux de signature est juste. Trois règles :
 
 - **Suivez chaque lead jusqu'au bout** : date de réception, joint ou non, rendez-vous, devis, signé ou perdu, avec la raison.
 - **Séparez les sources.** Un taux global qui mélange deux vendeurs ne vous dit pas lequel est rentable.
-- **Attendez un volume suffisant.** Sur 10 leads, une signature de plus ou de moins change tout. Sur 50, vous avez un premier chiffre utilisable. C'est une des raisons pour lesquelles une commande Kairn commence à 50 contacts.
+- **Attendez un volume suffisant.** Sur 10 leads, une signature de plus ou de moins change tout. Sur 50, vous avez un premier chiffre utilisable. Chez Kairn, un test est possible dès 10 contacts : il montre la qualité des demandes, mais jugez votre taux de signature sur un volume plus large.
 
 Comptez aussi le délai. Un chantier de pompe à chaleur ou de photovoltaïque peut se signer plusieurs semaines après le premier appel. Jugez un lot de leads quand les devis ont eu le temps d'aboutir, pas au bout de huit jours.
 
@@ -149,18 +149,18 @@ Un prix qui ne s'accompagne pas de ces réponses n'est pas comparable.
 
 ## Ce que fait Kairn
 
-Kairn paie la publicité et vous facture chaque contact reçu : 28 € HT en pompe à chaleur, 27 € HT en isolation par l'extérieur, 35 € HT en photovoltaïque. Chaque contact est envoyé à un seul professionnel et arrive chaque jour dans votre espace client, avec nom, téléphone, e-mail, code postal, statut de propriétaire, type de logement, chauffage et surface. La commande commence à 50 contacts, sans engagement ni abonnement. Un contact hors zone ou en doublon que vous signalez est remplacé après vérification. Kairn ne garantit pas de chantiers : ce que vous signez dépend de votre rappel et de votre devis.
+Kairn paie la publicité et vous facture chaque contact reçu : 28 € HT en pompe à chaleur (25 € HT dès 100 leads), 27 € HT en isolation par l'extérieur, 35 € HT en photovoltaïque. Chaque contact est envoyé à un seul professionnel et arrive chaque jour dans votre espace client, avec nom, téléphone, e-mail, code postal, statut de propriétaire, type de logement, chauffage et surface. Un test est possible dès 10 contacts, sans engagement ni abonnement. Un contact hors zone ou en doublon que vous signalez est remplacé après vérification. Kairn ne garantit pas de chantiers : ce que vous signez dépend de votre rappel et de votre devis.
 
 ## À retenir
 
-- Prix Kairn 2026 : 28 € HT (pompe à chaleur), 27 € HT (isolation par l'extérieur), 35 € HT (photovoltaïque), lead exclusif.
+- Prix Kairn 2026 : 28 € HT (pompe à chaleur, 25 € HT dès 100 leads), 27 € HT (isolation par l'extérieur), 35 € HT (photovoltaïque), lead exclusif.
 - Les prix publics du marché sont rares : le prix dépend de la zone, du volume et du nombre d'entreprises qui reçoivent le contact.
 - Comparez le coût par chantier signé (prix du lead ÷ taux de signature), jamais le prix du lead seul.
 - Mesurez votre propre taux de signature, par source, sur au moins 50 leads.
 
 ## Pour aller plus loin
 
-- [Leads pompe à chaleur exclusifs (28 € HT le contact)](/leads-pompe-a-chaleur)
+- [Leads pompe à chaleur exclusifs (28 € HT le contact, 25 € HT dès 100 leads)](/leads-pompe-a-chaleur)
 - [Leads isolation thermique par l’extérieur (ITE)](/leads-isolation-thermique-exterieur)
 - [Leads panneaux solaires et photovoltaïque](/leads-panneaux-solaires)
 - [Leads isolation des combles](/leads-isolation-combles)

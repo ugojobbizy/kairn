@@ -9,7 +9,7 @@ cover:
   caption: "besoin, cible, délai, accord pour être rappelé"
 servicePage: /leads
 ctaTitle: "Des contacts qui répondent à vos critères"
-ctaText: "Chez Kairn, le particulier remplit lui-même les questions de qualification de votre secteur, et son contact n'est envoyé qu'à vous. Dès 50 contacts, sans engagement."
+ctaText: "Chez Kairn, le particulier remplit lui-même les questions de qualification de votre secteur, et son contact n'est envoyé qu'à vous. Dès 10 contacts, sans engagement."
 related:
   - fournisseur-de-leads-comment-choisir
   - cout-par-lead-calcul
@@ -173,7 +173,7 @@ Puis mesurez vous-même, sur un premier lot : part des contacts joints, part des
 
 ## Ce que fait Kairn
 
-Chez Kairn, le particulier remplit lui-même une demande après une publicité Meta payée par Kairn, en répondant aux questions de qualification du secteur. Son contact n'est envoyé qu'**à un seul professionnel**, et arrive chaque jour dans votre espace client. Sans abonnement ni engagement, dès 50 contacts. Un doublon ou un contact hors zone est remplacé après vérification. Un lead Kairn est un lead qualifié au sens de cet article : la confirmation du besoin et du délai se fait à votre premier appel, et Kairn ne garantit ni ventes ni taux. Le détail par secteur est sur la page [leads](/leads).
+Chez Kairn, le particulier remplit lui-même une demande après une publicité Meta payée par Kairn, en répondant aux questions de qualification du secteur. Son contact n'est envoyé qu'**à un seul professionnel**, et arrive chaque jour dans votre espace client. Sans abonnement ni engagement, dès 10 contacts. Un doublon ou un contact hors zone est remplacé après vérification. Un lead Kairn est un lead qualifié au sens de cet article : la confirmation du besoin et du délai se fait à votre premier appel, et Kairn ne garantit ni ventes ni taux. Le détail par secteur est sur la page [leads](/leads).
 
 ## À retenir
 

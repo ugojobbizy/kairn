@@ -9,7 +9,7 @@ cover:
   caption: "organismes certifiés Qualiopi, autant de concurrents pour la même PME"
 servicePage: /leads-formation-professionnelle
 ctaTitle: "Vous cherchez des entreprises à former ?"
-ctaText: "Kairn envoie à un seul organisme des dirigeants et des RH qui ont demandé eux-mêmes à être rappelés pour former leurs salariés. Sur devis, dès 50 contacts, sans engagement."
+ctaText: "Kairn envoie à un seul organisme des dirigeants et des RH qui ont demandé eux-mêmes à être rappelés pour former leurs salariés. Sur devis, dès 10 contacts, sans engagement."
 related:
   - meta-ads-ou-google-ads
   - cout-par-lead-calcul
@@ -26,7 +26,7 @@ faq:
   - q: "Peut-on prospecter des particuliers pour une formation ?"
     a: "Cet article ne traite que des entreprises. La prospection des particuliers sur leurs droits individuels à la formation est interdite par l'article L6323-8-1 du Code du travail, quel que soit le canal, sauf formation déjà en cours. C'est une raison de plus de concentrer l'acquisition sur les dirigeants et les RH."
   - q: "Combien coûte un lead formation entreprise chez Kairn ?"
-    a: "Le prix est sur devis : il dépend de la zone, du volume, du thème et de la taille d'entreprise visée. Kairn paie la publicité, sans abonnement, dès 50 contacts. Chaque contact n'est envoyé qu'à un seul organisme. Kairn ne garantit ni conventions signées ni taux d'inscription."
+    a: "Le prix est sur devis : il dépend de la zone, du volume, du thème et de la taille d'entreprise visée. Kairn paie la publicité, sans abonnement, dès 10 contacts. Chaque contact n'est envoyé qu'à un seul organisme. Kairn ne garantit ni conventions signées ni taux d'inscription."
 ---
 
 Un organisme de formation trouve des clients entreprises en s'adressant à ceux qui décident et qui paient : **le dirigeant et le responsable RH**, avec une offre rattachée au plan de développement des compétences et, pour les entreprises de moins de 50 salariés, à la prise en charge par l'OPCO. Les canaux qui marchent sont le réseau de prescripteurs, la prospection B2B dans le respect du RGPD, la publicité qui fait venir des demandes, et l'achat de leads entreprises exclusifs.
@@ -126,7 +126,7 @@ Un exemple, avec des chiffres d'illustration et non des moyennes de marché : 50
 
 ## Ce que fait Kairn
 
-Kairn diffuse des publicités Meta, payées par Kairn, qui s'adressent aux dirigeants et aux responsables RH. Ceux qui veulent former leurs salariés remplissent eux-mêmes une demande de rappel : fonction, tranche d'effectif, thème, nombre de personnes à former, financement prévu (entreprise, OPCO ou à voir). Les campagnes et les formulaires ne parlent que de formation des salariés par l'entreprise. Chaque contact n'est envoyé qu'à **un seul organisme** et arrive chaque jour dans votre espace client (CRM, export). Le prix est sur devis, sans abonnement ni engagement, dès 50 contacts. Un contact en doublon ou hors zone est remplacé après vérification. Si vous préférez garder la main, Kairn Pilotage gère vos propres campagnes Meta sur votre budget. Kairn ne garantit ni conventions ni inscriptions. Le détail est sur la page [leads formation professionnelle](/leads-formation-professionnelle), et les autres secteurs sur [la page leads](/leads).
+Kairn diffuse des publicités Meta, payées par Kairn, qui s'adressent aux dirigeants et aux responsables RH. Ceux qui veulent former leurs salariés remplissent eux-mêmes une demande de rappel : fonction, tranche d'effectif, thème, nombre de personnes à former, financement prévu (entreprise, OPCO ou à voir). Les campagnes et les formulaires ne parlent que de formation des salariés par l'entreprise. Chaque contact n'est envoyé qu'à **un seul organisme** et arrive chaque jour dans votre espace client (CRM, export). Le prix est sur devis, sans abonnement ni engagement, dès 10 contacts. Un contact en doublon ou hors zone est remplacé après vérification. Si vous préférez garder la main, Kairn Pilotage gère vos propres campagnes Meta sur votre budget. Kairn ne garantit ni conventions ni inscriptions. Le détail est sur la page [leads formation professionnelle](/leads-formation-professionnelle), et les autres secteurs sur [la page leads](/leads).
 
 ## À retenir
 

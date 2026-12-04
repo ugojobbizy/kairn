@@ -128,14 +128,14 @@ Quel que soit le canal, trois règles restent les mêmes : rappeler vite (le dé
 
 Kairn est un canal payant parmi ceux de cette liste, pas un remplaçant des avis ou du bouche-à-oreille. Deux formules :
 
-- **Leads exclusifs** : pompe à chaleur 28 €, isolation par l'extérieur 27 €, photovoltaïque 35 €, HT. Kairn paie la publicité, chaque contact n'est transmis qu'à un seul professionnel, la livraison se fait chaque jour, dès 50 contacts et sans engagement.
+- **Leads exclusifs** : pompe à chaleur 28 € (25 € dès 100 leads), isolation par l'extérieur 27 €, photovoltaïque 35 €, HT. Kairn paie la publicité, chaque contact n'est transmis qu'à un seul professionnel, la livraison se fait chaque jour, dès 10 contacts et sans engagement.
 - **Kairn Pilotage** : Kairn pilote vos campagnes Meta sur votre budget, avec la landing page et le CRM.
 
 Dans les deux cas, chaque contact a fait lui-même une demande. Kairn ne garantit pas de chantiers : la signature dépend de votre rappel, de votre devis et de votre zone.
 
 ## Pour aller plus loin
 
-- [Leads pompe à chaleur exclusifs (28 € HT le contact)](/leads-pompe-a-chaleur)
+- [Leads pompe à chaleur exclusifs (28 € HT le contact, 25 € HT dès 100 leads)](/leads-pompe-a-chaleur)
 - [Leads isolation thermique par l’extérieur (ITE)](/leads-isolation-thermique-exterieur)
 - [Leads isolation des combles](/leads-isolation-combles)
 - [Installateur photovoltaïque : comment trouver des clients en 2026, après la fin de la prime à l'autoconsommation](/blog/installateur-photovoltaique-trouver-des-clients-2026)

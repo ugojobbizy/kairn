@@ -9,7 +9,7 @@ cover:
   caption: "questions à poser avant de signer un bon de commande"
 servicePage: /leads
 ctaTitle: "Posez-nous les 12 questions"
-ctaText: "Kairn vous répond par écrit, avant toute commande : source des contacts, exclusivité, preuve de la demande, délai de livraison, remplacement. Dès 50 contacts, sans engagement."
+ctaText: "Kairn vous répond par écrit, avant toute commande : source des contacts, exclusivité, preuve de la demande, délai de livraison, remplacement. Dès 10 contacts, sans engagement."
 related:
   - lead-exclusif-ou-mutualise
   - demarchage-telephonique-consentement-11-aout-2026
@@ -24,7 +24,7 @@ faq:
   - q: "Lead exclusif ou mutualisé : que demander au fournisseur ?"
     a: "Le nombre exact d'acheteurs qui reçoivent le même contact, et si chacun d'eux est nommé dans le formulaire. Un contact vendu à plusieurs entreprises non nommées pose une question de conformité, en plus de la course au premier appel."
   - q: "Combien coûte un lead qualifié ?"
-    a: "Le prix dépend du secteur, de l'exclusivité et du niveau de qualification. Le seul chiffre qui compte pour vous est le coût par client signé : prix du lead divisé par votre taux de signature, mesuré sur vos propres contacts. Chez Kairn : 28 € HT en pompe à chaleur, 27 € HT en isolation par l'extérieur, 35 € HT en photovoltaïque, les autres secteurs sur devis."
+    a: "Le prix dépend du secteur, de l'exclusivité et du niveau de qualification. Le seul chiffre qui compte pour vous est le coût par client signé : prix du lead divisé par votre taux de signature, mesuré sur vos propres contacts. Chez Kairn : 28 € HT en pompe à chaleur (25 € HT dès 100 leads), 27 € HT en isolation par l'extérieur, 35 € HT en photovoltaïque, les autres secteurs sur devis."
   - q: "Que faire si un lead est invalide ?"
     a: "Tout dépend des conditions écrites du fournisseur. Lisez-les avant de commander : quels cas sont remplacés (doublon, hors zone, autre), dans quel délai vous devez signaler le contact, et qui vérifie. Chez Kairn, un doublon ou un contact hors zone est remplacé après vérification."
 ---
@@ -161,7 +161,7 @@ Une cinquantaine de contacts d'un même type donne déjà une première idée de
 
 ## Ce que fait Kairn
 
-Kairn vend des leads exclusifs : des particuliers qui ont rempli eux-mêmes une demande après une publicité Meta payée par Kairn. Chaque contact n'est envoyé qu'**à un seul professionnel**. Les contacts arrivent chaque jour dans votre espace client, avec export possible. Il n'y a ni abonnement ni engagement, la première commande commence à **50 contacts**, sur bon de commande, payée par virement. Un doublon ou un contact hors zone est remplacé après vérification. Les prix publics sont de **28 € HT** en pompe à chaleur, **27 € HT** en isolation par l'extérieur et **35 € HT** en photovoltaïque ; les autres secteurs sont sur devis. Kairn ne garantit ni chantiers, ni ventes, ni taux : votre résultat dépend de votre rappel et de votre offre. Le détail par secteur est sur la page [leads](/leads).
+Kairn vend des leads exclusifs : des particuliers qui ont rempli eux-mêmes une demande après une publicité Meta payée par Kairn. Chaque contact n'est envoyé qu'**à un seul professionnel**. Les contacts arrivent chaque jour dans votre espace client, avec export possible. Il n'y a ni abonnement ni engagement, un test est possible dès **10 contacts**, sur bon de commande, payée par virement. Un doublon ou un contact hors zone est remplacé après vérification. Les prix publics sont de **28 € HT** en pompe à chaleur (25 € HT dès 100 leads), **27 € HT** en isolation par l'extérieur et **35 € HT** en photovoltaïque ; les autres secteurs sont sur devis. Kairn ne garantit ni chantiers, ni ventes, ni taux : votre résultat dépend de votre rappel et de votre offre. Le détail par secteur est sur la page [leads](/leads).
 
 ## À retenir
 

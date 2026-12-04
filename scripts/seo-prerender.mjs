@@ -10,7 +10,8 @@ import { join } from 'node:path';
 import { PAGES, headTags, SITE_URL } from '../src/seo.js';
 import { POSTS } from '../src/blog/generated/index.js';
 import { BLOG_PATH, CATEGORIES, AUTHOR } from '../src/blog/meta.js';
-import { PRETES, prixDe, MINIMUM } from '../src/v3/leads/thematiques.js';
+import { PRETES, prixDe, produitDe, MINIMUM } from '../src/v3/leads/thematiques.js';
+const palTxt = (t) => { const p = produitDe(t)?.palier; return p ? `, ${p.prix} € HT dès ${p.des} contacts` : ''; };
 import { CONTENUS } from '../src/v3/leads/contenus.js';
 
 // Pages Leads : la FAQ vit dans contenus.js (hors du code chargé partout) ; on l'ajoute ici aux données structurées.
@@ -116,10 +117,10 @@ console.log(`Sitemap : ${urls.length} adresses`);
 // Généré à partir des mêmes données que les pages, pour ne jamais dire autre chose qu'elles.
 const leadLines = PRETES.map((t) => {
   const prix = prixDe(t);
-  return `- [${t.label}](${SITE_URL}/${t.slug}) : ${t.resume.charAt(0).toLowerCase()}${t.resume.slice(1)} ${prix ? `${prix} € HT le contact.` : 'Prix sur devis.'}`;
+  return `- [${t.label}](${SITE_URL}/${t.slug}) : ${t.resume.charAt(0).toLowerCase()}${t.resume.slice(1)} ${prix ? `${prix} € HT le contact${palTxt(t)}.` : 'Prix sur devis.'}`;
 });
 // Prix publiés (thématiques à prix fixe) et articles comparatifs (avis côté pro, comparatifs de plateformes).
-const leadPrix = PRETES.filter((t) => prixDe(t)).map((t) => `${t.label.replace(/^Leads /, '')} ${prixDe(t)} € HT le contact`).join(', ');
+const leadPrix = PRETES.filter((t) => prixDe(t)).map((t) => `${t.label.replace(/^Leads /, '')} ${prixDe(t)} € HT le contact${palTxt(t)}`).join(', ');
 const comparatifs = POSTS.filter((p) => /-avis-|comment-choisir|exclusif-ou-mutualise/.test(p.slug));
 const llms = `# Kairn Agency
 
@@ -133,7 +134,7 @@ const llms = `# Kairn Agency
 - Origine des contacts : publicités Meta (Facebook, Instagram) payées par Kairn, formulaire rempli par le particulier lui-même, avec son accord pour être rappelé.
 - Exclusivité : chaque contact est envoyé à un seul professionnel, jamais revendu.
 - Prix : ${leadPrix}. Autres thématiques sur devis.
-- Conditions : à partir de ${MINIMUM} contacts, sans abonnement ni engagement. Doublon ou hors zone signalé : remplacé après vérification. Kairn ne garantit pas de chantiers ni de ventes.
+- Conditions : test possible dès ${MINIMUM} contacts, sans abonnement ni engagement. Doublon ou hors zone signalé : remplacé après vérification. Kairn ne garantit pas de chantiers ni de ventes.
 - Livraison : chaque jour, dans un espace client (export possible).
 - Contact : contact@kairnagency.com, +33 7 81 27 41 79.
 - Texte complet des pages et des guides : ${SITE_URL}/llms-full.txt
@@ -174,7 +175,7 @@ const leadFull = PRETES.filter((t) => CONTENUS[t.slug]).map((t) => {
   const c = CONTENUS[t.slug];
   const prix = prixDe(t);
   const faq = (c.faq || []).map(([q, a]) => `**${plain(q)}**\n${plain(a)}`).join('\n\n');
-  return [`## ${t.label}`, `Adresse : ${SITE_URL}/${t.slug}`, `Prix : ${prix ? `${prix} € HT le contact` : 'sur devis'}`, c.chapo, c.definition && `Définition : ${c.definition}`, c.qualif, faq && `### Questions fréquentes\n\n${faq}`].filter(Boolean).map(plain).join('\n\n');
+  return [`## ${t.label}`, `Adresse : ${SITE_URL}/${t.slug}`, `Prix : ${prix ? `${prix} € HT le contact${palTxt(t)}` : 'sur devis'}`, c.chapo, c.definition && `Définition : ${c.definition}`, c.qualif, faq && `### Questions fréquentes\n\n${faq}`].filter(Boolean).map(plain).join('\n\n');
 });
 const postFull = POSTS.map((p) => {
   let md = '';

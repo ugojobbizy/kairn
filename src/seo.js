@@ -6,7 +6,7 @@
 import { FAQ_V2, FAQ_LEADS, FAQ_WEB, FAQ_LP, FAQ_CRM, FAQ_BDX } from './v2/faq-data.js';
 import { POSTS } from './blog/generated/index.js';
 import { BLOG_PATH, CATEGORIES, AUTHOR } from './blog/meta.js';
-import { PRETES, parSlug, prixDe } from './v3/leads/thematiques.js';
+import { PRETES, parSlug, prixDe, produitDe } from './v3/leads/thematiques.js';
 import { FAQ_HUB } from './v3/leads/hub-data.js';
 import { FAQ_CALC } from './v3/leads/calc-data.js';
 
@@ -87,6 +87,7 @@ export const PAGES = {
   ...Object.fromEntries(PRETES.map((t) => {
     const parent = t.parent ? parSlug(t.parent) : null;
     const prix = prixDe(t);
+    const pal = produitDe(t)?.palier;
     return [`/${t.slug}`, {
       title: t.title,
       description: t.description,
@@ -96,7 +97,10 @@ export const PAGES = {
       service: {
         name: t.label,
         serviceType: 'Génération de leads',
-        ...(prix ? { offers: { '@type': 'Offer', price: String(prix), priceCurrency: 'EUR', priceSpecification: { '@type': 'UnitPriceSpecification', price: String(prix), priceCurrency: 'EUR', valueAddedTaxIncluded: false, unitText: 'contact' } } } : {}),
+        ...(prix ? { offers: { '@type': 'Offer', price: String(pal ? pal.prix : prix), priceCurrency: 'EUR', priceSpecification: [
+          { '@type': 'UnitPriceSpecification', price: String(prix), priceCurrency: 'EUR', valueAddedTaxIncluded: false, unitText: 'contact', eligibleQuantity: { '@type': 'QuantitativeValue', minValue: 10, unitText: 'contact' } },
+          ...(pal ? [{ '@type': 'UnitPriceSpecification', price: String(pal.prix), priceCurrency: 'EUR', valueAddedTaxIncluded: false, unitText: 'contact', eligibleQuantity: { '@type': 'QuantitativeValue', minValue: pal.des, unitText: 'contact' } }] : []),
+        ] } } : {}),
       },
       dateModified: t.maj,
     }];

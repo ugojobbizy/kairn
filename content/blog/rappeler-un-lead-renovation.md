@@ -150,7 +150,7 @@ Chez Kairn, chaque contact a rempli lui-même une demande pour être rappelé su
 
 ## Pour aller plus loin
 
-- [Leads pompe à chaleur exclusifs (28 € HT le contact)](/leads-pompe-a-chaleur)
+- [Leads pompe à chaleur exclusifs (28 € HT le contact, 25 € HT dès 100 leads)](/leads-pompe-a-chaleur)
 - [Leads isolation thermique par l’extérieur (ITE)](/leads-isolation-thermique-exterieur)
 - [Leads panneaux solaires et photovoltaïque](/leads-panneaux-solaires)
 - [Démarchage téléphonique depuis le 11 août 2026 : fin de Bloctel, consentement obligatoire, ce qui change pour les professionnels](/blog/demarchage-telephonique-consentement-11-aout-2026)
