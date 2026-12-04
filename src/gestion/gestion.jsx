@@ -301,6 +301,7 @@ function Preuves({ leads, reload, apercu }) {
   }
   return (
     <>
+      {msg && <p className="ec-ok">{msg}</p>}
       <div className="ec-card ec-form">
         <p className="ec-note" style={{ marginTop: 0 }}><b>Automatique</b> : pour les leads importés avec leur identifiant Meta (colonne id de l’export), Kairn va chercher la preuve chez Meta (texte de la case, réponse du particulier, mentions légales, date, pub). {aRecuperer} lead(s) en attente.</p>
         <button type="button" className="ec-btn" disabled={meta || !aRecuperer} onClick={recupererMeta} style={{ marginBottom: 16 }}>{meta ? 'Récupération…' : 'Récupérer les preuves chez Meta'}</button>
