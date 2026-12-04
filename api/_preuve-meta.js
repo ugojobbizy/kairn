@@ -46,7 +46,9 @@ export function texteConsentement(lead, form) {
 }
 
 export async function preuvesMeta(req, res, body) {
-  const token = process.env.META_LEADS_TOKEN;
+  // Posé dans Vercel le 04/12/2026 sous le nom META_LEAD_TPKEN (faute de frappe) ; Vercel ne permet pas de renommer
+  // une variable sensible : les deux noms sont lus.
+  const token = process.env.META_LEADS_TOKEN || process.env.META_LEAD_TPKEN;
   if (!token) return send(res, 503, { error: 'META_LEADS_TOKEN absent : jeton de l’utilisateur système kairn-preuves à poser dans Vercel' });
   if (!serviceKey()) return send(res, 503, { error: 'SUPABASE_SERVICE_ROLE_KEY absent' });
   const jwt = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
