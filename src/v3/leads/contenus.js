@@ -7,10 +7,10 @@ export const RENOV_LEGAL_DEMARCHAGE = ['Démarchage interdit, rappel d’une dem
   ['art. L223-1', 'https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069565/LEGISCTA000032221441'],
   ['). Depuis le 11/08/2026, rappeler une personne qui a fait elle-même une demande n’est pas du démarchage si vous pouvez prouver la demande, si l’appel a lieu dans les 5 jours ouvrables et s’il ne porte que sur l’objet demandé ('],
   ['art. R223-4, décret n° 2026-662', 'https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054483939'],
-  ['). C’est pour cela que chaque contact Kairn arrive avec la date et l’heure de sa demande.'],
+  ['). C’est pour cela que chaque contact Kairn arrive avec sa preuve de consentement : date et heure de la demande, texte coché qui nomme votre entreprise, publicité et formulaire d’origine, mention RGPD affichée au particulier. Kairn la conserve 3 ans, la durée minimale fixée par le décret n° 2026-662.'],
 ]];
 export const RENOV_LEGAL_ECRIT = ['Pas de relance commerciale par SMS ou WhatsApp', 'Pour la rénovation énergétique, la prospection par SMS, e-mail, messagerie ou réseau social est interdite elle aussi (art. L223-8 du Code de la consommation, depuis le 02/07/2025), et l’exception des 5 jours ne vise que le téléphone. Un message qui répond directement à la demande, comme la confirmation d’un rendez-vous, reste possible.'];
-export const LEGAL_RGPD = ['Une demande consentie, pour un seul professionnel', 'La personne remplit elle-même le formulaire, sait pourquoi elle sera rappelée, et sa demande n’est transmise qu’à vous. Au premier appel, dites-lui d’où vient sa demande : c’est une exigence de la CNIL, et c’est aussi ce qui la met en confiance.'];
+export const LEGAL_RGPD = ['Une demande consentie, pour un seul professionnel', 'La personne remplit elle-même le formulaire, sait pourquoi elle sera rappelée, et sa demande n’est transmise qu’à vous. Chaque contact arrive avec la preuve de son consentement (date, heure, texte coché à votre nom, source, mention RGPD), conservée 3 ans. Au premier appel, dites-lui d’où vient sa demande : c’est une exigence de la CNIL, et c’est aussi ce qui la met en confiance.'];
 export const LEGAL_RESPONSABLE = ['Le professionnel qui en profite est responsable', 'En cas de démarchage illicite, l’amende peut atteindre 375 000 € pour une société, le contrat signé est nul, et tout professionnel qui en a tiré profit est présumé responsable (art. L223-1). Acheter des demandes réelles et récentes, et les rappeler vite, est la meilleure protection.'];
 
 export const CONTENUS = {
@@ -64,7 +64,7 @@ export const CONTENUS = {
     faq: [
       ['Combien coûte un lead pompe à chaleur ?', '28 € HT le contact chez Kairn, et 25 € HT dès 100 contacts, payé sur bon de commande par virement. La publicité est payée par Kairn : vous ne payez que les contacts livrés, sans abonnement. Première commande dès 10 contacts.'],
       ['Un lead PAC est-il vendu à plusieurs installateurs ?', 'Non. Chaque contact est envoyé à un seul installateur et n’est jamais revendu. La campagne qui le produit est dédiée à la pompe à chaleur et à votre zone.'],
-      ['Dans quel délai faut-il rappeler un lead PAC ?', 'Le plus vite possible, idéalement dans l’heure : la personne a encore son projet en tête. La loi fixe aussi une limite : en rénovation énergétique, l’appel doit avoir lieu dans les 5 jours ouvrables qui suivent la demande (art. R223-4 du Code de la consommation). Chaque contact arrive avec la date et l’heure de sa demande.'],
+      ['Dans quel délai faut-il rappeler un lead PAC ?', 'Le plus vite possible, idéalement dans l’heure : la personne a encore son projet en tête. La loi fixe aussi une limite : en rénovation énergétique, l’appel doit avoir lieu dans les 5 jours ouvrables qui suivent la demande (art. R223-4 du Code de la consommation). Chaque contact arrive avec la date et l’heure de sa demande et sa preuve de consentement.'],
       ['Faut-il être RGE pour acheter des leads pompe à chaleur ?', 'Les aides de l’État (MaPrimeRénov’, primes CEE) exigent une pose par une entreprise RGE QualiPAC. Sans qualification, vous pouvez rappeler les contacts, mais une partie des particuliers comptera sur ces aides : mieux vaut le savoir avant de commander.'],
       ['Les contacts sont-ils tous propriétaires d’une maison ?', 'Chaque contact indique s’il est propriétaire ou locataire, et s’il vit en maison ou en appartement. Les critères d’envoi, par exemple les propriétaires de maison seulement, se règlent avec vous avant le lancement : un contact qui n’y répond pas ne vous est pas envoyé.'],
       ['Les particuliers peuvent-ils encore toucher MaPrimeRénov’ pour une PAC ?', 'Oui pour la PAC air-eau : depuis le 01/09/2026, c’est l’un des rares gestes encore aidés seuls, de 3 000 à 5 000 € selon les revenus, et rien pour les revenus supérieurs. La PAC air-air n’y est pas éligible. Les primes CEE (Coup de pouce chauffage) s’y ajoutent. Les conditions à jour sont sur service-public.gouv.fr (fiche F35083).'],
@@ -251,7 +251,7 @@ export const CONTENUS = {
       ],
       [
         "A-t-on le droit de rappeler un lead photovoltaïque ?",
-        "Oui, à condition de rappeler dans les 5 jours ouvrables qui suivent la demande et de ne parler que du projet demandé (art. R223-4 du Code de la consommation). Le démarchage téléphonique, lui, est interdit pour la production d’énergie renouvelable. Chaque contact arrive avec la date et l’heure de sa demande."
+        "Oui, à condition de rappeler dans les 5 jours ouvrables qui suivent la demande et de ne parler que du projet demandé (art. R223-4 du Code de la consommation). Le démarchage téléphonique, lui, est interdit pour la production d’énergie renouvelable. Chaque contact arrive avec la date et l’heure de sa demande et sa preuve de consentement."
       ],
       [
         "Puis-je choisir ma zone ?",
@@ -447,7 +447,7 @@ export const CONTENUS = {
       ],
       [
         "Dans quel délai faut-il rappeler un lead ITE ?",
-        "Dans les 5 jours ouvrables qui suivent la demande, comme l’impose le Code de la consommation pour la rénovation énergétique (art. R223-4), et de préférence le jour même. Chaque contact arrive avec la date et l’heure de sa demande."
+        "Dans les 5 jours ouvrables qui suivent la demande, comme l’impose le Code de la consommation pour la rénovation énergétique (art. R223-4), et de préférence le jour même. Chaque contact arrive avec la date et l’heure de sa demande et sa preuve de consentement."
       ],
       [
         "Que se passe-t-il si le contact est un doublon ou hors zone ?",
@@ -820,7 +820,7 @@ export const CONTENUS = {
             "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054483939"
           ],
           [
-            "). Chaque contact Kairn arrive avec la date et l’heure de sa demande."
+            "). Chaque contact Kairn arrive avec sa preuve de consentement : date et heure de la demande, texte coché qui nomme votre entreprise, publicité et formulaire d’origine, mention RGPD affichée au particulier. Kairn la conserve 3 ans, la durée minimale fixée par le décret n° 2026-662."
           ]
         ]
       ],
@@ -839,7 +839,7 @@ export const CONTENUS = {
       ],
       [
         "Comment repérer les urgences ?",
-        "Chaque contact indique s’il a une fuite active ou un projet à plus long terme, et arrive avec la date et l’heure de sa demande. Vous rappelez les fuites en premier et planifiez les réfections."
+        "Chaque contact indique s’il a une fuite active ou un projet à plus long terme, et arrive avec la date et l’heure de sa demande et sa preuve de consentement. Vous rappelez les fuites en premier et planifiez les réfections."
       ],
       [
         "A-t-on le droit de rappeler un lead toiture ?",
@@ -1511,7 +1511,7 @@ export const CONTENUS = {
       ],
       [
         "Comment les contacts sont-ils livrés ?",
-        "Chaque jour, dans votre espace client : export Excel ou CSV, alerte à chaque nouveau contact et CRM avec pipeline pour suivre les demandes jusqu’à la convention de formation. Chaque contact porte la date et l’heure de sa demande."
+        "Chaque jour, dans votre espace client : export Excel ou CSV, alerte à chaque nouveau contact et CRM avec pipeline pour suivre les demandes jusqu’à la convention de formation. Chaque contact porte la date et l’heure de sa demande et sa preuve de consentement."
       ],
       [
         "Que se passe-t-il si le contact est un doublon ou hors zone ?",
@@ -2177,7 +2177,7 @@ export const CONTENUS = {
       ],
       [
         "Pourquoi certains leads achetés ne répondent-ils pas ?",
-        "Souvent parce qu’ils ont été vendus plusieurs fois, ou rappelés plusieurs jours après la demande. Un contact Kairn arrive le jour même dans votre espace client, avec la date et l’heure de sa demande et le moment où la personne préfère être appelée. Kairn ne promet pas pour autant de taux de joignabilité."
+        "Souvent parce qu’ils ont été vendus plusieurs fois, ou rappelés plusieurs jours après la demande. Un contact Kairn arrive le jour même dans votre espace client, avec la date et l’heure de sa demande et sa preuve de consentement et le moment où la personne préfère être appelée. Kairn ne promet pas pour autant de taux de joignabilité."
       ],
       [
         "Garantissez-vous des contrats signés ?",
@@ -2887,5 +2887,5 @@ export const CONTENUS = {
 // Même grille que la section « Comment choisir » de lead-page.jsx.
 for (const c of Object.values(CONTENUS)) {
   if (!c.faq || !c.motTitre) continue;
-  c.faq.push([`Comment choisir un fournisseur de leads ${c.motTitre} ?`, 'Posez six questions avant de payer : le contact est-il exclusif, par écrit ? La personne a-t-elle demandé elle-même à être rappelée, avec la date et l’heure de sa demande ? Pouvez-vous tester sans abonnement ? Le prix est-il connu avant de commander ? Les règles de remplacement (doublon, hors zone) sont-elles écrites ? Vous promet-on des chantiers ? Chez Kairn : contact exclusif, demande datée, test dès 10 contacts sans engagement, prix donné avant la commande, doublon ou hors zone remplacé, et aucune promesse de chantier.']);
+  c.faq.push([`Comment choisir un fournisseur de leads ${c.motTitre} ?`, 'Posez six questions avant de payer : le contact est-il exclusif, par écrit ? La personne a-t-elle demandé elle-même à être rappelée, avec la date et l’heure de sa demande et sa preuve de consentement ? Pouvez-vous tester sans abonnement ? Le prix est-il connu avant de commander ? Les règles de remplacement (doublon, hors zone) sont-elles écrites ? Vous promet-on des chantiers ? Chez Kairn : contact exclusif, preuve de consentement jointe (date, heure, texte coché à votre nom, source, mention RGPD, conservée 3 ans), test dès 10 contacts sans engagement, prix donné avant la commande, doublon ou hors zone remplacé, et aucune promesse de chantier.']);
 }

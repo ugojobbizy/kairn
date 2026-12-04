@@ -9,7 +9,7 @@ cover:
   caption: "les nouvelles catégories d'attestation pour manipuler les fluides frigorigènes s'appliquent"
 servicePage: /leads-pompe-a-chaleur
 ctaTitle: "Vous lancez votre activité de pose de pompes à chaleur ?"
-ctaText: "Kairn vous envoie des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur, chacun envoyé à vous seul. Dès 10 contacts, sans abonnement ni engagement."
+ctaText: "Kairn vous envoie des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur, chacun envoyé à vous seul. Dès 10 contacts, sans abonnement ni engagement. Preuve de consentement jointe à chaque contact."
 related:
   - certification-rge-qualipac-qualipv-prix
   - trouver-des-clients-pompe-a-chaleur

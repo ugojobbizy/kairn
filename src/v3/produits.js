@@ -30,6 +30,8 @@ export const GARANTIES = [
   'Chaque contact est envoyé à un seul installateur',
   // Ugo, 29/10/2026 : « je ne remplace pas les faux numéros, je remplace que les doublons et les hors zone ».
   'Doublon ou hors zone : remplacé',
+  // Ugo, 04/12/2026 : preuve datée du consentement et RGPD jointe à chaque lead ; 3 ans = minimum du décret n° 2026-662.
+  'Preuve de consentement jointe, conservée 3 ans',
   'Sans engagement : vous arrêtez quand vous voulez',
 ];
 

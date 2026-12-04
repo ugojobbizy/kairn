@@ -9,7 +9,7 @@ cover:
   caption: "des déménagements ont lieu de juin à septembre"
 servicePage: /leads-demenagement
 ctaTitle: "Vos camions restent au dépôt hors saison ?"
-ctaText: "Kairn envoie à un seul déménageur des particuliers qui ont demandé eux-mêmes un devis, avec le volume, la date, le trajet et l'étage. Sur devis, dès 10 contacts, sans engagement."
+ctaText: "Kairn envoie à un seul déménageur des particuliers qui ont demandé eux-mêmes un devis, avec le volume, la date, le trajet et l'étage. Sur devis, dès 10 contacts, sans engagement. Preuve de consentement jointe à chaque contact."
 related:
   - lead-exclusif-ou-mutualise
   - cout-par-lead-calcul
@@ -122,7 +122,7 @@ Un exemple, avec des chiffres d'illustration et non des moyennes de marché : 50
 
 ## Ce que fait Kairn
 
-Kairn diffuse des publicités Meta, payées par Kairn, ciblées sur votre zone. Les particuliers intéressés remplissent eux-mêmes une demande de devis dans un formulaire qui **nomme votre entreprise** : volume estimé en m³, date souhaitée, villes de départ et d'arrivée, étage et ascenseur. Chaque demande n'est envoyée qu'à **un seul déménageur** et arrive chaque jour dans votre espace client (CRM, export), avec la date et l'heure de la demande. Vous choisissez le volume à chaque commande, sans abonnement ni engagement, dès 10 contacts : moins en haute saison, davantage quand le planning a des trous. Un seuil de volume ou une zone de départ et d'arrivée se règlent avec vous avant le lancement. Le prix est sur devis. Un contact en doublon ou hors zone est remplacé après vérification. Kairn ne garantit pas de déménagements signés. Le détail est sur la page [leads déménagement](/leads-demenagement), et les autres secteurs sur [la page leads](/leads).
+Kairn diffuse des publicités Meta, payées par Kairn, ciblées sur votre zone. Les particuliers intéressés remplissent eux-mêmes une demande de devis dans un formulaire qui **nomme votre entreprise** : volume estimé en m³, date souhaitée, villes de départ et d'arrivée, étage et ascenseur. Chaque demande n'est envoyée qu'à **un seul déménageur** et arrive chaque jour dans votre espace client (CRM, export), avec une preuve de consentement : la date et l'heure de la demande, le texte coché par le particulier qui nomme votre entreprise de déménagement, la source (publicité et formulaire d'origine) et la mention d'information RGPD qui lui a été affichée. Kairn conserve cette preuve au moins 3 ans, durée minimale fixée par le [décret n° 2026-662 du 23 juillet 2026](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054483939). Vous choisissez le volume à chaque commande, sans abonnement ni engagement, dès 10 contacts : moins en haute saison, davantage quand le planning a des trous. Un seuil de volume ou une zone de départ et d'arrivée se règlent avec vous avant le lancement. Le prix est sur devis. Un contact en doublon ou hors zone est remplacé après vérification. Kairn ne garantit pas de déménagements signés. Le détail est sur la page [leads déménagement](/leads-demenagement), et les autres secteurs sur [la page leads](/leads).
 
 ## À retenir
 

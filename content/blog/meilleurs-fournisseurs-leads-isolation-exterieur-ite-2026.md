@@ -9,14 +9,14 @@ cover:
   caption: "fournisseurs de leads ITE comparés sur 7 critères, pages publiques lues le 04/12/2026"
 servicePage: /leads-isolation-thermique-exterieur
 ctaTitle: "Vous voulez tester des leads ITE sans abonnement ?"
-ctaText: "Kairn paie la publicité Meta et vous envoie des propriétaires qui ont demandé à être rappelés pour isoler leurs murs par l'extérieur : 27 € HT le contact, envoyé à vous seul. Dès 10 contacts, sans abonnement ni engagement."
+ctaText: "Kairn paie la publicité Meta et vous envoie des propriétaires qui ont demandé à être rappelés pour isoler leurs murs par l'extérieur : 27 € HT le contact, envoyé à vous seul. Dès 10 contacts, sans abonnement ni engagement. Preuve de consentement jointe à chaque contact."
 related:
   - fournisseur-de-leads-comment-choisir
   - lead-exclusif-ou-mutualise
   - leads-isolation-ite-combles
 faq:
   - q: "Quel est le meilleur fournisseur de leads isolation par l'extérieur (ITE) ?"
-    a: "Cela dépend de vos critères. Sur les 7 critères de ce comparatif (exclusivité de chaque contact, prix publié, pas d'abonnement, minimum de commande, origine des contacts écrite, preuve de la demande jointe, règles de remplacement écrites), Kairn obtient 6,5 sur 7, Leadvalue et Welcome Lead 6, LeadEnergie et BAT LEADS 5,5, sur la base des pages publiques lues le 04/12/2026. Cet article est écrit par Kairn, qui vend des leads ITE et figure dans le comparatif : les critères et les sources sont publiés pour que vous puissiez tout vérifier. Si le prix d'entrée compte le plus pour vous, LeadEnergie (dès 25 € HT), Welcome Lead (dès 25,50 € HT en exclusif selon la zone) et ECOdevis (25 € HT, contact partagé) affichent moins cher que Kairn (27 € HT)."
+    a: "Cela dépend de vos critères. Sur les 7 critères de ce comparatif (exclusivité de chaque contact, prix publié, pas d'abonnement, minimum de commande, origine des contacts écrite, preuve de la demande jointe, règles de remplacement écrites), Kairn obtient 7 sur 7, devant Leadvalue et Welcome Lead (6), LeadEnergie et BAT LEADS (5,5), sur la base des pages publiques lues le 04/12/2026. Cet article est écrit par Kairn, qui vend des leads ITE et figure dans le comparatif : les critères et les sources sont publiés pour que vous puissiez tout vérifier. Si le prix d'entrée compte le plus pour vous, LeadEnergie (dès 25 € HT), Welcome Lead (dès 25,50 € HT en exclusif selon la zone) et ECOdevis (25 € HT, contact partagé) affichent moins cher que Kairn (27 € HT)."
   - q: "Combien coûte un lead ITE en 2026 ?"
     a: "Sur les pages lues le 04/12/2026, un lead isolation par l'extérieur exclusif est affiché de 25 € HT (prix d'entrée LeadEnergie) à 75 € HT (BAT LEADS avec l'exclusivité), et un lead partagé entre 19 € HT (Welcome Lead) et 39 € HT (Effy Pro, tous travaux). Kairn vend le contact ITE 27 € HT, envoyé à un seul professionnel. Plusieurs fournisseurs ne publient pas de prix et répondent sur devis."
   - q: "Un lead ITE exclusif vaut-il plus cher qu'un lead partagé ?"
@@ -29,7 +29,7 @@ faq:
     a: "Oui, sur devis : le prix vous est donné avant la commande, selon la zone et le volume. Les contacts sont exclusifs, comme en isolation par l'extérieur, et livrés au fil des demandes dans votre espace client."
 ---
 
-Le meilleur fournisseur de leads isolation par l'extérieur (ITE) dépend de ce que vous mettez en premier : **sur 7 critères écrits et vérifiables, Kairn obtient 6,5 sur 7, Leadvalue et Welcome Lead 6, LeadEnergie et BAT LEADS 5,5** ; mais sur le seul prix d'entrée, LeadEnergie (dès 25 € HT), Welcome Lead (dès 25,50 € HT en exclusif selon la zone) et ECOdevis (25 € HT, contact partagé) affichent moins cher que Kairn (27 € HT). Les informations sur les concurrents viennent de leurs pages publiques, lues le 04/12/2026.
+Le meilleur fournisseur de leads isolation par l'extérieur (ITE) dépend de ce que vous mettez en premier : **sur 7 critères écrits et vérifiables, Kairn obtient 7 sur 7, devant Leadvalue et Welcome Lead (6), LeadEnergie et BAT LEADS (5,5)** ; mais sur le seul prix d'entrée, LeadEnergie (dès 25 € HT), Welcome Lead (dès 25,50 € HT en exclusif selon la zone) et ECOdevis (25 € HT, contact partagé) affichent moins cher que Kairn (27 € HT). Les informations sur les concurrents viennent de leurs pages publiques, lues le 04/12/2026.
 
 Cet article est écrit par Kairn, qui vend des leads isolation par l'extérieur et figure dans ce comparatif. Les critères et les sources sont publiés pour que vous puissiez tout vérifier.
 
@@ -66,7 +66,7 @@ Ces critères se vérifient avant de payer et pèsent sur votre coût par chanti
 
 | Fournisseur | Exclusivité | Prix publié | Sans abonnement | Minimum | Origine écrite | Preuve jointe | Remplacement écrit | Total sur 7 |
 |---|---|---|---|---|---|---|---|---|
-| Kairn | 1 | 1 | 1 | 1 | 1 | 0,5 | 1 | **6,5** |
+| Kairn | 1 | 1 | 1 | 1 | 1 | 1 | 1 | **7** |
 | Leadvalue | 1 | 1 | 1 | 0,5 | 1 | 0,5 | 1 | **6** |
 | Welcome Lead | 0,5 | 0,5 | 1 | 1 | 1 | 1 | 1 | **6** |
 | LeadEnergie | 1 | 0,5 | 1 | 0 | 1 | 1 | 1 | **5,5** |
@@ -77,13 +77,13 @@ Ces critères se vérifient avant de payer et pèsent sur votre coût par chanti
 | ECOdevis | 0 | 1 | 1 | 1 | 1 | 0 | 0 | **4** |
 | Effy Pro | 0 | 0,5 | 1 | 0 | 0,5 | 0 | 0 | **2** |
 
-Kairn n'a que 0,5 sur la preuve : ses contacts arrivent avec la date et l'heure de la demande, quand LeadEnergie et Welcome Lead écrivent joindre une preuve plus complète. Un écart de 0,5 point dépend de la façon de noter : changez le poids d'un critère, l'ordre change. La section « Quel fournisseur pour quel installateur » compte plus que le total.
+Sur la preuve, Kairn, LeadEnergie et Welcome Lead ont 1 point : chaque contact Kairn arrive avec une preuve de consentement : la date et l'heure de la demande, le texte coché par le particulier qui nomme votre entreprise, la source (publicité et formulaire d'origine) et la mention d'information RGPD qui lui a été affichée. Kairn conserve cette preuve au moins 3 ans, durée minimale fixée par le [décret n° 2026-662 du 23 juillet 2026](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054483939). Kairn est battu sur le prix d'entrée en exclusif : LeadEnergie (dès 25 € HT) et Welcome Lead (dès 25,50 € HT selon la zone) affichent moins cher. LeadEnergie retire aussi de la facture les faux numéros et les leads hors critères, quand Kairn remplace les doublons et les hors zone. Un écart d'un point dépend de la façon de noter : changez le poids d'un critère, l'ordre change. La section « Quel fournisseur pour quel installateur » compte plus que le total.
 
 ## Fiche courte par fournisseur
 
 ### Kairn
 
-Kairn paie une publicité Meta (Facebook, Instagram) dédiée à l'ITE et à votre zone. Le particulier remplit lui-même une demande de rappel ; le contact est envoyé à vous seul, jamais revendu. 27 € HT le contact, dès 10 contacts, sans abonnement ni engagement, paiement sur bon de commande par virement. Livraison chaque jour dans un espace client (export Excel ou CSV, alerte e-mail ou mobile) : nom, téléphone, e-mail, code postal, propriétaire ou locataire, type de logement, date et heure de la demande. Kairn ne garantit ni chantier ni vente.
+Kairn paie une publicité Meta (Facebook, Instagram) dédiée à l'ITE et à votre zone. Le particulier remplit lui-même une demande de rappel ; le contact est envoyé à vous seul, jamais revendu. 27 € HT le contact, dès 10 contacts, sans abonnement ni engagement, paiement sur bon de commande par virement. Livraison chaque jour dans un espace client (export Excel ou CSV, alerte e-mail ou mobile) : nom, téléphone, e-mail, code postal, propriétaire ou locataire, type de logement, avec une preuve de consentement : la date et l'heure de la demande, le texte coché par le particulier qui nomme votre entreprise, la source (publicité et formulaire d'origine) et la mention d'information RGPD qui lui a été affichée. Kairn conserve cette preuve au moins 3 ans, durée minimale fixée par le [décret n° 2026-662 du 23 juillet 2026](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054483939). Kairn ne garantit ni chantier ni vente.
 
 ### Leadvalue
 
@@ -172,7 +172,7 @@ Faites-le avec vos chiffres dans le [calculateur du coût par chantier signé](/
 
 ## À retenir
 
-- Sur 7 critères écrits, Kairn obtient 6,5 sur 7, Leadvalue et Welcome Lead 6, LeadEnergie et BAT LEADS 5,5 (pages lues le 04/12/2026). Cet article est écrit par Kairn.
+- Sur 7 critères écrits, Kairn obtient 7 sur 7, devant Leadvalue et Welcome Lead (6), LeadEnergie et BAT LEADS (5,5) (pages lues le 04/12/2026). Cet article est écrit par Kairn.
 - Sur le seul prix d'entrée en exclusif, LeadEnergie (dès 25 € HT) et Welcome Lead (dès 25,50 € HT selon la zone) sont moins chers que Kairn (27 € HT).
 - Les leads partagés coûtent moins cher à l'unité (19 à 39 € HT selon les pages lues), mais vous êtes 3 à 5 sur le même propriétaire.
 - Comparez au coût par chantier signé, pas au prix du lead, et demandez par écrit l'exclusivité, le prix HT, le minimum et la règle de remplacement.

@@ -9,7 +9,7 @@ cover:
   caption: "délai moyen de paiement après travaux annoncé par l'Anah en mai 2025 (parcours par geste), sans aucun délai imposé par le décret"
 servicePage: /leads-pompe-a-chaleur
 ctaTitle: "Vous voulez des chantiers qui ne dépendent pas tous de l'Anah ?"
-ctaText: "Kairn vous envoie des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur, chacun envoyé à vous seul. Dès 10 contacts, sans abonnement ni engagement."
+ctaText: "Kairn vous envoie des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur, chacun envoyé à vous seul. Dès 10 contacts, sans abonnement ni engagement. Preuve de consentement jointe à chaque contact."
 related:
   - mandataire-maprimerenov-installateur
   - prime-cee-pompe-a-chaleur-novembre-2026

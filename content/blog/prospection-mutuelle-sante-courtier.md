@@ -9,7 +9,7 @@ cover:
   caption: "un contrat en cours, un accord donné avant l'appel, ou une demande venue du prospect lui-même"
 servicePage: /leads-mutuelle-sante
 ctaTitle: "Vous voulez des prospects mutuelle qui ont demandé à être rappelés ?"
-ctaText: "Kairn diffuse les publicités et vous envoie des particuliers, seniors surtout, qui ont rempli eux-mêmes une demande de rappel pour leur complémentaire santé. Chaque contact est envoyé à vous seul, dès 10 contacts, sans engagement, prix sur devis."
+ctaText: "Kairn diffuse les publicités et vous envoie des particuliers, seniors surtout, qui ont rempli eux-mêmes une demande de rappel pour leur complémentaire santé. Chaque contact est envoyé à vous seul, dès 10 contacts, sans engagement, prix sur devis. Preuve de consentement jointe à chaque contact."
 related:
   - leads-mutuelle-sante-senior
   - demarchage-telephonique-consentement-11-aout-2026

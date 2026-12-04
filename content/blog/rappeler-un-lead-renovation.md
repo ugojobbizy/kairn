@@ -9,7 +9,7 @@ cover:
   caption: "au plus, en 5 jours ouvrables"
 servicePage: /generation-de-leads
 ctaTitle: "Vous voulez des demandes à rappeler, pas des fichiers ?"
-ctaText: "Chez Kairn, chaque contact a demandé à être rappelé, n'est envoyé qu'à un seul professionnel et arrive chaque jour dans votre espace client avec ses informations de logement."
+ctaText: "Chez Kairn, chaque contact a demandé à être rappelé, n'est envoyé qu'à un seul professionnel et arrive chaque jour dans votre espace client avec ses informations de logement. Preuve de consentement jointe à chaque contact."
 related:
   - demarchage-telephonique-renovation-energetique-2026
   - acheter-des-leads-renovation-energetique

@@ -9,14 +9,14 @@ cover:
   caption: "de leads pompe à chaleur comparés sur 7 critères, d'après leurs propres pages lues le 04/12/2026"
 servicePage: /leads-pompe-a-chaleur
 ctaTitle: "Vous voulez tester des leads pompe à chaleur rien qu'à vous ?"
-ctaText: "Kairn paie la publicité Meta et vous envoie des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur, chaque contact à vous seul : 28 € HT, 25 € HT dès 100 contacts. Dès 10 contacts, sans abonnement ni engagement."
+ctaText: "Kairn paie la publicité Meta et vous envoie des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur, chaque contact à vous seul : 28 € HT, 25 € HT dès 100 contacts. Dès 10 contacts, sans abonnement ni engagement. Preuve de consentement jointe à chaque contact."
 related:
   - fournisseur-de-leads-comment-choisir
   - lead-exclusif-ou-mutualise
   - barometre-prix-leads-2026
 faq:
   - q: "Quel est le meilleur fournisseur de leads pompe à chaleur ?"
-    a: "Sur 7 critères écrits (exclusivité, prix publié, pas d'abonnement, minimum de commande, origine de la demande, preuve jointe, règles de remplacement), Kairn et LeadEnergie arrivent à égalité avec 6,5 sur 7, devant BATI LEADS (5) puis Leads Power, LeadsMarket et Aston Group (4,5), d'après les pages lues le 04/12/2026. LeadEnergie a le prix d'entrée le plus bas des leads exclusifs produits par campagne (dès 25 € HT) et joint une preuve de consentement complète ; Kairn publie un prix fixe (28 € HT, 25 € HT dès 100) et un minimum de 10 contacts. Cet article est écrit par Kairn, qui figure dans le classement : les critères et les sources sont publiés pour que vous puissiez tout vérifier."
+    a: "Sur 7 critères écrits (exclusivité, prix publié, pas d'abonnement, minimum de commande, origine de la demande, preuve jointe, règles de remplacement), Kairn arrive en tête avec 7 sur 7, devant LeadEnergie (6,5), BATI LEADS (5) puis Leads Power, LeadsMarket et Aston Group (4,5), d'après les pages lues le 04/12/2026. Les deux premiers joignent à chaque lead une preuve de consentement (date et heure de la demande, texte coché qui nomme votre entreprise, source, mention RGPD affichée), conservée au moins 3 ans chez Kairn. LeadEnergie a le prix d'entrée le plus bas des leads exclusifs produits par campagne (dès 25 € HT) et retire aussi les faux numéros de la facture ; Kairn publie un prix fixe (28 € HT, 25 € HT dès 100) et un minimum de 10 contacts. Cet article est écrit par Kairn, qui figure dans le classement : les critères et les sources sont publiés pour que vous puissiez tout vérifier."
   - q: "Combien coûte un lead pompe à chaleur en 2026 ?"
     a: "Les prix publiés vont de 19 € (LeadsMarket, PAC air/eau, crédits à 1 € HT) à 69 € HT (Hellio Leads, tarif unique quel que soit le type de travaux), d'après les pages lues le 04/12/2026. La plupart des leads exclusifs produits par campagne se situent entre 25 et 36 €. Plusieurs fournisseurs ne publient pas de prix : Leads Power, Aston Group, Habitatpresto."
   - q: "Quels fournisseurs vendent des leads pompe à chaleur exclusifs ?"
@@ -29,7 +29,7 @@ faq:
     a: "Non, et nous le disons : il est écrit par Kairn, qui vend des leads pompe à chaleur. Pour que vous puissiez le vérifier, les 7 critères sont annoncés avant le tableau, chaque fait sur un concurrent renvoie à sa propre page publique avec sa date de lecture, et ce qui n'est pas écrit chez un fournisseur est noté « non écrit », pas supposé."
 ---
 
-En décembre 2026, **les fournisseurs de leads pompe à chaleur qui cochent le plus de critères écrits sont Kairn et LeadEnergie (6,5 sur 7, à égalité), suivis de BATI LEADS (5)**, puis de Leads Power, LeadsMarket et Aston Group (4,5). Les prix publiés vont de 19 € à 69 € HT le lead, et la plupart des leads exclusifs produits par campagne coûtent entre 25 et 36 €. Ce classement repose sur 7 critères annoncés plus bas, appliqués aux pages des fournisseurs lues le 04/12/2026.
+En décembre 2026, **les fournisseurs de leads pompe à chaleur qui cochent le plus de critères écrits sont Kairn (7 sur 7), puis LeadEnergie (6,5) et BATI LEADS (5)**, puis de Leads Power, LeadsMarket et Aston Group (4,5). Les prix publiés vont de 19 € à 69 € HT le lead, et la plupart des leads exclusifs produits par campagne coûtent entre 25 et 36 €. Ce classement repose sur 7 critères annoncés plus bas, appliqués aux pages des fournisseurs lues le 04/12/2026.
 
 Cet article est écrit par Kairn, qui vend des leads pompe à chaleur et figure dans ce comparatif. Les critères et les sources sont publiés pour que vous puissiez tout vérifier.
 
@@ -73,7 +73,7 @@ Les deux dernières lignes viennent de notre [baromètre du prix des leads](/blo
 
 | Fournisseur | Exclusif | Prix publié | Sans abonnement | Petit minimum | Origine écrite | Preuve jointe | Remplacement écrit | Total sur 7 |
 |---|---|---|---|---|---|---|---|---|
-| Kairn | 1 | 1 | 1 | 1 | 1 | ½ | 1 | **6,5** |
+| Kairn | 1 | 1 | 1 | 1 | 1 | 1 | 1 | **7** |
 | LeadEnergie | 1 | 1 | 1 | ½ | 1 | 1 | 1 | **6,5** |
 | BATI LEADS | 1 | 1 | 1 | 1 | 0 | 0 | 1 | **5** |
 | Leads Power | 1 | 0 | 1 | ½ | 1 | 0 | 1 | **4,5** |
@@ -84,11 +84,11 @@ Les deux dernières lignes viennent de notre [baromètre du prix des leads](/blo
 | Effy Pro | 0 | 1 | 1 | ½ | 0 | 0 | 0 | **2,5** |
 | Hellio Leads | 1 | 1 | 0 | 0 | 0 | 0 | 0 | **2** |
 
-Deux précisions sur l'égalité en tête. Kairn n'a que ½ point en preuve : chaque contact arrive avec la date et l'heure de sa demande, alors que LeadEnergie joint une preuve plus complète (date, source et case cochée qui nomme votre entreprise, conservée 3 ans). LeadEnergie n'a que ½ point en minimum : sa page décrit un test de trois semaines avec un plafond par jour, sans chiffre minimum écrit. Sur le prix d'entrée, LeadEnergie est aussi devant : à partir de 25 € HT dès le premier lead, contre 28 € HT chez Kairn (25 € HT à partir de 100 contacts).
+Trois précisions sur la tête du classement. Sur la preuve, Kairn et LeadEnergie ont tous deux 1 point : chaque lead Kairn arrive avec une preuve de consentement : la date et l'heure de la demande, le texte coché par le particulier qui nomme votre entreprise, la source (publicité et formulaire d'origine) et la mention d'information RGPD qui lui a été affichée. Kairn conserve cette preuve au moins 3 ans, durée minimale fixée par le [décret n° 2026-662 du 23 juillet 2026](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054483939), et LeadEnergie joint lui aussi une preuve qui nomme votre entreprise. Le demi-point d'écart vient du minimum : la page de LeadEnergie décrit un test de trois semaines avec un plafond par jour, sans chiffre minimum écrit. Kairn est battu sur le prix d'entrée : LeadEnergie est à partir de 25 € HT dès le premier lead, contre 28 € HT chez Kairn (25 € HT à partir de 100 contacts) ; et LeadEnergie retire aussi les faux numéros de la facture, quand Kairn remplace les doublons et les hors zone. Un écart d'un demi-point dépend de la façon de noter : changez le poids d'un critère, l'ordre change.
 
 ## Fiche courte par fournisseur
 
-**Kairn.** Des propriétaires qui ont rempli eux-mêmes une demande de rappel après une publicité Facebook ou Instagram dédiée à la pompe à chaleur et à votre zone, payée par Kairn. Chaque contact va à un seul professionnel et n'est jamais revendu. Il contient le nom, le téléphone, l'e-mail, le code postal, le statut propriétaire ou locataire, le type de logement, le chauffage actuel et la surface. Livraison chaque jour dans un espace client (export Excel ou CSV, alerte e-mail ou mobile), paiement sur bon de commande par virement. Kairn ne garantit ni chantier ni vente.
+**Kairn.** Des propriétaires qui ont rempli eux-mêmes une demande de rappel après une publicité Facebook ou Instagram dédiée à la pompe à chaleur et à votre zone, payée par Kairn. Chaque contact va à un seul professionnel et n'est jamais revendu. Il contient le nom, le téléphone, l'e-mail, le code postal, le statut propriétaire ou locataire, le type de logement, le chauffage actuel et la surface, avec une preuve de consentement : la date et l'heure de la demande, le texte coché par le particulier qui nomme votre entreprise, la source (publicité et formulaire d'origine) et la mention d'information RGPD qui lui a été affichée. Kairn conserve cette preuve au moins 3 ans, durée minimale fixée par le [décret n° 2026-662 du 23 juillet 2026](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054483939). Livraison chaque jour dans un espace client (export Excel ou CSV, alerte e-mail ou mobile), paiement sur bon de commande par virement. Kairn ne garantit ni chantier ni vente.
 
 **LeadEnergie.** Pôle énergie de Lead360, spécialisé sur 36 métiers de l'énergie. Ce qu'il fait bien et écrit : prix dès 25 € HT par lead accepté, rejets non facturés (faux numéro, doublon, hors zone, sous 48 h ouvrées), numéro confirmé par code SMS, preuve de consentement jointe, choix entre publicité à votre marque ou marque blanche au même prix. Les questions posées couvrent aussi les émetteurs, l'année de construction, les revenus et le délai.
 
@@ -144,7 +144,8 @@ Sur un chantier de pompe à chaleur à plusieurs milliers d'euros, l'écart entr
 
 ## À retenir
 
-- Kairn et LeadEnergie arrivent en tête à égalité (6,5 sur 7) sur nos 7 critères écrits, devant BATI LEADS (5). L'article est écrit par Kairn.
+- Kairn arrive en tête (7 sur 7) sur nos 7 critères écrits, devant LeadEnergie (6,5) et BATI LEADS (5). L'article est écrit par Kairn.
+- Kairn est battu sur le prix d'entrée : LeadEnergie démarre à 25 € HT, Kairn à 28 € HT (25 € HT dès 100 contacts).
 - Prix publiés des leads pompe à chaleur : de 19 € (LeadsMarket) à 69 € HT (Hellio Leads, tarif unique).
 - Trois acteurs ne publient pas de prix : Leads Power, Aston Group, Habitatpresto.
 - ECOdevis et Effy Pro transmettent une demande à 3 professionnels au maximum, Habitatpresto à 5.

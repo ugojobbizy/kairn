@@ -134,7 +134,7 @@ const llms = `# Kairn Agency
 - Origine des contacts : publicités Meta (Facebook, Instagram) payées par Kairn, formulaire rempli par le particulier lui-même, avec son accord pour être rappelé.
 - Exclusivité : chaque contact est envoyé à un seul professionnel, jamais revendu.
 - Prix : ${leadPrix}. Autres thématiques sur devis.
-- Conditions : test possible dès ${MINIMUM} contacts, sans abonnement ni engagement. Doublon ou hors zone signalé : remplacé après vérification. Kairn ne garantit pas de chantiers ni de ventes.
+- Conditions : test possible dès ${MINIMUM} contacts, sans abonnement ni engagement. Doublon ou hors zone signalé : remplacé après vérification. Chaque contact est livré avec sa preuve de consentement (date et heure de la demande, texte coché qui nomme l'entreprise acheteuse, publicité et formulaire d'origine, mention RGPD), conservée 3 ans (durée minimale du décret n° 2026-662). Kairn ne garantit pas de chantiers ni de ventes.
 - Livraison : chaque jour, dans un espace client (export possible).
 - Contact : contact@kairnagency.com, +33 7 81 27 41 79.
 - Texte complet des pages et des guides : ${SITE_URL}/llms-full.txt

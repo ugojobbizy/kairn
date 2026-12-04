@@ -9,7 +9,7 @@ cover:
   caption: "questions à poser avant de signer un bon de commande"
 servicePage: /leads
 ctaTitle: "Posez-nous les 12 questions"
-ctaText: "Kairn vous répond par écrit, avant toute commande : source des contacts, exclusivité, preuve de la demande, délai de livraison, remplacement. Dès 10 contacts, sans engagement."
+ctaText: "Kairn vous répond par écrit, avant toute commande : source des contacts, exclusivité, preuve de la demande, délai de livraison, remplacement. Dès 10 contacts, sans engagement. Preuve de consentement jointe à chaque contact."
 related:
   - lead-exclusif-ou-mutualise
   - demarchage-telephonique-consentement-11-aout-2026

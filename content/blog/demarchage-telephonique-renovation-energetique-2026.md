@@ -9,7 +9,7 @@ cover:
   caption: "pour rappeler une demande, pas un de plus"
 servicePage: /generation-de-leads
 ctaTitle: "Vous achetez des leads de rénovation ?"
-ctaText: "Demandez à votre fournisseur comment chaque demande a été recueillie, à qui elle est transmise et quand. Chez Kairn, chaque contact a demandé à être rappelé et n'est transmis qu'à un seul professionnel."
+ctaText: "Demandez à votre fournisseur comment chaque demande a été recueillie, à qui elle est transmise et quand. Chez Kairn, chaque contact a demandé à être rappelé et n'est transmis qu'à un seul professionnel. Preuve de consentement jointe à chaque contact."
 related:
   - acheter-des-leads-renovation-energetique
   - cout-par-lead-calcul

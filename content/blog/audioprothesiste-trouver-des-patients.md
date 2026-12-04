@@ -9,7 +9,7 @@ cover:
   caption: "le seul objet légitime d'un appel à un futur patient"
 servicePage: /leads-appareils-auditifs
 ctaTitle: "Votre agenda de bilans a des creux ?"
-ctaText: "Kairn envoie à un seul centre des personnes qui ont demandé elles-mêmes un bilan auditif près de chez elles. Sur devis, dès 10 contacts, sans engagement."
+ctaText: "Kairn envoie à un seul centre des personnes qui ont demandé elles-mêmes un bilan auditif près de chez elles. Sur devis, dès 10 contacts, sans engagement. Preuve de consentement jointe à chaque contact."
 related:
   - lead-exclusif-ou-mutualise
   - cout-par-lead-calcul

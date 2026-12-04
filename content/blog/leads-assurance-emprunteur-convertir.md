@@ -9,7 +9,7 @@ cover:
   caption: "le délai du prêteur pour l'avenant, à partir du dossier complet"
 servicePage: /leads-assurance-emprunteur
 ctaTitle: "Vous voulez des emprunteurs qui ont demandé à être rappelés ?"
-ctaText: "Chez Kairn, chaque emprunteur a rempli lui-même sa demande (année du prêt, capital restant dû, âges, banque) et n'est envoyé qu'à vous. Dès 10 contacts, sans engagement, prix sur devis."
+ctaText: "Chez Kairn, chaque emprunteur a rempli lui-même sa demande (année du prêt, capital restant dû, âges, banque) et n'est envoyé qu'à vous. Dès 10 contacts, sans engagement, prix sur devis. Preuve de consentement jointe à chaque contact."
 related:
   - leads-assurance-courtier-2026
   - lead-exclusif-ou-mutualise

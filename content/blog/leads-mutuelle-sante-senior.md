@@ -9,7 +9,7 @@ cover:
   caption: "celui de votre cabinet, écrit dans l'accord que le senior a donné avant votre appel"
 servicePage: /leads-mutuelle-sante
 ctaTitle: "Vous voulez des demandes de mutuelle que vous êtes seul à rappeler ?"
-ctaText: "Kairn vous envoie des particuliers, seniors surtout, qui ont demandé eux-mêmes à être rappelés pour revoir leur mutuelle, avec leur âge, leur régime et leur échéance. Envoyés à vous seul, dès 10 contacts, sans engagement, prix sur devis."
+ctaText: "Kairn vous envoie des particuliers, seniors surtout, qui ont demandé eux-mêmes à être rappelés pour revoir leur mutuelle, avec leur âge, leur régime et leur échéance. Envoyés à vous seul, dès 10 contacts, sans engagement, prix sur devis. Preuve de consentement jointe à chaque contact."
 related:
   - leads-assurance-courtier-2026
   - lead-exclusif-ou-mutualise

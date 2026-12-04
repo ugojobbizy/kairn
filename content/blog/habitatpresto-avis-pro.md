@@ -9,7 +9,7 @@ cover:
   caption: "reçoivent les coordonnées d'une même demande de devis (CGV Habitatpresto Pro)"
 servicePage: /leads
 ctaTitle: "Vous préférez payer au contact plutôt qu'au mois ?"
-ctaText: "Kairn paie la publicité et vous envoie des particuliers qui ont demandé à être rappelés, chaque contact à vous seul : 28 € HT en pompe à chaleur (25 € HT dès 100 leads), 27 € HT en isolation par l'extérieur, 35 € HT en photovoltaïque. Dès 10 contacts, sans abonnement ni engagement."
+ctaText: "Kairn paie la publicité et vous envoie des particuliers qui ont demandé à être rappelés, chaque contact à vous seul : 28 € HT en pompe à chaleur (25 € HT dès 100 leads), 27 € HT en isolation par l'extérieur, 35 € HT en photovoltaïque. Dès 10 contacts, sans abonnement ni engagement. Preuve de consentement jointe à chaque contact."
 related:
   - lead-exclusif-ou-mutualise
   - fournisseur-de-leads-comment-choisir

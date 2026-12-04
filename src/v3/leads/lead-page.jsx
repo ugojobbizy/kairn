@@ -54,7 +54,7 @@ const DEPS = ['33', '31', '44', '69', '13', '59', '35', '64'];
 const ETAPES = (t) => [
   ['Une campagne par métier', `Nous diffusons des publicités Meta (Facebook, Instagram) dédiées ${t.pourLe}, sur les départements que vous avez choisis. Kairn paie la publicité.`],
   ['Un formulaire qui filtre', 'La personne répond elle-même aux questions qui comptent dans votre métier. Celles qui ne correspondent pas à vos critères ne vous sont pas envoyées.'],
-  ['Livré à vous seul', 'Le contact arrive dans votre espace client dès que la demande est faite, avec ses réponses, la date et l’heure. Il n’est envoyé à aucun autre professionnel.'],
+  ['Livré à vous seul', 'Le contact arrive dans votre espace client dès que la demande est faite, avec ses réponses et sa preuve de consentement (date, heure, texte coché à votre nom, source). Il n’est envoyé à aucun autre professionnel.'],
   ['Suivi jusqu’à la signature', 'Dans votre espace : appel, SMS, rappel, rendez-vous, motif de perte. Doublon ou hors zone : vous le signalez, il est remplacé après vérification.'],
 ];
 
@@ -71,7 +71,7 @@ const COMPARE = (prix, palier) => [
 // faux numéros non remplacés : Ugo, 29/10 et 04/12, à ne pas écrire).
 export const CHOISIR = (prix, palier) => [
   ['Le contact est-il exclusif, par écrit ?', 'Une demande vendue à trois entreprises se joue au premier qui décroche. Chez Kairn, chaque contact est envoyé à un seul professionnel et n’est jamais revendu.'],
-  ['La personne a-t-elle vraiment demandé à être rappelée ?', 'Exigez une demande faite par la personne elle-même, avec sa date et son heure. Chez Kairn, chaque contact remplit lui-même le formulaire après une publicité dédiée à votre métier, et arrive avec la date et l’heure de sa demande.'],
+  ['La personne a-t-elle vraiment demandé à être rappelée ?', 'Exigez la preuve écrite de la demande : date, heure, texte coché qui vous nomme, source. Chez Kairn, chaque contact remplit lui-même le formulaire après une publicité dédiée à votre métier, et arrive avec sa preuve de consentement : date et heure, texte coché qui nomme votre entreprise, publicité et formulaire d’origine, mention RGPD affichée. Kairn la conserve 3 ans, la durée minimale fixée par le décret n° 2026-662.'],
   ['Pouvez-vous tester sans vous engager ?', `Méfiez-vous des abonnements et des gros volumes imposés d’emblée. Chez Kairn : sans abonnement ni engagement, test possible dès ${MINIMUM} contacts.`],
   ['Le prix est-il connu avant de commander ?', prix ? `Chez Kairn, ${prixHT(prix)} le contact${palier ? `, ${palier}` : ''}, affiché sur cette page, publicité comprise.` : 'Chez Kairn, le prix est donné avant toute commande, publicité comprise : vous ne payez que les contacts livrés.'],
   ['Que se passe-t-il pour un doublon ou un contact hors zone ?', 'Les règles doivent être écrites avant d’acheter. Chez Kairn, un doublon ou un contact hors de votre zone, signalé depuis votre espace client, est remplacé après vérification.'],
@@ -174,6 +174,7 @@ export default function LeadPage({ slug }) {
                       ['pin', 'Zone', `Partout en France métropolitaine : départements, régions${t.groupe === 'renovation' ? ' ou zones climatiques' : ''}, choisis à la commande.`],
                       ['badge', 'Engagement', `Aucun. Test possible dès ${MINIMUM} contacts, vous arrêtez quand vous voulez.`],
                       ['shield', 'Remplacement', 'Doublon ou hors zone : signalé depuis votre espace, remplacé après vérification.'],
+                      ['scale', 'Preuve de consentement', 'Jointe à chaque contact : date et heure de la demande, texte coché qui nomme votre entreprise, publicité et formulaire d’origine, mention RGPD. Conservée 3 ans (décret n° 2026-662).'],
                       ...(t.bref ? [['phone', t.bref[0], t.bref[1]]] : []),
                     ].map(([ico, k, v], i) => (
                       <div key={k} className={i === 0 ? 'is-wide' : undefined}>
@@ -220,7 +221,7 @@ export default function LeadPage({ slug }) {
                   <ul className="ls-points">
                     <li><Check />Nom, téléphone, e-mail et code postal.</li>
                     {t.champs.map(([k, v]) => <li key={k}><Check /><span><b>{k}</b> : {v.charAt(0).toLowerCase() + v.slice(1)}.</span></li>)}
-                    <li><Check />La date et l’heure de la demande.</li>
+                    <li><Check />La preuve de consentement : date et heure, texte coché à votre nom, source, mention RGPD.</li>
                   </ul>
                   <p className="ld-note">Les questions se règlent avec vous avant le lancement.</p>
                 </div>

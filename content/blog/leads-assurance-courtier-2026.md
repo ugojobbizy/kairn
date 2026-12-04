@@ -9,7 +9,7 @@ cover:
   caption: "celui du courtier qui rappelle, écrit dans le consentement"
 servicePage: /leads-assurance
 ctaTitle: "Vous cherchez des clients en mutuelle, emprunteur ou obsèques ?"
-ctaText: "Chez Kairn, chaque contact a rempli lui-même sa demande et n'est envoyé qu'à un seul professionnel. Dès 10 contacts, sans engagement, prix sur devis selon le contrat."
+ctaText: "Chez Kairn, chaque contact a rempli lui-même sa demande et n'est envoyé qu'à un seul professionnel. Dès 10 contacts, sans engagement, prix sur devis selon le contrat. Preuve de consentement jointe à chaque contact."
 related:
   - lead-exclusif-ou-mutualise
   - cout-par-lead-calcul

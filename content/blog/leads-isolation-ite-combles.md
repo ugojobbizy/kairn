@@ -9,7 +9,7 @@ cover:
   caption: "d'isolation financé par MaPrimeRénov' par geste en métropole (service-public.gouv.fr)"
 servicePage: /leads-isolation-thermique-exterieur
 ctaTitle: "Vous isolez des maisons par l'extérieur ?"
-ctaText: "Kairn paie la publicité et vous envoie des propriétaires qui ont demandé à être rappelés pour isoler leurs murs : 27 € HT le contact, envoyé à vous seul. Dès 10 contacts, sans engagement ni abonnement."
+ctaText: "Kairn paie la publicité et vous envoie des propriétaires qui ont demandé à être rappelés pour isoler leurs murs : 27 € HT le contact, envoyé à vous seul. Dès 10 contacts, sans engagement ni abonnement. Preuve de consentement jointe à chaque contact."
 related:
   - acheter-des-leads-renovation-energetique
   - lead-exclusif-ou-mutualise

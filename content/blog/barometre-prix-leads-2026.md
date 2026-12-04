@@ -9,7 +9,7 @@ cover:
   caption: "fournisseurs de leads et plateformes qui publient un prix au contact (pages lues le 01/12/2026)"
 servicePage: /leads
 ctaTitle: "Vous voulez un prix clair, et un contact pour vous seul ?"
-ctaText: "Kairn publie ses prix : 28 € HT en pompe à chaleur (25 € HT dès 100 leads), 27 € HT en isolation par l'extérieur, 35 € HT en photovoltaïque. Chaque contact est envoyé à un seul professionnel, dès 10 contacts, sans abonnement."
+ctaText: "Kairn publie ses prix : 28 € HT en pompe à chaleur (25 € HT dès 100 leads), 27 € HT en isolation par l'extérieur, 35 € HT en photovoltaïque. Chaque contact est envoyé à un seul professionnel, dès 10 contacts, sans abonnement. Preuve de consentement jointe à chaque contact."
 related:
   - prix-lead-pompe-a-chaleur-isolation-photovoltaique-2026
   - lead-exclusif-ou-mutualise

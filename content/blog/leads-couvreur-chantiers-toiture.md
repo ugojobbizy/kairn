@@ -9,7 +9,7 @@ cover:
   caption: "pour remplir l'agenda d'un couvreur, comparés"
 servicePage: /leads-toiture
 ctaTitle: "Vous voulez des chantiers de toiture dans votre secteur ?"
-ctaText: "Kairn diffuse la publicité dans votre zone et vous envoie des demandes de toiture que vous êtes seul à recevoir. Prix sur devis, dès 10 contacts, sans engagement ni abonnement."
+ctaText: "Kairn diffuse la publicité dans votre zone et vous envoie des demandes de toiture que vous êtes seul à recevoir. Prix sur devis, dès 10 contacts, sans engagement ni abonnement. Preuve de consentement jointe à chaque contact."
 related:
   - lead-exclusif-ou-mutualise
   - rappeler-un-lead-renovation

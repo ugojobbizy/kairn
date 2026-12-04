@@ -9,14 +9,14 @@ cover:
   caption: "de leads photovoltaïque comparés sur 7 critères annoncés, pages publiques lues le 04/12/2026"
 servicePage: /leads-panneaux-solaires
 ctaTitle: "Vous voulez tester des leads photovoltaïque exclusifs ?"
-ctaText: "Kairn paie la publicité et vous envoie des propriétaires qui ont demandé eux-mêmes à être rappelés pour des panneaux solaires, chaque contact à vous seul : 35 € HT le contact, dès 10 contacts, sans abonnement ni engagement."
+ctaText: "Kairn paie la publicité et vous envoie des propriétaires qui ont demandé eux-mêmes à être rappelés pour des panneaux solaires, chaque contact à vous seul : 35 € HT le contact, dès 10 contacts, sans abonnement ni engagement. Preuve de consentement jointe à chaque contact."
 related:
   - leads-photovoltaique-juger-avant-achat
   - fournisseur-de-leads-comment-choisir
   - lead-exclusif-ou-mutualise
 faq:
   - q: "Quel est le meilleur fournisseur de leads photovoltaïque ?"
-    a: "Il n'y a pas de meilleur fournisseur dans l'absolu : il y a celui qui vous donne le chantier signé le moins cher. Sur les 7 critères annoncés dans ce comparatif (exclusivité écrite, prix publié, pas d'abonnement, minimum de commande, publicité payée par le fournisseur, preuve de la demande jointe, remplacement écrit), Kairn et LeadEnergie arrivent à égalité avec 6,5 points sur 7, devant Aston Group (5,5) et Sunleads (5). LeadEnergie affiche le prix d'entrée le plus bas des offres exclusives (dès 25 € HT le lead accepté). Cet article est écrit par Kairn, qui vend des leads photovoltaïque et figure dans le comparatif : les critères et les sources sont publiés pour que vous puissiez tout vérifier."
+    a: "Il n'y a pas de meilleur fournisseur dans l'absolu : il y a celui qui vous donne le chantier signé le moins cher. Sur les 7 critères annoncés dans ce comparatif (exclusivité écrite, prix publié, pas d'abonnement, minimum de commande, publicité payée par le fournisseur, preuve de la demande jointe, remplacement écrit), Kairn arrive en tête avec 7 points sur 7, devant LeadEnergie (6,5), Aston Group (5,5) et Sunleads (5). Kairn et LeadEnergie joignent tous deux une preuve de la demande qui nomme votre entreprise. LeadEnergie affiche le prix d'entrée le plus bas des offres exclusives (dès 25 € HT le lead accepté). Cet article est écrit par Kairn, qui vend des leads photovoltaïque et figure dans le comparatif : les critères et les sources sont publiés pour que vous puissiez tout vérifier."
   - q: "Combien coûte un lead photovoltaïque en 2026 ?"
     a: "Sur les pages publiques lues le 04/12/2026 : 25 € HT minimum chez LeadEnergie (exclusif, prix final fixé avant le test), 30 € HT à 79 € HT chez ECOdevis (contact partagé jusqu'à 3 professionnels), 33 à 36 € le lead chez Leadvalue selon le volume mensuel, 35 € HT chez Kairn (exclusif), dès 39 € HT le projet qualifié chez Effy Pro (tous travaux). Les autres fournisseurs donnent leur prix sur devis."
   - q: "Un lead photovoltaïque exclusif vaut-il plus cher qu'un lead partagé ?"
@@ -29,7 +29,7 @@ faq:
     a: "Oui. Chaque contact est envoyé à un seul professionnel et n'est jamais revendu. C'est un particulier qui a rempli lui-même une demande de rappel après une publicité Meta (Facebook, Instagram) dédiée au solaire et à votre zone, payée par Kairn. Kairn ne garantit ni chantier ni vente."
 ---
 
-Le meilleur fournisseur de leads photovoltaïque est celui qui vous donne **le chantier signé le moins cher**, et sur les 7 critères publiés ci-dessous, **Kairn et LeadEnergie arrivent à égalité (6,5 sur 7)**, devant Aston Group (5,5) et Sunleads (5). LeadEnergie affiche le prix d'entrée le plus bas des offres exclusives lues (dès 25 € HT le lead accepté), Kairn un prix ferme de 35 € HT dès 10 contacts.
+Le meilleur fournisseur de leads photovoltaïque est celui qui vous donne **le chantier signé le moins cher**, et sur les 7 critères publiés ci-dessous, **Kairn arrive en tête (7 sur 7)**, devant LeadEnergie (6,5), Aston Group (5,5) et Sunleads (5). LeadEnergie affiche le prix d'entrée le plus bas des offres exclusives lues (dès 25 € HT le lead accepté), Kairn un prix ferme de 35 € HT dès 10 contacts.
 
 Cet article est écrit par Kairn, qui vend des leads photovoltaïque et figure dans ce comparatif. Les critères et les sources sont publiés pour que vous puissiez tout vérifier.
 
@@ -68,7 +68,7 @@ Ces critères ne mesurent pas la qualité des contacts : elle se mesure chez vou
 
 | Fournisseur | Excl. | Prix | Sans abo. | Minimum | Pub payée | Preuve | Rempl. | Total |
 |---|---|---|---|---|---|---|---|---|
-| Kairn | 1 | 1 | 1 | 1 | 1 | ½ | 1 | **6,5** |
+| Kairn | 1 | 1 | 1 | 1 | 1 | 1 | 1 | **7** |
 | LeadEnergie | 1 | ½ | 1 | 1 | 1 | 1 | 1 | **6,5** |
 | Aston Group | 1 | 0 | 1 | 1 | 1 | ½ | 1 | **5,5** |
 | Sunleads | 1 | 0 | 1 | ½ | 1 | ½ | 1 | **5** |
@@ -79,11 +79,11 @@ Ces critères ne mesurent pas la qualité des contacts : elle se mesure chez vou
 | Solead | 1 | 0 | 1 | 0 | 0 | 0 | ½ | **2,5** |
 | Voltads | 1 | 0 | 0 | 0 | 0 | 0 | 0 | **1** |
 
-**Kairn est battu sur deux points.** LeadEnergie publie un prix d'entrée plus bas (25 € HT contre 35 € HT) et joint une preuve horodatée qui nomme votre entreprise, quand Kairn joint la date et l'heure de la demande. LeadEnergie retire aussi plus de motifs (faux numéro, hors critères) que Kairn n'en remplace (doublon, hors zone).
+**Kairn est battu sur deux points.** LeadEnergie publie un prix d'entrée plus bas (25 € HT contre 35 € HT), et retire plus de motifs de la facture (faux numéro, hors critères) que Kairn n'en remplace (doublon, hors zone). Sur la preuve, les deux ont 1 point : chaque contact Kairn arrive avec une preuve de consentement : la date et l'heure de la demande, le texte coché par le particulier qui nomme votre entreprise, la source (publicité et formulaire d'origine) et la mention d'information RGPD qui lui a été affichée. Kairn conserve cette preuve au moins 3 ans, durée minimale fixée par le [décret n° 2026-662 du 23 juillet 2026](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054483939). Le demi-point d'écart vient du prix : LeadEnergie affiche un prix plancher, Kairn un prix ferme.
 
 ## Fiche courte par fournisseur
 
-**Kairn.** Kairn paie une publicité Meta (Facebook, Instagram) dédiée au solaire et à votre zone. Le particulier remplit lui-même une demande de rappel. Chaque contact va à un seul installateur, à 35 € HT, livré chaque jour dans un espace client (export Excel ou CSV, alerte e-mail ou mobile). La fiche donne les coordonnées, le statut d'occupation, le logement, la toiture et le montant de la facture d'électricité. Zone : France métropolitaine. Paiement par virement sur bon de commande. Kairn ne garantit ni chantier ni vente.
+**Kairn.** Kairn paie une publicité Meta (Facebook, Instagram) dédiée au solaire et à votre zone. Le particulier remplit lui-même une demande de rappel. Chaque contact va à un seul installateur, à 35 € HT, livré chaque jour dans un espace client (export Excel ou CSV, alerte e-mail ou mobile). La fiche donne les coordonnées, le statut d'occupation, le logement, la toiture et le montant de la facture d'électricité, avec la preuve de consentement de la demande. Zone : France métropolitaine. Paiement par virement sur bon de commande. Kairn ne garantit ni chantier ni vente.
 
 **LeadEnergie.** Spécialiste de l'énergie, 36 métiers selon sa page. Ce qu'il fait bien : un prix dès 25 € HT le lead accepté, des **rejets non facturés écrits** (signalés sous 48 h ouvrées), un numéro confirmé par code SMS, une preuve horodatée jointe qui nomme votre entreprise. Publicité à votre marque ou à la marque Lead360, au même prix. Le prix final, fixé avant le test, dépend du métier, de la zone et du volume.
 
@@ -143,11 +143,11 @@ Faites le calcul avec vos chiffres dans le [calculateur du coût par chantier si
 
 ## Si vous voulez tester Kairn
 
-Les conditions sont sur la page [leads panneaux solaires](/leads-panneaux-solaires) : 35 € HT le contact, à vous seul, dès 10 contacts, sans engagement. La date et l'heure de la demande sont jointes, pour rappeler dans le délai de 5 jours ouvrables (article R223-4). Kairn vend aussi des leads [pompe à chaleur](/leads-pompe-a-chaleur) (28 € HT, 25 € HT dès 100 contacts), [isolation par l'extérieur](/leads-isolation-thermique-exterieur) (27 € HT) et [isolation des combles](/leads-isolation-combles) (sur devis, donné avant commande).
+Les conditions sont sur la page [leads panneaux solaires](/leads-panneaux-solaires) : 35 € HT le contact, à vous seul, dès 10 contacts, sans engagement. Chaque contact arrive avec une preuve de consentement : la date et l'heure de la demande, le texte coché par le particulier qui nomme votre entreprise, la source (publicité et formulaire d'origine) et la mention d'information RGPD qui lui a été affichée. Kairn conserve cette preuve au moins 3 ans, durée minimale fixée par le [décret n° 2026-662 du 23 juillet 2026](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054483939). La date de la demande vous donne aussi le délai de rappel de 5 jours ouvrables (article R223-4). Kairn vend aussi des leads [pompe à chaleur](/leads-pompe-a-chaleur) (28 € HT, 25 € HT dès 100 contacts), [isolation par l'extérieur](/leads-isolation-thermique-exterieur) (27 € HT) et [isolation des combles](/leads-isolation-combles) (sur devis, donné avant commande).
 
 ## À retenir
 
-- Sur 7 critères publiés, Kairn et LeadEnergie sont à égalité (6,5 sur 7), devant Aston Group (5,5) et Sunleads (5).
+- Sur 7 critères publiés, Kairn arrive en tête (7 sur 7), devant LeadEnergie (6,5), Aston Group (5,5) et Sunleads (5). L'article est écrit par Kairn.
 - LeadEnergie a le prix d'entrée exclusif le plus bas (dès 25 € HT) et des rejets non facturés écrits ; Kairn a un prix ferme de 35 € HT dès 10 contacts.
 - ECOdevis et Effy Pro partagent chaque demande entre 3 professionnels au plus.
 - Décidez sur le coût par chantier signé, mesuré sur un test, pas sur le prix affiché.

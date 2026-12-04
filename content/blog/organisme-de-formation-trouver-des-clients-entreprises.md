@@ -9,7 +9,7 @@ cover:
   caption: "organismes certifiés Qualiopi, autant de concurrents pour la même PME"
 servicePage: /leads-formation-professionnelle
 ctaTitle: "Vous cherchez des entreprises à former ?"
-ctaText: "Kairn envoie à un seul organisme des dirigeants et des RH qui ont demandé eux-mêmes à être rappelés pour former leurs salariés. Sur devis, dès 10 contacts, sans engagement."
+ctaText: "Kairn envoie à un seul organisme des dirigeants et des RH qui ont demandé eux-mêmes à être rappelés pour former leurs salariés. Sur devis, dès 10 contacts, sans engagement. Preuve de consentement jointe à chaque contact."
 related:
   - meta-ads-ou-google-ads
   - cout-par-lead-calcul

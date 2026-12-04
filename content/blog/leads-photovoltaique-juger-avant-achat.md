@@ -9,7 +9,7 @@ cover:
   caption: "à connaître avant d'appeler un lead photovoltaïque : statut, logement, toit, facture"
 servicePage: /leads-panneaux-solaires
 ctaTitle: "Vous voulez des leads solaires que vous êtes seul à rappeler ?"
-ctaText: "Kairn vous envoie des propriétaires qui ont demandé eux-mêmes à être rappelés pour des panneaux solaires, avec leur toiture et leur facture : 35 € HT le contact, envoyé à vous seul, dès 10 contacts et sans engagement."
+ctaText: "Kairn vous envoie des propriétaires qui ont demandé eux-mêmes à être rappelés pour des panneaux solaires, avec leur toiture et leur facture : 35 € HT le contact, envoyé à vous seul, dès 10 contacts et sans engagement. Preuve de consentement jointe à chaque contact."
 related:
   - installateur-photovoltaique-trouver-des-clients-2026
   - prix-lead-pompe-a-chaleur-isolation-photovoltaique-2026

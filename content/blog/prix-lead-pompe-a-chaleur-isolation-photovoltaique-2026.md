@@ -9,7 +9,7 @@ cover:
   caption: "prix HT d'un lead exclusif chez Kairn, PAC, ITE, PV"
 servicePage: /generation-de-leads
 ctaTitle: "Vous comparez des prix de leads ?"
-ctaText: "Donnez-nous le prix que vous payez aujourd'hui et votre taux de signature : on calcule ensemble votre coût par chantier signé. Chez Kairn, chaque contact est envoyé à un seul professionnel, dès 10 contacts, sans abonnement."
+ctaText: "Donnez-nous le prix que vous payez aujourd'hui et votre taux de signature : on calcule ensemble votre coût par chantier signé. Chez Kairn, chaque contact est envoyé à un seul professionnel, dès 10 contacts, sans abonnement. Preuve de consentement jointe à chaque contact."
 related:
   - acheter-des-leads-renovation-energetique
   - cout-par-lead-calcul

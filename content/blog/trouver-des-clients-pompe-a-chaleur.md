@@ -9,7 +9,7 @@ cover:
   caption: "ventes de PAC air/eau au 1er semestre 2026 (Uniclima)"
 servicePage: /leads-pompe-a-chaleur
 ctaTitle: "Votre agenda de visites a des trous ?"
-ctaText: "Kairn paie la publicité et vous envoie des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur : 28 € HT le contact (25 € HT dès 100 leads), envoyé à vous seul. Dès 10 contacts, sans engagement ni abonnement."
+ctaText: "Kairn paie la publicité et vous envoie des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur : 28 € HT le contact (25 € HT dès 100 leads), envoyé à vous seul. Dès 10 contacts, sans engagement ni abonnement. Preuve de consentement jointe à chaque contact."
 related:
   - prime-cee-pompe-a-chaleur-novembre-2026
   - rappeler-un-lead-renovation

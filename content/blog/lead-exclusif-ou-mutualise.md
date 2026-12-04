@@ -9,7 +9,7 @@ cover:
   caption: "entreprises au bout du fil pour le même particulier"
 servicePage: /generation-de-leads
 ctaTitle: "Vous hésitez entre exclusif et mutualisé ?"
-ctaText: "Comparez sur votre propre coût par chantier signé. Chez Kairn, chaque contact n'est envoyé qu'à un seul professionnel, dès 10 contacts et sans engagement."
+ctaText: "Comparez sur votre propre coût par chantier signé. Chez Kairn, chaque contact n'est envoyé qu'à un seul professionnel, dès 10 contacts et sans engagement. Preuve de consentement jointe à chaque contact."
 related:
   - acheter-des-leads-renovation-energetique
   - demarchage-telephonique-renovation-energetique-2026

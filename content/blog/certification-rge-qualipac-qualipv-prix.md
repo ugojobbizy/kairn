@@ -9,7 +9,7 @@ cover:
   caption: "un audit de chantier QualiPAC chez Qualit'EnR en 2026"
 servicePage: /leads-pompe-a-chaleur
 ctaTitle: "Vous êtes RGE : il reste à remplir l'agenda"
-ctaText: "Kairn paie la publicité et vous envoie des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur (28 € HT, 25 € HT dès 100 leads) ou des panneaux solaires (35 € HT), envoyés à vous seul. Dès 10 contacts, sans engagement ni abonnement."
+ctaText: "Kairn paie la publicité et vous envoie des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur (28 € HT, 25 € HT dès 100 leads) ou des panneaux solaires (35 € HT), envoyés à vous seul. Dès 10 contacts, sans engagement ni abonnement. Preuve de consentement jointe à chaque contact."
 related:
   - trouver-des-clients-pompe-a-chaleur
   - installateur-photovoltaique-trouver-des-clients-2026

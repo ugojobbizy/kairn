@@ -9,7 +9,7 @@ cover:
   caption: "nouvelle mention obligatoire sur toute publicité de crédit"
 servicePage: /leads-regroupement-de-credits
 ctaTitle: "Vous êtes courtier en regroupement de crédits ?"
-ctaText: "Chez Kairn, chaque contact a rempli lui-même sa demande et n'est envoyé qu'à un seul professionnel. Dès 10 contacts, sans engagement, prix sur devis."
+ctaText: "Chez Kairn, chaque contact a rempli lui-même sa demande et n'est envoyé qu'à un seul professionnel. Dès 10 contacts, sans engagement, prix sur devis. Preuve de consentement jointe à chaque contact."
 related:
   - leads-assurance-courtier-2026
   - lead-exclusif-ou-mutualise

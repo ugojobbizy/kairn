@@ -9,7 +9,7 @@ cover:
   caption: "à remplir tous pour facturer 5,5 % de TVA sur une installation solaire de 9 kWc ou moins"
 servicePage: /leads-panneaux-solaires
 ctaTitle: "Vous posez des panneaux solaires chez les particuliers ?"
-ctaText: "Kairn paie la publicité et vous envoie des propriétaires qui ont demandé à être rappelés pour un projet photovoltaïque, chaque contact à vous seul. Dès 10 contacts, sans engagement ni abonnement."
+ctaText: "Kairn paie la publicité et vous envoie des propriétaires qui ont demandé à être rappelés pour un projet photovoltaïque, chaque contact à vous seul. Dès 10 contacts, sans engagement ni abonnement. Preuve de consentement jointe à chaque contact."
 related:
   - leads-photovoltaique-juger-avant-achat
   - installateur-photovoltaique-trouver-des-clients-2026

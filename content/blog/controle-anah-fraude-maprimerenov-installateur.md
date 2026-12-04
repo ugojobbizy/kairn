@@ -9,7 +9,7 @@ cover:
   caption: "part des dossiers MaPrimeRénov' contrôlés sur place en 2025, selon l'Anah (objectif de 20 % en 2027 annoncé par le gouvernement)"
 servicePage: /leads-pompe-a-chaleur
 ctaTitle: "Des clients qui vous ont demandé, dans votre zone"
-ctaText: "Kairn vous envoie des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur, chacun envoyé à vous seul. Dès 10 contacts, sans abonnement ni engagement."
+ctaText: "Kairn vous envoie des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur, chacun envoyé à vous seul. Dès 10 contacts, sans abonnement ni engagement. Preuve de consentement jointe à chaque contact."
 related:
   - delai-paiement-maprimerenov-installateur
   - mandataire-maprimerenov-installateur

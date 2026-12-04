@@ -9,7 +9,7 @@ cover:
   caption: "de sous-traitance au plus sur les travaux de rénovation énergétique depuis le 1er janvier 2026 (loi du 30 juin 2025)"
 servicePage: /leads
 ctaTitle: "Vous voulez vos propres chantiers, en plus de la sous-traitance ?"
-ctaText: "Kairn paie la publicité et vous envoie des particuliers qui ont demandé à être rappelés, chaque contact à vous seul : 28 € HT en pompe à chaleur (25 € HT dès 100 leads), 27 € HT en isolation par l'extérieur, 35 € HT en photovoltaïque. Dès 10 contacts, sans abonnement ni engagement."
+ctaText: "Kairn paie la publicité et vous envoie des particuliers qui ont demandé à être rappelés, chaque contact à vous seul : 28 € HT en pompe à chaleur (25 € HT dès 100 leads), 27 € HT en isolation par l'extérieur, 35 € HT en photovoltaïque. Dès 10 contacts, sans abonnement ni engagement. Preuve de consentement jointe à chaque contact."
 related:
   - trouver-des-chantiers-particuliers
   - effy-pro-avis-partenaire

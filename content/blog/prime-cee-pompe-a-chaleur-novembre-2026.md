@@ -9,7 +9,7 @@ cover:
   caption: "coefficient Coup de pouce PAC des ménages en précarité non très modestes"
 servicePage: /leads-pompe-a-chaleur
 ctaTitle: "Vous installez des pompes à chaleur ?"
-ctaText: "Kairn paie la publicité et vous envoie des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur, chaque contact à vous seul. Dès 10 contacts, sans engagement ni abonnement."
+ctaText: "Kairn paie la publicité et vous envoie des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur, chaque contact à vous seul. Dès 10 contacts, sans engagement ni abonnement. Preuve de consentement jointe à chaque contact."
 related:
   - demarchage-telephonique-renovation-energetique-2026
   - rappeler-un-lead-renovation

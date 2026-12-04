@@ -9,7 +9,7 @@ cover:
   caption: "fin de Bloctel, début du consentement préalable"
 servicePage: /leads
 ctaTitle: "Vous achetez des contacts à appeler ?"
-ctaText: "Chez Kairn, chaque particulier a rempli lui-même une demande, et son contact n'est envoyé qu'à un seul professionnel. Demandez-nous comment la demande est recueillie avant de commander."
+ctaText: "Chez Kairn, chaque particulier a rempli lui-même une demande, et son contact n'est envoyé qu'à un seul professionnel. Demandez-nous comment la demande est recueillie avant de commander. Preuve de consentement jointe à chaque contact."
 related:
   - demarchage-telephonique-renovation-energetique-2026
   - fournisseur-de-leads-comment-choisir

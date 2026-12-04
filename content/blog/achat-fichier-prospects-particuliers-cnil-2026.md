@@ -9,7 +9,7 @@ cover:
   caption: "organismes sanctionnés pour prospection dans le bilan CNIL du 17/11/2026"
 servicePage: /leads
 ctaTitle: "Des contacts qui vous ont nommé avant que vous appeliez"
-ctaText: "Chez Kairn, le particulier remplit lui-même une demande sur un formulaire qui porte le nom de votre entreprise, et le contact n'est envoyé qu'à vous. Dès 10 contacts, sans engagement ni abonnement."
+ctaText: "Chez Kairn, le particulier remplit lui-même une demande sur un formulaire qui porte le nom de votre entreprise, et le contact n'est envoyé qu'à vous. Dès 10 contacts, sans engagement ni abonnement. Preuve de consentement jointe à chaque contact."
 related:
   - fournisseur-de-leads-comment-choisir
   - demarchage-telephonique-consentement-11-aout-2026

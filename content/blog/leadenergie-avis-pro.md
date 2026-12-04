@@ -9,7 +9,7 @@ cover:
   caption: "prix d'entrée d'un lead accepté chez LeadEnergie, le prix exact étant fixé avant le test (page tarifs, lue le 04/12/2026)"
 servicePage: /leads
 ctaTitle: "Vous voulez un prix connu avant même d'appeler ?"
-ctaText: "Kairn paie la publicité Meta et vous envoie des particuliers qui ont demandé à être rappelés, chaque contact à vous seul : 28 € HT en pompe à chaleur (25 € HT dès 100 contacts), 27 € HT en isolation par l'extérieur, 35 € HT en photovoltaïque. Test dès 10 contacts, sans abonnement ni engagement."
+ctaText: "Kairn paie la publicité Meta et vous envoie des particuliers qui ont demandé à être rappelés, chaque contact à vous seul : 28 € HT en pompe à chaleur (25 € HT dès 100 contacts), 27 € HT en isolation par l'extérieur, 35 € HT en photovoltaïque. Test dès 10 contacts, sans abonnement ni engagement. Preuve de consentement jointe à chaque contact."
 related:
   - habitatpresto-avis-pro
   - fournisseur-de-leads-comment-choisir
@@ -145,7 +145,7 @@ Ce que le tableau montre, honnêtement :
 
 - **Sur le prix, LeadEnergie est plus bas à l'entrée.** En pompe à chaleur sous 100 contacts, 25 € HT contre 28 € HT chez Kairn ; en isolation par l'extérieur, 25 contre 27 ; en photovoltaïque, 25 contre 35. Chez LeadEnergie, c'est un prix « à partir de », à confirmer pour votre zone ; chez Kairn, c'est le prix publié.
 - **Sur les refus, LeadEnergie va plus loin.** Ses CGV couvrent le faux numéro et la demande niée, et annoncent une vérification du numéro par SMS. Kairn remplace les doublons et les hors zone après vérification, et n'annonce pas de vérification par SMS.
-- **Sur la preuve, LeadEnergie est plus détaillé.** Chez Kairn, chaque contact arrive avec la date et l'heure de sa demande, pour rappeler dans les 5 jours ouvrables (art. R223-4 du Code de la consommation).
+- **Sur la preuve, les deux joignent une preuve qui nomme votre entreprise.** Chez Kairn, chaque contact arrive avec une preuve de consentement : la date et l'heure de la demande, le texte coché par le particulier qui nomme votre entreprise, la source (publicité et formulaire d'origine) et la mention d'information RGPD qui lui a été affichée. Kairn conserve cette preuve au moins 3 ans, durée minimale fixée par le [décret n° 2026-662 du 23 juillet 2026](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054483939). La date de la demande fixe aussi le délai de rappel de 5 jours ouvrables (art. R223-4 du Code de la consommation).
 - **Sur la publicité, les deux la paient.** LeadEnergie sur six plateformes ; Kairn sur Meta (Facebook, Instagram), avec une publicité dédiée au métier et à la zone.
 - **Sur l'entrée, les deux sont sans engagement.** Kairn fixe le test à 10 contacts, soit 280 € HT en pompe à chaleur, et le prix est connu sans appel préalable ; LeadEnergie fixe un plafond de test au cadrage.
 - **Sur la livraison**, LeadEnergie livre en temps réel dans votre CRM ; Kairn livre au fil des demandes, chaque jour, dans un espace client (export Excel ou CSV, alerte e-mail ou mobile).

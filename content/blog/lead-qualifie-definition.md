@@ -9,7 +9,7 @@ cover:
   caption: "besoin, cible, délai, accord pour être rappelé"
 servicePage: /leads
 ctaTitle: "Des contacts qui répondent à vos critères"
-ctaText: "Chez Kairn, le particulier remplit lui-même les questions de qualification de votre secteur, et son contact n'est envoyé qu'à vous. Dès 10 contacts, sans engagement."
+ctaText: "Chez Kairn, le particulier remplit lui-même les questions de qualification de votre secteur, et son contact n'est envoyé qu'à vous. Dès 10 contacts, sans engagement. Preuve de consentement jointe à chaque contact."
 related:
   - fournisseur-de-leads-comment-choisir
   - cout-par-lead-calcul

@@ -9,7 +9,7 @@ cover:
   caption: "part des aides Anah à encaisser à 5 semaines, 3 mois et 6 mois dans le calcul de trésorerie exigé du mandataire (arrêté du 16 juin 2025)"
 servicePage: /leads-pompe-a-chaleur
 ctaTitle: "Vous savez monter le dossier, il vous manque des demandes ?"
-ctaText: "Kairn paie la publicité et vous envoie des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur, chaque contact envoyé à vous seul. Dès 10 contacts, sans engagement ni abonnement."
+ctaText: "Kairn paie la publicité et vous envoie des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur, chaque contact envoyé à vous seul. Dès 10 contacts, sans engagement ni abonnement. Preuve de consentement jointe à chaque contact."
 related:
   - trouver-des-clients-pompe-a-chaleur
   - rappeler-un-lead-renovation
