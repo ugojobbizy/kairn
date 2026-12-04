@@ -18,7 +18,13 @@ function lead(i, them, daysAgo, extra = {}) {
     code_postal: cp, departement: cp.slice(0, 2), ville: 'Ville exemple',
     statut_occupation: STATUTS[i % STATUTS.length], type_logement: LOGEMENTS[i % LOGEMENTS.length], chauffage: CHAUFFAGES[i % 4], surface: SURFACES[i % 4],
     prenom: 'Prospect', nom: `Exemple ${i + 1}`, telephone: `06 00 00 ${String(10 + (i % 90)).padStart(2, '0')} ${String(i % 100).padStart(2, '0')}`,
-    email: `prospect${i + 1}@exemple.fr`, client_id: null, commande_id: null, livre_le: null, exporte_le: null, annule: false, ...extra,
+    email: `prospect${i + 1}@exemple.fr`,
+    // Preuve de consentement fictive (04/12/2026)
+    meta_lead_id: String(1000000000000000 + i), form_id: '1000000000000001', form_nom: `${them} V3`, pub: `s${(i % 5) + 1}`, campagne: `${them} - Exemple Chauffage`,
+    consentement_texte: 'J’accepte d’être recontacté(e) par Exemple Chauffage au sujet de mon projet, par téléphone, e-mail ou SMS.',
+    rgpd_texte: 'Vos données sont traitées par Kairn pour transmettre votre demande à Exemple Chauffage, seul destinataire. Vous pouvez retirer votre accord à tout moment.',
+    politique_url: 'https://www.kairnagency.com/confidentialite',
+    client_id: null, commande_id: null, livre_le: null, exporte_le: null, annule: false, ...extra,
   };
 }
 

@@ -255,3 +255,9 @@
 @media (min-width: 861px) {
   .v2 .crm-board { margin-right: calc(-18px - clamp(18px, 3vw, 40px)); padding-right: clamp(18px, 3vw, 40px); }
 }
+
+/* Preuve de consentement (04/12/2026) : textes longs, libellé au-dessus */
+.v2 .crm-preuve .crm-dl div { flex-direction: column; gap: 2px; }
+.v2 .crm-preuve .crm-dl dt { font-size: 12.5px; color: var(--muted, #64748b); }
+.v2 .crm-preuve .crm-dl dd { margin: 0; text-align: left; overflow-wrap: anywhere; }
+.v2 .crm-preuve-note { margin: 8px 2px 0; font-size: 12.5px; line-height: 1.5; color: var(--muted, #64748b); }

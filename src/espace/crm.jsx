@@ -297,6 +297,32 @@ export function useAppel(onToast) {
   };
 }
 
+// Preuve de consentement (04/12/2026) : ce que l'acheteur peut remettre au particulier ou à la DGCCRF qui la demande.
+// Date et heure = recu_le (created_time de Meta) ; conservation 3 ans au moins après la demande (décret n° 2026-662).
+function Preuve({ lead: l }) {
+  const d = demandeDe(l);
+  const jusqu = d ? new Date(new Date(d).setFullYear(new Date(d).getFullYear() + 3)) : null;
+  const lignes = [
+    ['Demande faite le', d ? dateHeure(d) : null],
+    ['Texte coché', l.consentement_texte ? `« ${l.consentement_texte} »` : null],
+    ['Formulaire', [l.form_nom, l.form_id && `n° ${l.form_id}`].filter(Boolean).join(' · ') || null],
+    ['Publicité', [l.pub, l.campagne].filter(Boolean).join(' · ') || null],
+    ['Identifiant Meta', l.meta_lead_id],
+    ['Mention RGPD', l.rgpd_texte],
+    ['Politique de confidentialité', l.politique_url ? <a href={l.politique_url} target="_blank" rel="noopener noreferrer">{l.politique_url.replace(/^https?:\/\//, '')}</a> : null],
+    ['Conservée jusqu’au', jusqu ? dateFr(jusqu.toISOString()) : null],
+  ].filter(([, v]) => v);
+  const complete = Boolean(l.consentement_texte);
+  return (
+    <section className="crm-preuve"><h3>Preuve de consentement</h3>
+      <dl className="crm-dl">{lignes.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <p className="crm-preuve-note">{complete
+        ? 'La personne a coché elle-même cette case, qui nomme votre entreprise. Kairn conserve cette preuve 3 ans ; si le particulier ou un contrôleur la demande, montrez-la ou écrivez à Kairn.'
+        : 'Le texte complet de la case est conservé par Kairn avec la date et l’heure de la demande ; écrivez à Kairn pour l’obtenir.'}</p>
+    </section>
+  );
+}
+
 function Fiche({ lead: l, client, litige, apercu, onClose, onSignal, onToast }) {
   const { suiviPar, journalPar, majSuivi, noter, prefs, majMontant } = useData();
   const cols = useCols();
@@ -386,6 +412,8 @@ function Fiche({ lead: l, client, litige, apercu, onClose, onSignal, onToast }) 
           </section>
 
           {reponses.length > 0 && <section><h3>Réponses au formulaire</h3><dl className="crm-dl">{reponses.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></section>}
+
+          <Preuve lead={l} />
 
           <section><h3>Rendez-vous</h3>
             <div className="crm-when">

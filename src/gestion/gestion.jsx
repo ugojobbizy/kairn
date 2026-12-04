@@ -256,8 +256,77 @@ function Commandes({ data, apercu }) {
   );
 }
 
+// ─ Preuves de consentement : un texte par formulaire Meta (04/12/2026) ─
+// Le texte saisi ici est recopié sur chaque lead importé avec ce form_id (déclencheur en base), et peut être
+// appliqué aux leads déjà importés qui n'en ont pas. Conservation : 3 ans après la demande (décret n° 2026-662).
+function Preuves({ leads, reload, apercu }) {
+  const [forms, setForms] = useState(null);
+  const [f, setF] = useState({ form_id: '', nom: '', consentement_texte: '', rgpd_texte: '', politique_url: '' });
+  const [msg, setMsg] = useState('');
+  const charger = () => (apercu ? setForms([]) : db.from('formulaires_consentement').select('*').order('maj_le', { ascending: false }).then(({ data, error }) => { if (error) setMsg(errMsg(error)); setForms(data || []); }));
+  useEffect(() => { charger(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const sansPreuve = useMemo(() => {
+    const m = new Map();
+    (leads || []).forEach((l) => { if (l.form_id && !l.consentement_texte) m.set(l.form_id, (m.get(l.form_id) || 0) + 1); });
+    return m;
+  }, [leads]);
+  const set = (k) => (e) => setF((x) => ({ ...x, [k]: e.target.value }));
+  async function enregistrer(e) {
+    e.preventDefault();
+    if (!f.form_id.trim() || !f.consentement_texte.trim()) { setMsg('Identifiant du formulaire et texte de la case obligatoires.'); return; }
+    if (apercu) { setMsg('Aperçu : rien n’est enregistré.'); return; }
+    const row = { ...f, form_id: SANS_PREFIXE(f.form_id.trim()), maj_le: new Date().toISOString() };
+    const { error } = await db.from('formulaires_consentement').upsert(row);
+    if (error) { setMsg(errMsg(error)); return; }
+    setMsg(`Formulaire ${row.form_id} enregistré.`);
+    setF({ form_id: '', nom: '', consentement_texte: '', rgpd_texte: '', politique_url: '' });
+    charger();
+  }
+  async function appliquer(x) {
+    if (apercu) return;
+    const { error, count } = await db.from('leads').update({ consentement_texte: x.consentement_texte, rgpd_texte: x.rgpd_texte, politique_url: x.politique_url, form_nom: x.nom }, { count: 'exact' })
+      .eq('form_id', x.form_id).is('consentement_texte', null);
+    setMsg(error ? errMsg(error) : `${count ?? 0} lead(s) complété(s) pour le formulaire ${x.form_id}.`);
+    reload();
+  }
+  return (
+    <>
+      <div className="ec-card ec-form">
+        <p className="ec-note" style={{ marginTop: 0 }}>Un texte par formulaire Meta, copié tel que le particulier le voit. Il est joint à chaque lead de ce formulaire et affiché sur la fiche du lead dans l’espace de l’acheteur, avec la date et l’heure de la demande, la publicité et la campagne. Gardez aussi une capture datée de chaque version du formulaire.</p>
+        <form onSubmit={enregistrer}>
+          <label className="ec-field"><span>Identifiant du formulaire (form_id)</span><input value={f.form_id} onChange={set('form_id')} placeholder="1689280796136484" /></label>
+          <label className="ec-field"><span>Nom du formulaire</span><input value={f.nom} onChange={set('nom')} placeholder="PAC V3" /></label>
+          <label className="ec-field"><span>Texte exact de la case de consentement</span><textarea rows={3} value={f.consentement_texte} onChange={set('consentement_texte')} placeholder="J’accepte d’être recontacté(e) par … au sujet de …" /></label>
+          <label className="ec-field"><span>Mention RGPD affichée</span><textarea rows={3} value={f.rgpd_texte} onChange={set('rgpd_texte')} /></label>
+          <label className="ec-field"><span>Lien de la politique de confidentialité</span><input value={f.politique_url} onChange={set('politique_url')} placeholder="https://…" /></label>
+          <button type="submit" className="ec-btn">Enregistrer</button>
+        </form>
+      </div>
+      {forms && forms.length > 0 && (
+        <div className="ec-card ec-table-wrap">
+          <table className="ec-table">
+            <thead><tr><th>Formulaire</th><th>Texte de la case</th><th>Mis à jour</th><th className="ec-num">Leads sans preuve</th><th /></tr></thead>
+            <tbody>{forms.map((x) => (
+              <tr key={x.form_id}>
+                <td><b>{x.nom || '·'}</b><br /><span className="ec-muted">{x.form_id}</span></td><td>{x.consentement_texte}</td><td>{dateFr(x.maj_le)}</td>
+                <td className="ec-num">{sansPreuve.get(x.form_id) || 0}</td>
+                <td>{sansPreuve.get(x.form_id) ? <button type="button" className="ec-link-btn" onClick={() => appliquer(x)}>Joindre aux leads</button> : null}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </div>
+      )}
+    </>
+  );
+}
+
 // ─ Leads : stock et import CSV ─
-const CHAMPS = ['thematique', 'prix_ht', 'recu_le', 'consentement_jusqu', 'prenom', 'nom', 'telephone', 'email', 'code_postal', 'ville', 'statut_occupation', 'type_logement', 'chauffage', 'surface', 'source'];
+const CHAMPS = ['thematique', 'prix_ht', 'recu_le', 'consentement_jusqu', 'prenom', 'nom', 'telephone', 'email', 'code_postal', 'ville', 'statut_occupation', 'type_logement', 'chauffage', 'surface', 'source',
+  // Preuve de consentement (04/12/2026) : colonnes de l'export Meta reconnues telles quelles.
+  'meta_lead_id', 'form_id', 'form_nom', 'pub', 'campagne', 'consentement_texte', 'rgpd_texte', 'politique_url'];
+// En-têtes de l'export Meta (Sheets) → colonnes Kairn. Les préfixes « l: », « f: » de certains exports sont retirés.
+const ALIAS = { id: 'meta_lead_id', lead_id: 'meta_lead_id', created_time: 'recu_le', form_name: 'form_nom', ad_name: 'pub', campaign_name: 'campagne' };
+const SANS_PREFIXE = (v) => String(v).replace(/^[a-z]{1,2}:/, '');
 function parseCsv(text) {
   const lines = text.replace(/\r/g, '').split('\n').filter((l) => l.trim());
   if (lines.length < 2) return { rows: [], errors: ['Il faut une ligne d’en-tête et au moins une ligne.'] };
@@ -267,7 +336,7 @@ function parseCsv(text) {
   const rows = []; const errors = [];
   lines.slice(1).forEach((l, i) => {
     const v = split(l); const r = {};
-    head.forEach((h, k) => { if (CHAMPS.includes(h) && v[k]) r[h] = v[k]; });
+    head.forEach((h, k) => { const c = ALIAS[h] || h; if (CHAMPS.includes(c) && v[k] && !r[c]) r[c] = ['meta_lead_id', 'form_id'].includes(c) ? SANS_PREFIXE(v[k]) : v[k]; });
     r.thematique = (r.thematique || '').toUpperCase();
     if (!THEMES[r.thematique]) { errors.push(`Ligne ${i + 2} : thématique « ${r.thematique || 'vide'} » inconnue (PAC, ITE ou PPV).`); return; }
     if (!r.telephone) { errors.push(`Ligne ${i + 2} : téléphone manquant.`); return; }
@@ -306,11 +375,11 @@ function Leads({ data, apercu }) {
   return (
     <>
       <Head title="Leads" sub="Le stock alimente le Leads Shop et les livraisons sur commande." />
-      <div className="ec-tabs">{[['stock', 'En stock'], ['livres', 'Livrés'], ['annules', 'Annulés (litiges)'], ['import', 'Importer']].map(([k, t]) => <button type="button" key={k} className={tab === k ? 'is-on' : ''} onClick={() => setTab(k)}>{t}</button>)}</div>
+      <div className="ec-tabs">{[['stock', 'En stock'], ['livres', 'Livrés'], ['annules', 'Annulés (litiges)'], ['import', 'Importer'], ['preuves', 'Preuves de consentement']].map(([k, t]) => <button type="button" key={k} className={tab === k ? 'is-on' : ''} onClick={() => setTab(k)}>{t}</button>)}</div>
       {msg && <p className="ec-ok">{msg}</p>}
-      {tab === 'import' ? (
+      {tab === 'preuves' ? <Preuves leads={leads} reload={reload} apercu={apercu} /> : tab === 'import' ? (
         <div className="ec-card ec-form">
-          <p className="ec-note" style={{ marginTop: 0 }}>Colonnes reconnues (première ligne) : {CHAMPS.join(', ')}. Obligatoires : thematique (PAC, ITE ou PPV) et telephone. Sans prix_ht, le prix du catalogue s’applique. Séparateur point-virgule ou virgule.</p>
+          <p className="ec-note" style={{ marginTop: 0 }}>Colonnes reconnues (première ligne) : {CHAMPS.join(', ')}. Obligatoires : thematique (PAC, ITE ou PPV) et telephone. Export Meta accepté tel quel (id, created_time, form_id, form_name, ad_name, campaign_name) : le texte de consentement du formulaire, saisi dans « Preuves de consentement », est joint à chaque lead. Sans prix_ht, le prix du catalogue s’applique. Séparateur point-virgule ou virgule.</p>
           <label className="ec-field"><span>Fichier CSV</span><input type="file" accept=".csv,text/csv" onChange={fichier} /></label>
           <label className="ec-field"><span>Ou collez le contenu</span><textarea rows={8} value={text} onChange={(e) => setText(e.target.value)} placeholder="thematique;prenom;nom;telephone;email;code_postal" /></label>
           {parsed && <p className="ec-note"><b>{parsed.rows.length}</b> lead(s) prêts{parsed.errors.length ? `, ${parsed.errors.length} ligne(s) écartée(s)` : ''}.</p>}
