@@ -51,7 +51,7 @@ Le lundi, avant l'article d'actualité :
    - monte en priorité 1 les sujets liés aux pages et aux métiers qui amènent des demandes ;
    - ajoute les requêtes de la Search Console qui passent le seuil de la section 2 et n'ont pas de page dédiée (marque-les « signal Search Console du {date} : N impressions, position P ») ;
    - ajoute des sujets voisins de ceux qui ramènent du monde depuis ChatGPT et les autres IA (même métier, autre question d'acheteur).
-4. **Retouches** (section 4), au plus 2 par lundi.
+4. **Retouches** (section 4), au plus 2 par lundi. Priorité aux **pages à portée de la 1re page** (ajout du 04/12/2026, demande d'Ugo : « quelles tâches on pourrait mettre en place de manière régulière ») : couples requête × page en position moyenne 5 à 20 avec au moins 30 impressions sur 28 jours. Pour ces pages, la retouche peut être une section ou une question de FAQ qui répond mot pour mot à la requête (une seule chose changée, comme toute retouche), plutôt que le titre. Mêmes règles : 42 jours entre deux retouches d'une page, journal avant/après.
 5. **Liens internes** : dans 1 à 3 articles qui ont des visites, ajoute un lien vers la page qui amène le plus de demandes, si le lien a du sens pour le lecteur. Note-le dans `content/journal-modifs.md`.
 6. Écris `content/rapport-trafic.md` (remplace le précédent) : chiffres clés, ce qui marche, ce qui a été fait, ce qui est prévu, propositions pour l'accueil.
 7. Publie le tout dans le même commit que l'article du jour, ou dans un commit à part `Trafic : analyse du {date}` si l'article échoue.
