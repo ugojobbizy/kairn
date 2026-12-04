@@ -1,5 +1,6 @@
-// POST /api/preuve-meta avec l'en-tête Authorization: Bearer <jeton de session d'un admin Kairn>
-//   { ids?: [uuid] }  Va chercher chez Meta la preuve de consentement des leads qui ont un meta_lead_id et pas encore de preuve
+// Appelé par POST /api/livraison { preuvesMeta: true, ids? } (limite de 12 fonctions Vercel : pas de fonction à part),
+// avec l'en-tête Authorization: Bearer <jeton de session d'un admin Kairn>.
+//   ids?: [uuid]  Va chercher chez Meta la preuve de consentement des leads qui ont un meta_lead_id et pas encore de preuve
 //                     (ou seulement ceux de `ids`), puis l'écrit sur le lead. 200 leads au plus par appel.
 // Ce que Meta rend (Graph API, lead et formulaire) : date et heure, pub, campagne, formulaire, réponses aux cases de
 // consentement (custom_disclaimer_responses), texte de la case et mentions légales du formulaire (legal_content),
@@ -7,7 +8,7 @@
 // Décision d'Ugo (04/12/2026) : preuve tirée directement de Meta pour ses propres campagnes ; conservation 3 ans (décret n° 2026-662).
 // Variables Vercel : META_LEADS_TOKEN (utilisateur système « kairn-preuves », portefeuille Gianeselli Ugo, leads_retrieval),
 // SUPABASE_SERVICE_ROLE_KEY. META_API_VERSION facultatif.
-import { send, readJson } from './_calendar.js';
+import { send } from './_calendar.js';
 import { SUPABASE_URL, SUPABASE_KEY, adminFetch, serviceKey } from './_auth-admin.js';
 
 const VERSION = process.env.META_API_VERSION || 'v23.0';
@@ -44,15 +45,13 @@ export function texteConsentement(lead, form) {
   return lignes.join(' ; ') || null;
 }
 
-export default async function handler(req, res) {
-  if (req.method !== 'POST') return send(res, 405, { error: 'method' });
+export async function preuvesMeta(req, res, body) {
   const token = process.env.META_LEADS_TOKEN;
   if (!token) return send(res, 503, { error: 'META_LEADS_TOKEN absent : jeton de l’utilisateur système kairn-preuves à poser dans Vercel' });
   if (!serviceKey()) return send(res, 503, { error: 'SUPABASE_SERVICE_ROLE_KEY absent' });
   const jwt = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
   if (!(await estAdmin(jwt))) return send(res, 403, { error: 'admin' });
 
-  const body = await readJson(req).catch(() => ({}));
   const ids = Array.isArray(body?.ids) ? body.ids.filter((x) => UUID.test(x)).slice(0, 200) : null;
   const filtre = ids?.length ? `id=in.(${ids.join(',')})` : 'preuve_meta=is.null';
   const r = await adminFetch(`/rest/v1/leads?select=id,meta_lead_id&meta_lead_id=not.is.null&${filtre}&limit=200`);

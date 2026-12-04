@@ -51,5 +51,5 @@ create trigger leads_preuve_formulaire before insert on public.leads
 
 commit;
 
--- 04/12/2026, second temps : réponse brute de Meta (lead et formulaire) gardée telle quelle, remplie par api/preuve-meta.js.
+-- 04/12/2026, second temps : réponse brute de Meta (lead et formulaire) gardée telle quelle, remplie par api/_preuve-meta.js.
 alter table public.leads add column if not exists preuve_meta jsonb;

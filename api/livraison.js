@@ -1,6 +1,7 @@
 // GET /api/livraison : clé publique des notifications mobiles.
 // POST /api/livraison avec l'en-tête Authorization: Bearer <jeton>
 //   { commande, depuis }   Kairn Admin, juste après admin_livrer : alerte le client des contacts livrés depuis « depuis ».
+//   { preuvesMeta: true, ids? } Kairn Admin : preuves de consentement lues chez Meta (_preuve-meta.js).
 //   { test: true }         Le client lui-même, depuis Mon compte : un faux contact envoyé sur ses propres canaux.
 // Canaux (lot 3 de la refonte de l'espace, 30/10/2026) : e-mail (Zoho), notification mobile (Web Push), webhook du client.
 // Tout est relu avec le jeton de l'appelant : l'admin lit tout, un client ne lit que ses propres préférences (RLS).
@@ -10,6 +11,7 @@ import nodemailer from 'nodemailer';
 import webpush from 'web-push';
 import { send, readJson } from './_calendar.js';
 import { emailLeads } from './_email-leads.js';
+import { preuvesMeta } from './_preuve-meta.js';
 import { LOGO_EMAIL_PNG } from './_logo-email.js';
 
 const SUPABASE_URL = 'https://bmqvlwdbwfnafuovzzhi.supabase.co';
@@ -104,6 +106,8 @@ export default async function handler(req, res) {
   const auth = { jwt: token, appareil: String(req.headers['x-kairn-appareil'] || '') };
   let body;
   try { body = await readJson(req); } catch { return send(res, 400, { error: 'bad_body' }); }
+  // Preuves de consentement tirées de Meta (Kairn Admin, 04/12/2026) : voir _preuve-meta.js.
+  if (body?.preuvesMeta) return preuvesMeta(req, res, body);
 
   try {
     const u = await fetch(`${SUPABASE_URL}/auth/v1/user`, { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${token}` } });

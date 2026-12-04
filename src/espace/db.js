@@ -44,13 +44,13 @@ export async function notifier(type, id) {
 // Alertes du client après une livraison (api/livraison.js : e-mail, notification mobile, webhook selon ses préférences).
 // « depuis » prend deux minutes de marge : l'horloge du navigateur peut avancer sur celle de la base.
 // Sans effet bloquant, comme notifier : une alerte ratée ne casse jamais la livraison.
-// Preuves de consentement tirées de Meta (04/12/2026) : voir api/preuve-meta.js. Rend { lus, completes, erreurs } ou { error }.
+// Preuves de consentement tirées de Meta (04/12/2026) : voir api/_preuve-meta.js (passe par /api/livraison). Rend { lus, completes, erreurs } ou { error }.
 export async function preuvesMeta(ids) {
   try {
     const { data } = await db.auth.getSession();
     const token = data.session?.access_token;
     if (!token) return { error: 'session' };
-    const r = await fetch('/api/preuve-meta', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify(ids ? { ids } : {}) });
+    const r = await fetch('/api/livraison', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ preuvesMeta: true, ...(ids ? { ids } : {}) }) });
     return await r.json().catch(() => ({ error: `http_${r.status}` }));
   } catch (e) { return { error: String(e.message || e) }; }
 }
