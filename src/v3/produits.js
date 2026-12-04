@@ -18,6 +18,14 @@ export const PRODUITS = [
     accroche: 'Des particuliers qui ont demandé à être rappelés pour isoler leurs murs par l’extérieur.',
   },
   {
+    code: 'COMBLES',
+    nom: 'Isolation des combles',
+    prix: 25,
+    // Ugo, 04/12/2026 : « 23 euros le lead pour la première commande Ensuite c'est 25 ».
+    premiere: 23,
+    accroche: 'Des propriétaires qui ont demandé à être rappelés pour isoler leurs combles.',
+  },
+  {
     code: 'PPV',
     nom: 'Photovoltaïque',
     prix: 35,
@@ -37,4 +45,9 @@ export const GARANTIES = [
 
 export const prixHT = (n) => `${n} € HT`;
 // Prix dégressif : « 25 € HT dès 100 contacts » (null si le produit n'en a pas).
-export const palierTexte = (p) => (p && p.palier ? `${p.palier.prix} € HT dès ${p.palier.des} contacts` : null);
+// Ou prix de première commande : « 23 € HT à la première commande ».
+export const palierTexte = (p) => {
+  if (p && p.palier) return `${p.palier.prix} € HT dès ${p.palier.des} contacts`;
+  if (p && p.premiere) return `${p.premiere} € HT à la première commande`;
+  return null;
+};

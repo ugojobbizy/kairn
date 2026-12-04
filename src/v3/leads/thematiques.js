@@ -62,13 +62,14 @@ export const THEMATIQUES = [
     "pret": true,
     "slug": "leads-isolation-combles",
     "code": "COMBLES",
+    "produit": "COMBLES",
     "groupe": "renovation",
     "court": "Isolation des combles",
     "label": "Leads isolation des combles",
     "resume": "Des propriétaires qui veulent isoler leurs combles perdus ou aménagés.",
-    "maj": "2026-11-09",
-    "title": "Leads isolation des combles exclusifs, sur devis · Kairn",
-    "description": "Leads isolation des combles exclusifs : des propriétaires qui ont demandé à être rappelés pour isoler leurs combles perdus ou aménagés. Prix sur devis."
+    "maj": "2026-12-04",
+    "title": "Leads isolation des combles exclusifs dès 23 € HT · Kairn",
+    "description": "Leads isolation des combles exclusifs : des propriétaires qui ont demandé à être rappelés pour isoler leurs combles. 25 € HT le contact, 23 € HT à la première commande."
   },
   {
     "pret": true,

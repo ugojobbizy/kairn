@@ -170,11 +170,11 @@ export default function OrderPage() {
                   {PRODUITS.map((p) => (
                     <li key={p.code}>
                       <span className="od-p-name">{p.nom}</span>
-                      <span className="od-p-price">{p.prix} €<small>HT / contact{p.palier ? ` · ${p.palier.prix} € dès ${p.palier.des}` : ''}</small></span>
+                      <span className="od-p-price">{p.prix} €<small>HT / contact{p.palier ? ` · ${p.palier.prix} € dès ${p.palier.des}` : ''}{p.premiere ? ` · ${p.premiere} € la 1re commande` : ''}</small></span>
                     </li>
                   ))}
                 </ul>
-                <p className="od-note">Autres métiers (combles, toiture, fenêtres, assurance…) : sur devis, prix donné avant toute commande.</p>
+                <p className="od-note">Autres métiers (toiture, fenêtres, assurance…) : sur devis, prix donné avant toute commande.</p>
 
                 <div className="od-box">
                   <p className="od-box-t">Dans chaque contact</p>

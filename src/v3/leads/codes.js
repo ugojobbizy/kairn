@@ -3,7 +3,6 @@
 // « Leads {thématique} » (src/v3/leads/thematiques.js) la lisent. Un code tient en 40 caractères (colonne commandes.thematique).
 // Pompes funèbres retirées (Ugo, 09/11/2026, au clic) : art. L2223-33 du CGCT, démarchage funéraire interdit.
 export const THEMATIQUES_DEVIS = [
-  { code: 'COMBLES', nom: 'Isolation des combles' },
   { code: 'TOITURE', nom: 'Toiture' },
   { code: 'MENUISERIE', nom: 'Fenêtres et menuiserie' },
   { code: 'AUDITION', nom: 'Appareils auditifs' },

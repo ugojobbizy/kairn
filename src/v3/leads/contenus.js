@@ -471,7 +471,7 @@ export const CONTENUS = {
       "Leads isolation des combles",
       "perdus ou aménagés."
     ],
-    "chapo": "Un lead isolation des combles chez Kairn est vendu sur devis, à une seule entreprise d’isolation, sans engagement, dès 10 contacts. C’est un propriétaire qui a demandé lui-même à être rappelé pour isoler ses combles perdus ou ses rampants, après une publicité Meta diffusée dans votre zone, et qui a précisé l’accès et la surface.",
+    "chapo": "Un lead isolation des combles chez Kairn est vendu 25 € HT (23 € HT à la première commande), à une seule entreprise d’isolation, sans engagement, dès 10 contacts. C’est un propriétaire qui a demandé lui-même à être rappelé pour isoler ses combles perdus ou ses rampants, après une publicité Meta diffusée dans votre zone, et qui a précisé l’accès et la surface.",
     "motTitre": "isolation des combles",
     "motCommande": "combles",
     "pourLe": "aux projets d’isolation des combles",
@@ -615,11 +615,11 @@ export const CONTENUS = {
       ],
       LEGAL_RESPONSABLE
     ],
-    "prixTexte": "Prix sur devis, selon votre zone, le volume et vos critères (combles perdus, aménagés ou les deux), annoncé avant toute commande. Paiement sur bon de commande, par virement. Kairn paie la publicité : vous payez les contacts livrés.",
+    "prixTexte": "25 € HT le contact, 23 € HT à la première commande. Paiement sur bon de commande, par virement. Kairn paie la publicité : vous payez les contacts livrés.",
     "faq": [
       [
         "Combien coûte un lead isolation des combles ?",
-        "Le prix est sur devis : il dépend de votre zone, du volume commandé et de vos critères, et il vous est donné avant toute commande. Kairn paie la publicité, vous ne payez que les contacts livrés, sans abonnement. Première commande dès 10 contacts."
+        "25 € HT le contact, et 23 € HT à votre première commande. Kairn paie la publicité, vous ne payez que les contacts livrés, sans abonnement. Première commande dès 10 contacts."
       ],
       [
         "Puis-je recevoir seulement des combles perdus, ou seulement des rampants ?",
