@@ -50,7 +50,7 @@ export async function preuvesMeta(ids) {
     const { data } = await db.auth.getSession();
     const token = data.session?.access_token;
     if (!token) return { error: 'session' };
-    const r = await fetch('/api/livraison', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ preuvesMeta: true, ...(ids ? { ids } : {}) }) });
+    const r = await fetch('/api/livraison', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`, ...appareilHeaders() }, body: JSON.stringify({ preuvesMeta: true, ...(ids ? { ids } : {}) }) });
     return await r.json().catch(() => ({ error: `http_${r.status}` }));
   } catch (e) { return { error: String(e.message || e) }; }
 }

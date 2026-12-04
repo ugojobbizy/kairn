@@ -17,9 +17,10 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const LEAD_FIELDS = 'id,created_time,ad_id,ad_name,adset_name,campaign_name,form_id,is_organic,platform,custom_disclaimer_responses';
 const FORM_FIELDS = 'id,name,locale,status,privacy_policy_url,legal_content{id,privacy_policy{url,link_text},custom_disclaimer{title{text},body{text},checkboxes{key,text,is_required,is_checked_by_default}}}';
 
-async function estAdmin(jwt) {
+// is_admin() exige aussi la clé d'un appareil admin connu (en-tête x-kairn-appareil), comme le reste de Kairn Admin.
+async function estAdmin(jwt, appareil) {
   if (!jwt) return false;
-  const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/is_admin`, { method: 'POST', headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${jwt}`, 'Content-Type': 'application/json' }, body: '{}' });
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/is_admin`, { method: 'POST', headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${jwt}`, 'Content-Type': 'application/json', ...(appareil ? { 'x-kairn-appareil': appareil } : {}) }, body: '{}' });
   return r.ok && (await r.json()) === true;
 }
 
@@ -52,7 +53,7 @@ export async function preuvesMeta(req, res, body) {
   if (!token) return send(res, 503, { error: 'META_LEADS_TOKEN absent : jeton de l’utilisateur système kairn-preuves à poser dans Vercel' });
   if (!serviceKey()) return send(res, 503, { error: 'SUPABASE_SERVICE_ROLE_KEY absent' });
   const jwt = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
-  if (!(await estAdmin(jwt))) return send(res, 403, { error: 'admin' });
+  if (!(await estAdmin(jwt, String(req.headers['x-kairn-appareil'] || '')))) return send(res, 403, { error: 'admin' });
 
   const ids = Array.isArray(body?.ids) ? body.ids.filter((x) => UUID.test(x)).slice(0, 200) : null;
   const filtre = ids?.length ? `id=in.(${ids.join(',')})` : 'preuve_meta=is.null';
