@@ -310,6 +310,7 @@ function Preuve({ lead: l }) {
     ['Identifiant Meta', l.meta_lead_id],
     ['Mention RGPD', l.rgpd_texte],
     ['Politique de confidentialité', l.politique_url ? <a href={l.politique_url} target="_blank" rel="noopener noreferrer">{l.politique_url.replace(/^https?:\/\//, '')}</a> : null],
+    ['Source', l.preuve_meta?.lu_le ? `Lue chez Meta le ${dateHeure(l.preuve_meta.lu_le)}` : null],
     ['Conservée jusqu’au', jusqu ? dateFr(jusqu.toISOString()) : null],
   ].filter(([, v]) => v);
   const complete = Boolean(l.consentement_texte);

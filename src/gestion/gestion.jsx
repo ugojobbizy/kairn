@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, NavLink, Route, Routes } from 'react-router-dom';
 import { KairnLogo, useV2Favicon } from '../v2/layout.jsx';
 import { PRODUITS } from '../v3/produits.js';
-import { db, THEMES, MOTIFS, LITIGE_STATUTS, TVA, euro, dateFr, dateHeure, errMsg, alerterLivraison, CLE_APPAREIL } from '../espace/db.js';
+import { db, THEMES, MOTIFS, LITIGE_STATUTS, TVA, euro, dateFr, dateHeure, errMsg, alerterLivraison, preuvesMeta, CLE_APPAREIL } from '../espace/db.js';
 import { apercuData } from '../espace/apercu.js';
 import { Campagnes, TicketsAdmin, ShopAdmin, Bientot } from './gestion-plus.jsx';
 import { Clients, FicheClient } from './clients.jsx';
@@ -282,6 +282,16 @@ function Preuves({ leads, reload, apercu }) {
     setF({ form_id: '', nom: '', consentement_texte: '', rgpd_texte: '', politique_url: '' });
     charger();
   }
+  const [meta, setMeta] = useState(false);
+  const aRecuperer = (leads || []).filter((l) => l.meta_lead_id && !l.preuve_meta).length;
+  async function recupererMeta() {
+    if (apercu) { setMsg('Aperçu : rien n’est récupéré.'); return; }
+    setMeta(true);
+    const r = await preuvesMeta();
+    setMeta(false);
+    setMsg(r.error ? `Meta : ${r.error}` : `Meta : ${r.completes} preuve(s) récupérée(s) sur ${r.lus}${r.erreurs?.length ? `, ${r.erreurs.length} erreur(s) : ${r.erreurs[0].erreur}` : ''}.`);
+    reload();
+  }
   async function appliquer(x) {
     if (apercu) return;
     const { error, count } = await db.from('leads').update({ consentement_texte: x.consentement_texte, rgpd_texte: x.rgpd_texte, politique_url: x.politique_url, form_nom: x.nom }, { count: 'exact' })
@@ -292,7 +302,9 @@ function Preuves({ leads, reload, apercu }) {
   return (
     <>
       <div className="ec-card ec-form">
-        <p className="ec-note" style={{ marginTop: 0 }}>Un texte par formulaire Meta, copié tel que le particulier le voit. Il est joint à chaque lead de ce formulaire et affiché sur la fiche du lead dans l’espace de l’acheteur, avec la date et l’heure de la demande, la publicité et la campagne. Gardez aussi une capture datée de chaque version du formulaire.</p>
+        <p className="ec-note" style={{ marginTop: 0 }}><b>Automatique</b> : pour les leads importés avec leur identifiant Meta (colonne id de l’export), Kairn va chercher la preuve chez Meta (texte de la case, réponse du particulier, mentions légales, date, pub). {aRecuperer} lead(s) en attente.</p>
+        <button type="button" className="ec-btn" disabled={meta || !aRecuperer} onClick={recupererMeta} style={{ marginBottom: 16 }}>{meta ? 'Récupération…' : 'Récupérer les preuves chez Meta'}</button>
+        <p className="ec-note"><b>À la main</b> (leads sans identifiant Meta) : un texte par formulaire Meta, copié tel que le particulier le voit. Il est joint à chaque lead de ce formulaire et affiché sur la fiche du lead dans l’espace de l’acheteur, avec la date et l’heure de la demande, la publicité et la campagne. Gardez aussi une capture datée de chaque version du formulaire.</p>
         <form onSubmit={enregistrer}>
           <label className="ec-field"><span>Identifiant du formulaire (form_id)</span><input value={f.form_id} onChange={set('form_id')} placeholder="1689280796136484" /></label>
           <label className="ec-field"><span>Nom du formulaire</span><input value={f.nom} onChange={set('nom')} placeholder="PAC V3" /></label>
