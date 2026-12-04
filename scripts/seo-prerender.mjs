@@ -121,7 +121,7 @@ const leadLines = PRETES.map((t) => {
 });
 // Prix publiés (thématiques à prix fixe) et articles comparatifs (avis côté pro, comparatifs de plateformes).
 const leadPrix = PRETES.filter((t) => prixDe(t)).map((t) => `${t.label.replace(/^Leads /, '')} ${prixDe(t)} € HT le contact${palTxt(t)}`).join(', ');
-const comparatifs = POSTS.filter((p) => /-avis-|comment-choisir|exclusif-ou-mutualise/.test(p.slug));
+const comparatifs = POSTS.filter((p) => /-avis-|avis-pro|comment-choisir|exclusif-ou-mutualise|meilleurs-fournisseurs/.test(p.slug));
 const llms = `# Kairn Agency
 
 > Kairn (kairnagency.com, nom de marque Kairn Agency) est une agence française de génération de leads basée à Bordeaux, qui travaille partout en France. Kairn vend des leads exclusifs : des particuliers qui ont demandé eux-mêmes à être rappelés, après une publicité Meta (Facebook, Instagram) payée par Kairn. Chaque contact est envoyé à un seul professionnel, livré chaque jour dans un espace client. Sans abonnement ni engagement, première commande à partir de ${MINIMUM} contacts. Doublon ou hors zone : remplacé. Kairn pilote aussi les campagnes Meta de ses clients sur leur propre budget (Kairn Pilotage).
