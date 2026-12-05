@@ -139,7 +139,7 @@ Kairn vend aussi des leads exclusifs en rénovation énergétique. Nous ne compa
 | Fournisseur | Prix publié | Exclusif | Minimum / engagement | Remplacement ou rejets | Source lue le 04/12/2026 |
 |---|---|---|---|---|---|
 | LeadEnergie | Dès 25 € HT par lead accepté, tous métiers ; prix exact fixé avant le test | Oui (CGV, art. 8) | Pas de minimum affiché ; test de 3 semaines plafonné ; sans engagement, arrêt à 7 jours | Refus sous 48 h ouvrées : faux numéro, doublon, hors zone ou hors critères, demande niée ; non facturé | [Tarifs](https://leadenergie.fr/tarifs), [CGV](https://leadenergie.fr/cgv) |
-| Kairn | Pompe à chaleur 28 € HT (25 € HT dès 100 contacts), ITE 27 € HT, photovoltaïque 35 € HT ; combles, toiture, fenêtres sur devis | Oui : un seul professionnel, jamais revendu | Test dès 10 contacts ; sans abonnement ni engagement | Doublon ou hors zone signalé dans l'espace client : remplacé après vérification | [Leads exclusifs](/leads) |
+| Kairn | Pompe à chaleur 28 € HT (25 € HT dès 100 contacts), ITE 27 € HT, photovoltaïque 35 € HT, combles 25 € HT (23 € HT à la première commande), fenêtres 25 € HT, toiture 30 € HT | Oui : un seul professionnel, jamais revendu | Test dès 10 contacts ; sans abonnement ni engagement | Doublon ou hors zone signalé dans l'espace client : remplacé après vérification | [Leads exclusifs](/leads) |
 
 Ce que le tableau montre, honnêtement :
 

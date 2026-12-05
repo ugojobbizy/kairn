@@ -75,25 +75,27 @@ export const THEMATIQUES = [
     "pret": true,
     "slug": "leads-toiture",
     "code": "TOITURE",
+    "produit": "TOITURE",
     "groupe": "renovation",
     "court": "Toiture",
     "label": "Leads toiture",
     "resume": "Des propriétaires qui veulent refaire, réparer ou isoler leur toiture.",
-    "maj": "2026-11-09",
-    "title": "Leads toiture exclusifs pour couvreurs, sur devis · Kairn",
-    "description": "Leads toiture exclusifs : des propriétaires qui ont demandé un couvreur pour leur couverture, charpente ou zinguerie. Prix sur devis, sans engagement."
+    "maj": "2026-12-05",
+    "title": "Leads toiture exclusifs pour couvreurs à 30 € HT · Kairn",
+    "description": "Leads toiture exclusifs : des propriétaires qui ont demandé un couvreur pour leur couverture, charpente ou zinguerie. 30 € HT le contact, sans engagement."
   },
   {
     "pret": true,
     "slug": "leads-fenetres-menuiserie",
     "code": "MENUISERIE",
+    "produit": "MENUISERIE",
     "groupe": "renovation",
     "court": "Fenêtres et menuiserie",
     "label": "Leads fenêtres et menuiserie",
     "resume": "Des propriétaires qui veulent remplacer leurs fenêtres, portes ou volets.",
-    "maj": "2026-11-09",
-    "title": "Leads fenêtres et menuiserie exclusifs, sur devis · Kairn",
-    "description": "Leads menuiserie exclusifs : des propriétaires qui ont demandé à être rappelés pour changer leurs fenêtres, portes ou volets. Sur devis, sans engagement."
+    "maj": "2026-12-05",
+    "title": "Leads fenêtres et menuiserie exclusifs à 25 € HT · Kairn",
+    "description": "Leads menuiserie exclusifs : des propriétaires qui ont demandé à être rappelés pour changer leurs fenêtres, portes ou volets. 25 € HT, sans engagement."
   },
   {
     "pret": true,

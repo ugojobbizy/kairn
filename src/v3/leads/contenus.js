@@ -663,7 +663,7 @@ export const CONTENUS = {
       "Leads toiture",
       "pour les couvreurs."
     ],
-    "chapo": "Un lead toiture chez Kairn est vendu sur devis, à un seul couvreur, sans engagement, dès 10 contacts. C’est un propriétaire qui a demandé lui-même à être rappelé pour sa couverture, sa charpente ou sa zinguerie, après une publicité Meta diffusée dans votre zone, en précisant la nature des travaux et leur urgence.",
+    "chapo": "Un lead toiture chez Kairn est vendu 30 € HT, à un seul couvreur, sans engagement, dès 10 contacts. C’est un propriétaire qui a demandé lui-même à être rappelé pour sa couverture, sa charpente ou sa zinguerie, après une publicité Meta diffusée dans votre zone, en précisant la nature des travaux et leur urgence.",
     "motTitre": "toiture",
     "motCommande": "toiture",
     "pourLe": "aux travaux de toiture",
@@ -827,11 +827,11 @@ export const CONTENUS = {
       LEGAL_RGPD,
       LEGAL_RESPONSABLE
     ],
-    "prixTexte": "Prix sur devis, selon votre zone, le volume et la nature des travaux que vous voulez recevoir, annoncé avant toute commande. Paiement sur bon de commande, par virement. Kairn paie la publicité : vous payez les contacts livrés.",
+    "prixTexte": "30 € HT le contact. Paiement sur bon de commande, par virement. Kairn paie la publicité : vous payez les contacts livrés.",
     "faq": [
       [
         "Combien coûte un lead toiture ?",
-        "Le prix est sur devis : il dépend de votre zone, du volume commandé et des travaux que vous voulez recevoir, et il vous est donné avant toute commande. Kairn paie la publicité, vous ne payez que les contacts livrés, sans abonnement. Première commande dès 10 contacts."
+        "30 € HT le contact. Kairn paie la publicité, vous ne payez que les contacts livrés, sans abonnement. Première commande dès 10 contacts."
       ],
       [
         "Puis-je séparer réfection, fuite, zinguerie et démoussage ?",
@@ -875,7 +875,7 @@ export const CONTENUS = {
       "Leads fenêtres et menuiserie",
       "pour les poseurs."
     ],
-    "chapo": "Un lead fenêtres et menuiserie chez Kairn est vendu sur devis, à un seul menuisier poseur, sans engagement, dès 10 contacts. C’est un propriétaire qui a demandé lui-même à être rappelé pour remplacer ses fenêtres, ses portes ou ses volets, après une publicité Meta diffusée dans votre zone, en indiquant combien d’ouvertures sont concernées.",
+    "chapo": "Un lead fenêtres et menuiserie chez Kairn est vendu 25 € HT, à un seul menuisier poseur, sans engagement, dès 10 contacts. C’est un propriétaire qui a demandé lui-même à être rappelé pour remplacer ses fenêtres, ses portes ou ses volets, après une publicité Meta diffusée dans votre zone, en indiquant combien d’ouvertures sont concernées.",
     "motTitre": "fenêtres et menuiserie",
     "motCommande": "menuiserie",
     "pourLe": "aux projets de fenêtres et menuiserie",
@@ -1026,11 +1026,11 @@ export const CONTENUS = {
       LEGAL_RGPD,
       LEGAL_RESPONSABLE
     ],
-    "prixTexte": "Prix sur devis, selon votre zone, le volume et vos critères (nombre de fenêtres, matériau, portes et volets), annoncé avant toute commande. Paiement sur bon de commande, par virement. Kairn paie la publicité : vous payez les contacts livrés.",
+    "prixTexte": "25 € HT le contact. Paiement sur bon de commande, par virement. Kairn paie la publicité : vous payez les contacts livrés.",
     "faq": [
       [
         "Combien coûte un lead fenêtres ?",
-        "Le prix est sur devis : il dépend de votre zone, du volume commandé et de vos critères, et il vous est donné avant toute commande. Kairn paie la publicité, vous ne payez que les contacts livrés, sans abonnement. Première commande dès 10 contacts."
+        "25 € HT le contact. Kairn paie la publicité, vous ne payez que les contacts livrés, sans abonnement. Première commande dès 10 contacts."
       ],
       [
         "Puis-je fixer un nombre minimum de fenêtres par contact ?",

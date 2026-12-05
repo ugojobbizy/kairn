@@ -9,7 +9,7 @@ cover:
   caption: "pour remplir l'agenda d'un couvreur, comparés"
 servicePage: /leads-toiture
 ctaTitle: "Vous voulez des chantiers de toiture dans votre secteur ?"
-ctaText: "Kairn diffuse la publicité dans votre zone et vous envoie des demandes de toiture que vous êtes seul à recevoir. Prix sur devis, dès 10 contacts, sans engagement ni abonnement. Preuve de consentement jointe à chaque contact."
+ctaText: "Kairn diffuse la publicité dans votre zone et vous envoie des demandes de toiture que vous êtes seul à recevoir. 30 € HT le contact, dès 10 contacts, sans engagement ni abonnement. Preuve de consentement jointe à chaque contact."
 related:
   - lead-exclusif-ou-mutualise
   - rappeler-un-lead-renovation
@@ -18,7 +18,7 @@ faq:
   - q: "Comment trouver des chantiers quand on est couvreur ?"
     a: "Un couvreur trouve ses chantiers de particuliers par cinq canaux : la fiche Google et les avis, les prescripteurs (agences immobilières, syndics, autres artisans), les plateformes de mise en relation, l'achat de leads et sa propre publicité. Les deux premiers sont gratuits et durables mais lents. Les trois autres sont rapides et s'arrêtent quand vous arrêtez de payer."
   - q: "Combien coûte un lead couvreur ou un lead toiture ?"
-    a: "Il n'existe pas de grille publique du marché. Une plateforme de mise en relation du bâtiment annonçait en octobre 2026 un coût qui peut descendre jusqu'à 39,95 € HT par contact en pack de crédits. Chez Kairn, le lead toiture exclusif est vendu sur devis, selon la zone et le volume. Le seul chiffre qui compte est le coût par chantier signé : prix du lead divisé par votre taux de signature."
+    a: "Il n'existe pas de grille commune du marché. Une plateforme de mise en relation du bâtiment annonçait en octobre 2026 un coût qui peut descendre jusqu'à 39,95 € HT par contact en pack de crédits. Chez Kairn, le lead toiture exclusif est vendu 30 € HT. Le seul chiffre qui compte est le coût par chantier signé : prix du lead divisé par votre taux de signature."
   - q: "Un couvreur a-t-il le droit d'appeler des particuliers pour proposer une réfection de toiture ?"
     a: "Depuis le 11 août 2026, tout démarchage par téléphone, SMS, e-mail ou réseaux sociaux sans consentement préalable du consommateur est interdit, hors contrats en cours. Pour l'isolation de toiture, qui relève de la rénovation énergétique, le démarchage téléphonique était déjà interdit. Rappeler une personne qui a elle-même demandé à être contactée reste permis."
   - q: "Lead toiture exclusif ou partagé : lequel choisir ?"
@@ -96,7 +96,7 @@ Une campagne Meta (Facebook, Instagram) avec un formulaire, ou une campagne Goog
 
 ## Prix d'un lead toiture : comment juger une offre
 
-Vous ne trouverez pas de grille de prix publique pour les leads toiture. Les vendeurs donnent leur tarif sur devis, ou un prix d'appel sans dire combien d'entreprises reçoivent le contact. Effy, qui vend des leads aux professionnels de la rénovation, écrit lui-même qu'un lead exclusif coûte « de quelques euros à plusieurs dizaines d'euros » selon le projet, la zone et la qualification ([page Effy Pro sur les leads travaux](https://www.effy.fr/pro/boite-a-outils/lead-travaux), lue le 20/11/2026). C'est dire si le prix seul ne vous apprend rien.
+Peu de vendeurs publient un prix pour les leads toiture (Kairn affiche 30 € HT le contact exclusif depuis décembre 2026). Beaucoup donnent leur tarif sur devis, ou un prix d'appel sans dire combien d'entreprises reçoivent le contact. Effy, qui vend des leads aux professionnels de la rénovation, écrit lui-même qu'un lead exclusif coûte « de quelques euros à plusieurs dizaines d'euros » selon le projet, la zone et la qualification ([page Effy Pro sur les leads travaux](https://www.effy.fr/pro/boite-a-outils/lead-travaux), lue le 20/11/2026). C'est dire si le prix seul ne vous apprend rien.
 
 Le chiffre qui tranche est le **coût par chantier signé**. En toiture, il faut y ajouter un poste que les autres métiers sous-estiment : **la visite**. Un toit ne se chiffre pas depuis le trottoir. Il faut se déplacer, monter, mesurer, photographier. Chaque visite qui n'aboutit pas a un coût.
 
@@ -188,7 +188,7 @@ Si vous voulez des demandes de toiture sans démarcher, c'est le problème que K
 - Kairn crée et paie les publicités Meta diffusées dans votre zone. Vous payez au contact reçu.
 - Chaque contact est **envoyé à un seul couvreur**. Votre visite a un sens.
 - La fiche indique la nature des travaux (réfection, fuite, zinguerie, charpente), le type de couverture (tuiles, ardoise, zinc, bac acier), l'urgence et le statut de propriétaire. Vous savez qui rappeler en premier.
-- Le prix est **sur devis**, selon votre zone et le volume. Un test est possible dès **10 contacts**, sans engagement ni abonnement.
+- Le prix est de **30 € HT le contact**. Un test est possible dès **10 contacts**, sans engagement ni abonnement.
 - Un contact hors zone ou en doublon que vous signalez est remplacé après vérification.
 
 Kairn **ne garantit pas** de chantiers : la signature dépend de votre rappel, de votre visite et de votre devis. Ce que Kairn vous évite, c'est de chercher la demande.

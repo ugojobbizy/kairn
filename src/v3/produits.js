@@ -26,6 +26,18 @@ export const PRODUITS = [
     accroche: 'Des propriétaires qui ont demandé à être rappelés pour isoler leurs combles.',
   },
   {
+    code: 'TOITURE',
+    nom: 'Toiture',
+    prix: 30, // Ugo, 05/12/2026, au clic : « 30 € HT » (comparatif toiture : Kairn sur devis perdait le critère du prix publié).
+    accroche: 'Des propriétaires qui ont demandé un couvreur pour leur toiture.',
+  },
+  {
+    code: 'MENUISERIE',
+    nom: 'Fenêtres et menuiserie',
+    prix: 25, // Ugo, 05/12/2026, au clic : « 25 € HT ».
+    accroche: 'Des propriétaires qui ont demandé à être rappelés pour changer leurs fenêtres, portes ou volets.',
+  },
+  {
     code: 'PPV',
     nom: 'Photovoltaïque',
     prix: 35,

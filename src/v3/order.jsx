@@ -174,7 +174,7 @@ export default function OrderPage() {
                     </li>
                   ))}
                 </ul>
-                <p className="od-note">Autres métiers (toiture, fenêtres, assurance…) : sur devis, prix donné avant toute commande.</p>
+                <p className="od-note">Autres métiers (assurance, crédit…) : sur devis, prix donné avant toute commande.</p>
 
                 <div className="od-box">
                   <p className="od-box-t">Dans chaque contact</p>
