@@ -136,7 +136,7 @@ Pour ajouter des chantiers en direct sans démarcher, la question devient : où 
 Kairn est l'un de ces canaux. Kairn paie la publicité (Meta, dans votre zone) et vous envoie des particuliers qui ont demandé à être rappelés pour leur projet. Les conditions, telles qu'elles sont publiées sur la page [leads exclusifs](/leads) :
 
 - **chaque contact est envoyé à un seul professionnel** : vous n'êtes pas en concurrence avec d'autres installateurs sur le même contact Kairn ;
-- **vous payez au contact** : 28 € HT en [pompe à chaleur](/leads-pompe-a-chaleur) (25 € HT dès 100 leads), 27 € HT en [isolation par l'extérieur](/leads-isolation-thermique-exterieur), 35 € HT en [photovoltaïque](/leads-panneaux-solaires) ; les autres thématiques (combles, menuiseries, toiture) sont sur devis ;
+- **vous payez au contact** : 28 € HT en [pompe à chaleur](/leads-pompe-a-chaleur) (25 € HT dès 100 leads), 27 € HT en [isolation par l'extérieur](/leads-isolation-thermique-exterieur), 35 € HT en [photovoltaïque](/leads-panneaux-solaires) , 25 € HT pour les combles (23 € HT à la première commande) et les [fenêtres](/leads-fenetres-menuiserie), 30 € HT en [toiture](/leads-toiture) ;
 - **test possible dès 10 contacts, sans abonnement ni engagement** ;
 - un contact hors zone ou en doublon que vous signalez est remplacé après vérification.
 

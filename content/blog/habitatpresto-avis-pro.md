@@ -176,7 +176,7 @@ Kairn est une autre façon d'acheter des contacts, utile surtout si vous travail
 Kairn paie la publicité (Meta, dans votre zone) et vous envoie des particuliers qui ont demandé à être rappelés. Les conditions, telles qu'elles sont publiées sur la page [leads exclusifs](/leads) :
 
 - **chaque contact est envoyé à un seul professionnel** : vous n'êtes pas en concurrence avec d'autres acheteurs sur ce contact ;
-- **vous payez au contact** : 28 € HT en [pompe à chaleur](/leads-pompe-a-chaleur) (25 € HT dès 100 leads), 27 € HT en [isolation par l'extérieur](/leads-isolation-thermique-exterieur), 35 € HT en [photovoltaïque](/leads-panneaux-solaires) ; les autres thématiques (toiture, fenêtres, combles, courtage) sont sur devis ;
+- **vous payez au contact** : 28 € HT en [pompe à chaleur](/leads-pompe-a-chaleur) (25 € HT dès 100 leads), 27 € HT en [isolation par l'extérieur](/leads-isolation-thermique-exterieur), 35 € HT en [photovoltaïque](/leads-panneaux-solaires) , 25 € HT pour les combles (23 € HT à la première commande) et les [fenêtres](/leads-fenetres-menuiserie), 30 € HT en [toiture](/leads-toiture) ; les autres thématiques (courtage, assurance) sont sur devis ;
 - **test possible dès 10 contacts, sans abonnement ni engagement** : vous arrêtez quand vous voulez ;
 - un contact en doublon ou hors zone que vous signalez est remplacé après vérification.
 

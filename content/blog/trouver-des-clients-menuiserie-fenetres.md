@@ -9,7 +9,7 @@ cover:
   caption: "des fenêtres vendues en France vont en rénovation (2023)"
 servicePage: /leads-fenetres-menuiserie
 ctaTitle: "Vous voulez des projets de fenêtres dans votre secteur ?"
-ctaText: "Kairn paie la publicité dans votre zone et vous envoie des propriétaires qui ont demandé à être rappelés pour leurs fenêtres, portes ou volets, à vous seul. Prix sur devis, dès 10 contacts, sans engagement ni abonnement."
+ctaText: "Kairn paie la publicité dans votre zone et vous envoie des propriétaires qui ont demandé à être rappelés pour leurs fenêtres, portes ou volets, à vous seul. 25 € HT le contact, dès 10 contacts, sans engagement ni abonnement."
 related:
   - lead-exclusif-ou-mutualise
   - rappeler-un-lead-renovation
@@ -20,7 +20,7 @@ faq:
   - q: "Quelles aides restent pour changer des fenêtres en 2026 ?"
     a: "Depuis le 1er septembre 2026, le remplacement de fenêtres seul ne figure plus dans la liste des travaux financés par MaPrimeRénov' par geste (décret n° 2026-822). Restent la prime CEE de la fiche BAR-EN-104, réservée au remplacement de fenêtres en simple vitrage par un professionnel RGE, l'éco-PTZ jusqu'à 7 000 € pour les parois vitrées, la TVA à 5,5 % sous conditions techniques, et MaPrimeRénov' dans une rénovation d'ampleur."
   - q: "Combien coûte un lead fenêtres ou un lead menuiserie ?"
-    a: "Il n'existe pas de grille publique stable : les vendeurs donnent leur prix sur devis ou changent leurs forfaits souvent. Chez Kairn, le lead fenêtres et menuiserie exclusif est vendu sur devis, selon la zone, le volume et vos critères (nombre de fenêtres, matériau). Le seul chiffre qui compte est le coût par chantier signé : prix des contacts et des rendez-vous de métré, divisé par le nombre de chantiers signés."
+    a: "Il n'existe pas de grille commune : certains vendeurs publient un prix, d'autres chiffrent sur devis. Chez Kairn, le lead fenêtres et menuiserie exclusif est vendu 25 € HT. Le seul chiffre qui compte est le coût par chantier signé : prix des contacts et des rendez-vous de métré, divisé par le nombre de chantiers signés."
   - q: "Un menuisier a-t-il le droit d'appeler des particuliers pour vendre des fenêtres ?"
     a: "Pas sans leur accord. Le démarchage téléphonique pour des travaux de rénovation énergétique, dont les fenêtres isolantes, est interdit, et depuis le 11 août 2026 tout démarchage sans consentement préalable l'est aussi pour les portes et volets. Rappeler une personne qui a elle-même demandé à être contactée reste permis, dans les 5 jours ouvrables et sur l'objet de sa demande."
   - q: "Faut-il une autorisation pour changer des fenêtres en copropriété ?"
@@ -118,7 +118,7 @@ Une campagne Meta avec formulaire convient à la fenêtre, un achat auquel le pr
 
 ## Prix d'un lead fenêtres : le calcul qui tranche
 
-Vous trouverez peu de prix publics fiables pour les leads menuiserie : les vendeurs donnent leur tarif sur devis, ou changent leurs forfaits souvent. Le prix seul ne vous apprend rien de toute façon. Le chiffre qui compte est le **coût par chantier signé**, et en menuiserie il inclut **le rendez-vous de métré** : se déplacer, mesurer chaque ouverture, vérifier les tableaux et les appuis, conseiller sur le matériau. Un métré qui n'aboutit pas a un coût.
+Certains vendeurs de leads menuiserie publient un prix (25 € HT le contact chez Kairn), d'autres chiffrent sur devis : voir notre [comparatif des fournisseurs de leads fenêtres](/blog/meilleurs-fournisseurs-leads-fenetres-menuiserie-2026). Le prix seul ne vous apprend rien de toute façon. Le chiffre qui compte est le **coût par chantier signé**, et en menuiserie il inclut **le rendez-vous de métré** : se déplacer, mesurer chaque ouverture, vérifier les tableaux et les appuis, conseiller sur le matériau. Un métré qui n'aboutit pas a un coût.
 
 Voici un calcul d'**exemple**, avec des chiffres inventés pour illustrer la méthode (ce ne sont ni des prix Kairn ni des moyennes du marché : remplacez-les par les vôtres) :
 
@@ -195,7 +195,7 @@ Si vous voulez des demandes de fenêtres sans démarcher, c'est le problème que
 - La fiche indique le statut (propriétaire ou locataire), le nombre de fenêtres (1 à 3, 4 à 7, 8 et plus), le matériau souhaité (PVC, aluminium, bois), le vitrage actuel, et si la personne vit en maison ou en appartement. Vous savez avant d'appeler s'il y a une prime CEE à proposer ou une copropriété à prévoir.
 - Vous pouvez écarter avant le lancement les demandes qui ne vous intéressent pas (une seule fenêtre, un matériau que vous ne posez pas).
 - Chaque contact arrive avec sa **preuve de consentement** (date, heure, texte coché qui nomme votre entreprise, publicité d'origine), conservée 3 ans.
-- Le prix est **sur devis**, selon votre zone, le volume et vos critères. Un test est possible dès **10 contacts**, sans engagement ni abonnement.
+- Le prix est de **25 € HT le contact**. Un test est possible dès **10 contacts**, sans engagement ni abonnement.
 - Un contact hors zone ou en doublon que vous signalez est remplacé après vérification.
 
 Kairn **ne garantit pas** de chantiers : la signature dépend de votre rappel, de votre métré et de votre devis. Ce que Kairn vous évite, c'est de chercher la demande.
