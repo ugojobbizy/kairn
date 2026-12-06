@@ -9,6 +9,8 @@ export const PRODUITS = [
     prix: 28,
     // Ugo, 04/12/2026 (choix cliqué) : « 25 € dès 100 leads », 28 € en dessous.
     palier: { des: 100, prix: 25 },
+    // Ugo, 05/12/2026 : « promo première commande leads a 25€ ».
+    premiere: 25,
     accroche: 'Des particuliers qui ont demandé à être rappelés pour installer une pompe à chaleur.',
   },
   {
@@ -59,6 +61,7 @@ export const prixHT = (n) => `${n} € HT`;
 // Prix dégressif : « 25 € HT dès 100 contacts » (null si le produit n'en a pas).
 // Ou prix de première commande : « 23 € HT à la première commande ».
 export const palierTexte = (p) => {
+  if (p && p.palier && p.premiere === p.palier.prix) return `${p.premiere} € HT à la première commande ou dès ${p.palier.des} contacts`;
   if (p && p.palier) return `${p.palier.prix} € HT dès ${p.palier.des} contacts`;
   if (p && p.premiere) return `${p.premiere} € HT à la première commande`;
   return null;

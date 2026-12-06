@@ -17,7 +17,7 @@ export const FAQ_V2 = [
   ['Combien de contacts par jour ?', 'Ça dépend de vos départements et du volume commandé. Nous vous donnons le rythme avant la commande.'],
   ['Ce sont de vrais particuliers ?', 'Oui. Chaque contact a rempli lui-même une demande pour être rappelé sur son projet.'],
   ['Comment je reçois les contacts ?', 'Dans votre espace client : nom, téléphone, e-mail, code postal, propriétaire ou non, type de logement, chauffage, surface. Vous les exportez en un clic.'],
-  ['Combien coûte un contact ?', 'Pompe à chaleur 28 € (25 € dès 100 contacts), isolation par l’extérieur 27 €, photovoltaïque 35 €, hors taxes. Pour un autre secteur, le prix vous est donné avant toute commande. Kairn paie la pub : vous ne payez que les contacts, sur bon de commande, réglé par virement.'],
+  ['Combien coûte un contact ?', 'Pompe à chaleur 28 € (25 € à la première commande ou dès 100 contacts), isolation par l’extérieur 27 €, photovoltaïque 35 €, hors taxes. Pour un autre secteur, le prix vous est donné avant toute commande. Kairn paie la pub : vous ne payez que les contacts, sur bon de commande, réglé par virement.'],
   ['Recevez-vous une preuve du consentement ?', 'Oui. Chaque contact arrive avec sa preuve de consentement : date et heure de la demande, texte coché qui nomme votre entreprise, publicité et formulaire d’origine, mention RGPD affichée au particulier. Kairn la conserve 3 ans, la durée minimale fixée par le décret n° 2026-662.'],
   ['Y a-t-il un engagement ou un abonnement ?', 'Non. Vous commandez dès 10 contacts, et vous arrêtez quand vous voulez.'],
   ['Et si le contact est un doublon ou hors de ma zone ?', 'Vous le signalez depuis votre espace client : après vérification, il est remplacé.'],

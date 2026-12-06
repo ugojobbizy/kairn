@@ -11,7 +11,8 @@ import { PAGES, headTags, SITE_URL } from '../src/seo.js';
 import { POSTS } from '../src/blog/generated/index.js';
 import { BLOG_PATH, CATEGORIES, AUTHOR } from '../src/blog/meta.js';
 import { PRETES, prixDe, produitDe, MINIMUM } from '../src/v3/leads/thematiques.js';
-const palTxt = (t) => { const p = produitDe(t)?.palier; return p ? `, ${p.prix} € HT dès ${p.des} contacts` : ''; };
+import { palierTexte } from '../src/v3/produits.js';
+const palTxt = (t) => { const p = palierTexte(produitDe(t)); return p ? `, ${p}` : ''; };
 import { CONTENUS } from '../src/v3/leads/contenus.js';
 
 // Pages Leads : la FAQ vit dans contenus.js (hors du code chargé partout) ; on l'ajoute ici aux données structurées.

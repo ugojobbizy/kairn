@@ -134,7 +134,7 @@ export default function LeadPage({ slug }) {
                 <div className="ld-hero-price">
                   <small>Prix du contact</small>
                   <b className={prix ? undefined : 'is-devis'}>{prixTxt}{prix && <em>HT</em>}</b>
-                  {palier && <span><Check />{palier}</span>}
+                  {palier && <span><Check />{produitDe(t).premiere ? `${produitDe(t).premiere} € la 1re commande` : palier}</span>}
                   <span><Check />Exclusif</span>
                   <span><Check />Sans engagement</span>
                 </div>

@@ -17,7 +17,7 @@ export const CONTENUS = {
   // ───────────────────────────── Pompe à chaleur ─────────────────────────────
   'leads-pompe-a-chaleur': {
     h1: ['Leads pompe à chaleur', 'exclusifs, chaque jour.'],
-    chapo: 'Un lead pompe à chaleur exclusif coûte 28 € HT chez Kairn, et 25 € HT dès 100 contacts, transmis à un seul installateur, sans engagement, dès 10 contacts. C’est un particulier qui a demandé lui-même à être rappelé pour installer une PAC, après une publicité Meta dédiée à votre zone.',
+    chapo: 'Un lead pompe à chaleur exclusif coûte 28 € HT chez Kairn, et 25 € HT à la première commande ou dès 100 contacts, transmis à un seul installateur, sans engagement, dès 10 contacts. C’est un particulier qui a demandé lui-même à être rappelé pour installer une PAC, après une publicité Meta dédiée à votre zone.',
     motTitre: 'pompe à chaleur',
     motCommande: 'PAC',
     pourLe: 'aux projets de pompe à chaleur',
@@ -60,9 +60,9 @@ export const CONTENUS = {
       ]],
       LEGAL_RESPONSABLE,
     ],
-    prixTexte: '28 € HT le contact, et 25 € HT dès 100 contacts, payé sur bon de commande, par virement. Kairn paie la publicité : vous n’avancez aucun budget, vous payez les contacts livrés. Le prix ne dépend pas du département. Pour tester, une première commande se fait dès 10 contacts.',
+    prixTexte: '28 € HT le contact, et 25 € HT à la première commande ou dès 100 contacts, payé sur bon de commande, par virement. Kairn paie la publicité : vous n’avancez aucun budget, vous payez les contacts livrés. Le prix ne dépend pas du département. Pour tester, une première commande se fait dès 10 contacts.',
     faq: [
-      ['Combien coûte un lead pompe à chaleur ?', '28 € HT le contact chez Kairn, et 25 € HT dès 100 contacts, payé sur bon de commande par virement. La publicité est payée par Kairn : vous ne payez que les contacts livrés, sans abonnement. Première commande dès 10 contacts.'],
+      ['Combien coûte un lead pompe à chaleur ?', '28 € HT le contact chez Kairn, et 25 € HT à la première commande ou dès 100 contacts, payé sur bon de commande par virement. La publicité est payée par Kairn : vous ne payez que les contacts livrés, sans abonnement. Première commande dès 10 contacts.'],
       ['Un lead PAC est-il vendu à plusieurs installateurs ?', 'Non. Chaque contact est envoyé à un seul installateur et n’est jamais revendu. La campagne qui le produit est dédiée à la pompe à chaleur et à votre zone.'],
       ['Dans quel délai faut-il rappeler un lead PAC ?', 'Le plus vite possible, idéalement dans l’heure : la personne a encore son projet en tête. La loi fixe aussi une limite : en rénovation énergétique, l’appel doit avoir lieu dans les 5 jours ouvrables qui suivent la demande (art. R223-4 du Code de la consommation). Chaque contact arrive avec la date et l’heure de sa demande et sa preuve de consentement.'],
       ['Faut-il être RGE pour acheter des leads pompe à chaleur ?', 'Les aides de l’État (MaPrimeRénov’, primes CEE) exigent une pose par une entreprise RGE QualiPAC. Sans qualification, vous pouvez rappeler les contacts, mais une partie des particuliers comptera sur ces aides : mieux vaut le savoir avant de commander.'],

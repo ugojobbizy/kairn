@@ -170,7 +170,7 @@ export default function OrderPage() {
                   {PRODUITS.map((p) => (
                     <li key={p.code}>
                       <span className="od-p-name">{p.nom}</span>
-                      <span className="od-p-price">{p.prix} €<small>HT / contact{p.palier ? ` · ${p.palier.prix} € dès ${p.palier.des}` : ''}{p.premiere ? ` · ${p.premiere} € la 1re commande` : ''}</small></span>
+                      <span className="od-p-price">{p.prix} €<small>HT / contact{p.premiere ? ` · ${p.premiere} € la 1re commande` : ''}{p.palier ? (p.premiere === p.palier.prix ? ` ou dès ${p.palier.des}` : ` · ${p.palier.prix} € dès ${p.palier.des}`) : ''}</small></span>
                     </li>
                   ))}
                 </ul>

@@ -184,7 +184,7 @@ export default function CalculateurPage() {
                 </div>
                 <div className="ld-price-box">
                   <p className="ld-price-v">28 € HT</p>
-                  <p className="ld-price-l">le lead pompe à chaleur exclusif, 25 € HT dès 100</p>
+                  <p className="ld-price-l">le lead pompe à chaleur exclusif, 25 € HT à la première commande ou dès 100</p>
                   <ul>
                     <li><Check />ITE 27 € HT, photovoltaïque 35 € HT</li>
                     <li><Check />Autres secteurs sur devis</li>
