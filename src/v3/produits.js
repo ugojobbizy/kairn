@@ -17,6 +17,8 @@ export const PRODUITS = [
     code: 'ITE',
     nom: 'Isolation par l’extérieur',
     prix: 27,
+    // Ugo, 06/12/2026 (choix cliqué) : « 25 € HT, puis 27 € ».
+    premiere: 25,
     accroche: 'Des particuliers qui ont demandé à être rappelés pour isoler leurs murs par l’extérieur.',
   },
   {

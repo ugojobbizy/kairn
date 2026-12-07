@@ -55,8 +55,8 @@ export const THEMATIQUES = [
     "label": "Leads ITE",
     "resume": "Des propriétaires de maison qui veulent isoler leurs murs par l’extérieur.",
     "maj": "2026-11-09",
-    "title": "Leads isolation et ITE exclusifs à 27 € HT · Kairn",
-    "description": "Leads ITE exclusifs : des propriétaires de maison qui ont demandé à être rappelés pour isoler leur façade par l’extérieur. 27 € HT, sans engagement."
+    "title": "Leads isolation et ITE exclusifs dès 25 € HT · Kairn",
+    "description": "Leads ITE exclusifs : des propriétaires de maison qui ont demandé à être rappelés pour isoler leur façade. 27 € HT, 25 € HT à la première commande."
   },
   {
     "pret": true,

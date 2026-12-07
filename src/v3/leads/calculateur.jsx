@@ -186,7 +186,7 @@ export default function CalculateurPage() {
                   <p className="ld-price-v">28 € HT</p>
                   <p className="ld-price-l">le lead pompe à chaleur exclusif, 25 € HT à la première commande ou dès 100</p>
                   <ul>
-                    <li><Check />ITE 27 € HT, photovoltaïque 35 € HT</li>
+                    <li><Check />ITE 27 € HT (25 € la 1re commande), photovoltaïque 35 € HT</li>
                     <li><Check />Autres secteurs sur devis</li>
                     <li><Check />Kairn paie la publicité</li>
                   </ul>

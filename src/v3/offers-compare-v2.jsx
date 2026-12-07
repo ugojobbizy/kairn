@@ -15,7 +15,7 @@ const ROWS = [
   { k: 'Ce que vous savez avant d’appeler', a: ['Le projet', 'propriétaire, logement, chauffage, surface, code postal'], b: ['Ce que vous décidez', 'vos questions de formulaire, vos critères'] },
   { k: 'Pour quels secteurs', a: ['Le vôtre', 'pompe à chaleur, isolation, solaire en continu ; les autres secteurs sur demande'], b: ['Tous', 'votre offre, votre zone, vos pubs'] },
   { k: 'Qui paie la pub', a: ['Kairn', 'vous n’avancez aucun budget publicitaire'], b: ['Vous', 'nous l’investissons et l’optimisons pour vous'] },
-  { k: 'Ce que vous payez', a: ['Le contact', 'PAC 28 € (25 € la 1re commande ou dès 100), ITE 27 €, solaire 35 € HT ; autres secteurs : prix donné avant commande'], b: ['Sur devis', 'selon votre métier et votre budget'] },
+  { k: 'Ce que vous payez', a: ['Le contact', 'PAC 28 € (25 € la 1re commande ou dès 100), ITE 27 € (25 € la 1re commande), solaire 35 € HT ; autres secteurs : prix donné avant commande'], b: ['Sur devis', 'selon votre métier et votre budget'] },
   { k: 'Engagement', a: ['Aucun', 'commande dès 10 contacts, vous arrêtez quand vous voulez'], b: ['À voir ensemble', 'pendant l’appel'] },
   { k: 'Si un contact est mauvais', a: ['Doublon ou hors zone : remplacé', 'signalé depuis votre espace client'], b: ['Vous le voyez', 'le CRM relie chaque contact à sa pub : on coupe celles qui amènent les mauvais'] },
 ];

@@ -279,7 +279,7 @@ export const CONTENUS = {
       "Leads isolation thermique par l’extérieur",
       "pour les façadiers."
     ],
-    "chapo": "Un lead ITE exclusif coûte 27 € HT chez Kairn, envoyé à une seule entreprise d’isolation, sans engagement, dès 10 contacts. C’est un propriétaire de maison individuelle qui a demandé lui-même à être rappelé pour isoler ses murs par l’extérieur, après une publicité Meta diffusée dans votre zone.",
+    "chapo": "Un lead ITE exclusif coûte 27 € HT chez Kairn (25 € HT à la première commande), envoyé à une seule entreprise d’isolation, sans engagement, dès 10 contacts. C’est un propriétaire de maison individuelle qui a demandé lui-même à être rappelé pour isoler ses murs par l’extérieur, après une publicité Meta diffusée dans votre zone.",
     "motTitre": "ITE",
     "motCommande": "ITE",
     "pourLe": "aux projets d’isolation par l’extérieur",
@@ -423,15 +423,15 @@ export const CONTENUS = {
       ],
       LEGAL_RESPONSABLE
     ],
-    "prixTexte": "27 € HT le contact, payé sur bon de commande, par virement. Kairn paie la publicité : vous n’avancez aucun budget, vous payez les contacts livrés. Le prix est le même quel que soit le département.",
+    "prixTexte": "27 € HT le contact, 25 € HT à la première commande, payé sur bon de commande, par virement. Kairn paie la publicité : vous n’avancez aucun budget, vous payez les contacts livrés. Le prix est le même quel que soit le département.",
     "faq": [
       [
         "Combien coûte un lead ITE ?",
-        "27 € HT le contact chez Kairn, payé sur bon de commande par virement. La publicité est payée par Kairn : vous ne payez que les contacts livrés, sans abonnement. Première commande dès 10 contacts."
+        "27 € HT le contact chez Kairn, et 25 € HT à votre première commande, payé sur bon de commande par virement. La publicité est payée par Kairn : vous ne payez que les contacts livrés, sans abonnement. Première commande dès 10 contacts."
       ],
       [
         "Vendez-vous des leads isolation et ITE séparément ?",
-        "Oui. Les leads isolation et ITE sont deux campagnes distinctes : l’ITE (murs par l’extérieur) à 27 € HT le contact, l’isolation des combles à 25 € HT (23 € HT à la première commande) sur la page leads isolation des combles. Vous pouvez commander l’une, l’autre ou les deux, chacune dès 10 contacts et envoyée à vous seul."
+        "Oui. Les leads isolation et ITE sont deux campagnes distinctes : l’ITE (murs par l’extérieur) à 27 € HT le contact (25 € HT à la première commande), l’isolation des combles à 25 € HT (23 € HT à la première commande) sur la page leads isolation des combles. Vous pouvez commander l’une, l’autre ou les deux, chacune dès 10 contacts et envoyée à vous seul."
       ],
       [
         "L’isolation thermique par l’extérieur est-elle encore aidée en 2026 ?",
