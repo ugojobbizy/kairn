@@ -126,7 +126,7 @@ Le seuil se calcule simplement. L'exclusif devient plus rentable dès que :
 
 Dans l'exemple, l'exclusif coûte 2,3 fois plus cher (35 ÷ 15). Il est gagnant dès qu'il signe plus de 2,3 fois plus souvent. Et ce calcul ne compte même pas la remise que vous évitez au rendez-vous.
 
-Pour obtenir vos vrais chiffres : suivez chaque lead jusqu'au bout (joint ou pas, rendez-vous, devis, signé, montant signé), avec sa source. Sur une cinquantaine de leads d'un même type, vous commencez à avoir un chiffre utilisable. Nous expliquons pourquoi dans [notre article sur le coût par lead](/blog/cout-par-lead-calcul).
+Pour obtenir vos vrais chiffres : suivez chaque lead jusqu'au bout (joint ou pas, rendez-vous, devis, signé, montant signé), avec sa source. Sur une cinquantaine de leads d'un même type, vous commencez à avoir un chiffre utilisable. Nous expliquons pourquoi dans [notre article sur le coût par lead](/blog/cout-par-lead-calcul). Pour les prix de départ du calcul, voyez [ce que coûte un lead pompe à chaleur, isolation ou photovoltaïque en 2026](/blog/prix-lead-pompe-a-chaleur-isolation-photovoltaique-2026).
 
 ## Quand le lead mutualisé peut avoir du sens
 

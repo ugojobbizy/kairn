@@ -430,6 +430,10 @@ export const CONTENUS = {
         "27 € HT le contact chez Kairn, payé sur bon de commande par virement. La publicité est payée par Kairn : vous ne payez que les contacts livrés, sans abonnement. Première commande dès 10 contacts."
       ],
       [
+        "Vendez-vous des leads isolation et ITE séparément ?",
+        "Oui. Les leads isolation et ITE sont deux campagnes distinctes : l’ITE (murs par l’extérieur) à 27 € HT le contact, l’isolation des combles à 25 € HT (23 € HT à la première commande) sur la page leads isolation des combles. Vous pouvez commander l’une, l’autre ou les deux, chacune dès 10 contacts et envoyée à vous seul."
+      ],
+      [
         "L’isolation thermique par l’extérieur est-elle encore aidée en 2026 ?",
         "Plus par MaPrimeRénov’ en geste seul depuis le 01/01/2026. Restent les primes CEE (fiche BAR-EN-102, montant fixé par le fournisseur d’énergie), l’éco-PTZ, la TVA réduite et la Rénovation d’ampleur accompagnée. Les conditions officielles sont sur service-public.gouv.fr (fiche F35083)."
       ],

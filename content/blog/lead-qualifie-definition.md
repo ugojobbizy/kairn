@@ -23,6 +23,8 @@ faq:
     a: "Quatre critères de base : le besoin (il veut ce que vous vendez), la cible (il est dans votre zone et dans votre profil), le délai (son projet est proche) et le contact (coordonnées valides, accord pour être rappelé par vous). Chaque secteur ajoute ses critères propres : statut de propriétaire, encours de crédits, âge, volume à déménager."
   - q: "Combien de questions mettre dans un formulaire de qualification ?"
     a: "Assez pour écarter les contacts que vous ne pouvez pas servir, pas plus. En pratique, trois à six questions fermées couvrent la plupart des secteurs. Chaque question en plus fait baisser le nombre de demandes ; elle doit donc écarter un cas qui vous coûte vraiment."
+  - q: "Combien coûte un lead qualifié ?"
+    a: "Le prix d'un lead qualifié dépend du secteur, du nombre de questions de qualification et de l'exclusivité. Chez Kairn, un lead qualifié et exclusif coûte par exemple 28 € HT en pompe à chaleur (25 € HT à la première commande ou dès 100 contacts), 27 € HT en isolation par l'extérieur et 35 € HT en photovoltaïque. Comparez toujours le prix au coût par chantier signé, pas au prix du contact seul."
   - q: "Un lead qualifié est-il forcément un lead exclusif ?"
     a: "Non. La qualification porte sur le contact, l'exclusivité sur le nombre d'entreprises qui le reçoivent. Un lead très qualifié vendu à cinq entreprises reste une course au premier appel. Demandez les deux informations séparément."
   - q: "Peut-on poser des questions de santé pour qualifier un lead ?"
