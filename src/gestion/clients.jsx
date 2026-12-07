@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { db, THEMES, MOTIFS, LITIGE_STATUTS, SUIVI, TVA, euro, dateFr, dateHeure, appareilHeaders } from '../espace/db.js';
 import { TagApporteur } from './apporteurs.jsx';
+import { Historique } from './crm-fiche.jsx';
 
 // Clients de Kairn Admin (Ugo, 30/10/2026 : « visualiser tous mes clients et avoir une fiche sur eux avec toutes les infos,
 // le nombre de leads achetés, le montant dépensé, les encours, les factures réglées, celles à régler »).
@@ -94,7 +95,7 @@ function LienAcces({ lien, copie, onCopie }) {
 }
 
 // Appel commun à la création et au renvoi de l'invitation.
-async function ouvrirCompte(fiche) {
+export async function ouvrirCompte(fiche) {
   const { data: sd } = await db.auth.getSession();
   const r = await fetch('/api/client-ouvrir', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sd.session?.access_token}`, ...appareilHeaders() }, body: JSON.stringify(fiche) })
     .then(async (x) => ({ status: x.status, body: await x.json().catch(() => ({})) })).catch(() => null);
@@ -168,7 +169,7 @@ export function Clients({ data, apercu }) {
 }
 
 // ─ Fiche ─
-export function FicheClient({ data, apercu }) {
+export function FicheClient({ data, crm, apercu }) {
   const { id } = useParams();
   const { clients, leads, litiges, reload } = data;
   const c = (clients || []).find((x) => x.user_id === id);
@@ -180,6 +181,7 @@ export function FicheClient({ data, apercu }) {
   const [lien, setLien] = useState('');
   const [copie, setCopie] = useState(false);
   const [onglet, setOnglet] = useState('commandes');
+  const contact = (crm?.contacts || []).find((x) => x.client_id === id);
 
   useEffect(() => {
     if (!c || apercu) return;
@@ -278,8 +280,11 @@ export function FicheClient({ data, apercu }) {
       <TagApporteur client={c} reload={reload} apercu={apercu} />
 
       <div className="ec-tabs">
-        {[['commandes', `Commandes et factures (${s.cmds.length})`], ['leads', `Contacts livrés (${mesLeads.length})`], ['litiges', `Litiges (${s.lit.length})`], ['tickets', `Messages (${extra.tickets.length})`]].map(([k, t]) => <button type="button" key={k} className={onglet === k ? 'is-on' : ''} onClick={() => setOnglet(k)}>{t}</button>)}
+        {[['commandes', `Commandes et factures (${s.cmds.length})`], ['leads', `Contacts livrés (${mesLeads.length})`], ['litiges', `Litiges (${s.lit.length})`], ['tickets', `Messages (${extra.tickets.length})`], ['echanges', 'Échanges et notes']].map(([k, t]) => <button type="button" key={k} className={onglet === k ? 'is-on' : ''} onClick={() => setOnglet(k)}>{t}</button>)}
       </div>
+
+      {/* Historique du CRM (07/12/2026) : la même trace, avant et après la première commande. */}
+      {onglet === 'echanges' && (contact ? <><Link to={`/gestion/crm/${contact.id}`} className="ec-link-btn ec-block">Ouvrir sa fiche CRM</Link><Historique contact={contact} crm={crm} /></> : <div className="ec-card ec-empty"><p>Ce client n’a pas encore de fiche CRM.</p></div>)}
 
       {onglet === 'commandes' && (s.cmds.length === 0 ? <div className="ec-card ec-empty"><p>Aucune commande.</p></div> : (
         <div className="ec-card ec-table-wrap">

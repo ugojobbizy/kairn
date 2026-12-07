@@ -18,7 +18,7 @@ const LEAD_FIELDS = 'id,created_time,ad_id,ad_name,adset_name,campaign_name,form
 const FORM_FIELDS = 'id,name,locale,status,privacy_policy_url,legal_content{id,privacy_policy{url,link_text},custom_disclaimer{title{text},body{text},checkboxes{key,text,is_required,is_checked_by_default}}}';
 
 // is_admin() exige aussi la clé d'un appareil admin connu (en-tête x-kairn-appareil), comme le reste de Kairn Admin.
-async function estAdmin(jwt, appareil) {
+export async function estAdmin(jwt, appareil) {
   if (!jwt) return false;
   const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/is_admin`, { method: 'POST', headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${jwt}`, 'Content-Type': 'application/json', ...(appareil ? { 'x-kairn-appareil': appareil } : {}) }, body: '{}' });
   return r.ok && (await r.json()) === true;
