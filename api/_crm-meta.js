@@ -1,11 +1,13 @@
 // Appelé par POST /api/livraison { crmMeta: true } (limite de 12 fonctions Vercel : pas de fonction à part).
-// Range dans le CRM de Kairn Admin les pros qui ont rempli un formulaire des pubs Kairn, et la dépense de ces pubs (07/12/2026).
+// Range dans le CRM de Kairn Admin les pros qui ont rempli un formulaire des pubs Kairn (07/12/2026).
 // Appelants : la tâche pg_cron de Supabase toutes les 5 minutes (jeton dont l'empreinte sha256 est dans reglages_serveur,
 // clé crm_cron_sha256) et le bouton « Actualiser » du CRM (session d'un admin sur un appareil connu).
 // Tous les formulaires de la page Kairn sont lus : un nouveau formulaire est pris sans réglage. Cette page ne porte que des
 // formulaires pour les pros (relevé du 07/12/2026) ; un formulaire pour particuliers est à ajouter à FORMULAIRES_EXCLUS.
-// Le compte publicitaire porte aussi d'autres campagnes : seules celles dont le nom commence par « KAIRN » comptent.
-// Jeton : META_KAIRN_TOKEN s'il existe, sinon celui des preuves (META_LEADS_TOKEN). Droits : leads_retrieval, ads_read, accès à la page.
+// Jeton : celui des preuves (META_LEADS_TOKEN), qui lit la page mais pas le compte publicitaire.
+// La dépense arrive donc du Mac d'Ugo, chaque heure, par { crmPubs: [...] } (scripts/crm-depense-mac.py, seuls les montants
+// circulent ; clé propre au Mac, empreinte dans reglages_serveur, crm_mac_sha256). Le compte porte aussi d'autres campagnes :
+// seules celles dont le nom commence par « KAIRN » comptent.
 import crypto from 'node:crypto';
 import { send } from './_calendar.js';
 import { adminFetch, serviceKey } from './_auth-admin.js';
@@ -15,7 +17,6 @@ import { telegram } from './_telegram.js';
 
 const VERSION = process.env.META_API_VERSION || 'v23.0';
 const PAGE = '525774440628968';
-const COMPTE = 'act_1302214887746328';
 const FORMULAIRES_EXCLUS = [];
 const JOUR = 86400000;
 const METIERS = [[/\bPAC\b|pompe/i, 'PAC'], [/\bITE\b|fa[cç]ade/i, 'ITE'], [/combles|\bISO\b/i, 'COMBLES'], [/solaire|\bPPV\b|photovolta/i, 'PPV'], [/toiture/i, 'TOITURE'], [/fen[eê]tre|menuiserie/i, 'MENUISERIE']];
@@ -119,34 +120,40 @@ async function contacts(token, avant) {
   return bilan;
 }
 
-async function depenses(token) {
-  const lignes = await lire(`${COMPTE}/insights`, { level: 'ad', date_preset: 'maximum', fields: 'ad_id,ad_name,campaign_id,campaign_name,spend', limit: 200 }, token);
+const empreinte = (t) => crypto.createHash('sha256').update(t).digest('hex');
+const porteur = (req) => String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+
+// Dépense cumulée de chaque pub, envoyée par le Mac. Une liste vide dit seulement « lu, rien dépensé ».
+export async function crmPubs(req, res, body) {
+  if (!serviceKey()) return send(res, 503, { error: 'SUPABASE_SERVICE_ROLE_KEY absent' });
+  const attendu = await reglage('crm_mac_sha256');
+  if (!attendu || empreinte(porteur(req)) !== attendu) return send(res, 403, { error: 'cle' });
   const maj = new Date().toISOString();
-  const rows = lignes.filter((l) => /^KAIRN\b/i.test(l.campaign_name || '')).map((l) => ({ ad_id: l.ad_id, pub: l.ad_name, campaign_id: l.campaign_id, campagne: l.campaign_name, depense: Number(l.spend) || 0, maj_le: maj }));
-  if (rows.length) await base('/rest/v1/crm_pubs?on_conflict=ad_id', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(rows) });
-  return rows.length;
+  const txt = (v) => String(v || '').slice(0, 200);
+  const rows = Array.isArray(body.crmPubs) ? body.crmPubs.map((l) => ({ ad_id: txt(l.ad_id), pub: txt(l.pub), campaign_id: txt(l.campaign_id), campagne: txt(l.campagne), depense: Number(l.depense), maj_le: maj })) : null;
+  if (!rows || rows.some((l) => !/^\d+$/.test(l.ad_id) || !/^KAIRN\b/i.test(l.campagne) || !(l.depense >= 0 && l.depense < 1e7))) return send(res, 400, { error: 'format' });
+  try {
+    if (rows.length) await base('/rest/v1/crm_pubs?on_conflict=ad_id', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(rows) });
+    await base('/rest/v1/crm_etat?on_conflict=cle', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify({ cle: 'meta', pubs_le: maj }) });
+    return send(res, 200, { ok: true, pubs: rows.length });
+  } catch (e) { console.error('[crm-pubs]', e.message); return send(res, 502, { error: 'base' }); }
 }
 
 export async function crmMeta(req, res) {
   if (!serviceKey()) return send(res, 503, { error: 'SUPABASE_SERVICE_ROLE_KEY absent' });
-  const jeton = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+  const jeton = porteur(req);
   const attendu = await reglage('crm_cron_sha256');
-  const cron = Boolean(attendu) && crypto.createHash('sha256').update(jeton).digest('hex') === attendu;
+  const cron = Boolean(attendu) && empreinte(jeton) === attendu;
   if (!cron && !(await estAdmin(jeton, String(req.headers['x-kairn-appareil'] || '')))) return send(res, 403, { error: 'admin' });
 
-  const token = process.env.META_KAIRN_TOKEN || process.env.META_LEADS_TOKEN || process.env.META_LEAD_TPKEN;
+  const token = process.env.META_LEADS_TOKEN || process.env.META_LEAD_TPKEN;
   const essai = new Date().toISOString();
   try {
-    if (!token) throw new Error('Jeton Meta absent de Vercel (META_KAIRN_TOKEN)');
+    if (!token) throw new Error('Jeton Meta absent de Vercel (META_LEADS_TOKEN)');
     const [avant] = await base('/rest/v1/crm_etat?cle=eq.meta&select=*');
     const bilan = await contacts(token, avant);
-    const champs = { ok_le: essai, essai_le: essai, erreur: null };
-    // La dépense ne bloque pas les contacts : lue une fois par heure, ou tout de suite avec le bouton.
-    if (!cron || !avant?.pubs_le || Date.now() - new Date(avant.pubs_le).getTime() > 3600000) {
-      try { bilan.pubs = await depenses(token); champs.pubs_le = essai; } catch (e) { champs.erreur = `Dépense : ${e.message}`.slice(0, 300); }
-    }
-    await etat(champs);
-    return send(res, 200, { ok: true, ...bilan, ...(champs.erreur ? { avertissement: champs.erreur } : {}) });
+    await etat({ ok_le: essai, essai_le: essai, erreur: null });
+    return send(res, 200, { ok: true, ...bilan });
   } catch (e) {
     console.error('[crm-meta]', e.message);
     await etat({ essai_le: essai, erreur: String(e.message).slice(0, 300) });

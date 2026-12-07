@@ -29,9 +29,7 @@ export function Crm({ data, crm }) {
         <button type="button" className="ec-btn" onClick={() => setNouveau((x) => !x)}>{nouveau ? 'Fermer' : 'Nouvelle fiche'}</button>
       </header>
       {error && <p className="ec-err" role="alert">{error}</p>}
-      {/* « Dépense : … » (api/_crm-meta.js) : les contacts sont bien entrés, seule la dépense manque. */}
-      {etat?.erreur && (etat.erreur.startsWith('Dépense') ? vue === 'campagnes' && <p className="cr-alerte" role="alert"><b>Dépense des pubs non lue : Meta refuse l’accès au compte publicitaire.</b> Les contacts, eux, entrent normalement. <small className="ec-block">{etat.erreur}</small></p>
-        : <p className="cr-alerte" role="alert"><b>Pubs Meta : la dernière lecture a échoué.</b> {etat.erreur}{etat.ok_le && ` Dernière réussite : ${dateHeure(etat.ok_le)}.`}</p>)}
+      {etat?.erreur && <p className="cr-alerte" role="alert"><b>Pubs Meta : la dernière lecture a échoué.</b> {etat.erreur}{etat.ok_le && ` Dernière réussite : ${dateHeure(etat.ok_le)}.`}</p>}
       {rejets.length > 0 && <div className="cr-alerte" role="alert"><b>{rejets.length} demande{rejets.length > 1 ? 's' : ''} non rangée{rejets.length > 1 ? 's' : ''}.</b><ul>{rejets.slice(0, 5).map((r) => <li key={r.id}>{dateHeure(r.le)} · {r.source_table} {r.source_id} · {r.motif}</li>)}</ul></div>}
       {nouveau && <FormulaireFiche creation api={api} onFait={async (id) => { await reload(); aller(id); }} />}
       <div className="ec-tabs">{VUES.map(([k, t]) => (
@@ -200,6 +198,8 @@ function Campagnes({ crm, data }) {
     <>
       <div className="cr-barre"><p className="ec-note">{etat?.ok_le ? `Contacts lus le ${dateHeure(etat.ok_le)}, dépense ${etat.pubs_le ? `lue le ${dateHeure(etat.pubs_le)}` : 'pas encore lue'}.` : 'Pubs pas encore lues.'}</p><button type="button" className="ec-btn-ghost" disabled={busy} onClick={actualiser}>{busy ? 'Lecture…' : 'Actualiser'}</button></div>
       {msg && <p className="ec-note" role="status"><b>{msg}</b></p>}
+      {/* La dépense vient du Mac d'Ugo, chaque heure (scripts/crm-depense-mac.py). */}
+      {etat?.pubs_le && Date.now() - new Date(etat.pubs_le).getTime() > 864e5 && <p className="cr-alerte" role="alert"><b>Dépense pas relue depuis plus d’un jour.</b> Elle se met à jour chaque heure quand votre Mac est allumé.</p>}
       <p className="ec-label">Pubs Kairn</p>
       {groupes.length === 0 ? <div className="ec-card ec-empty"><p><b>{etat?.pubs_le ? 'Aucune pub Kairn n’a encore dépensé.' : 'Rien à afficher pour l’instant.'}</b></p><p>Publiez une campagne dont le nom commence par KAIRN : ses chiffres s’affichent ici.</p></div> : (
         <div className="ec-card ec-table-wrap"><table className="ec-table">
