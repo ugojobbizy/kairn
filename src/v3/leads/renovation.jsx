@@ -6,9 +6,9 @@ import Booking from '../../v2/booking.jsx';
 import { AuditHeader } from '../../v2/trust.jsx';
 import { Reveal, FaqList } from '../../v2/blocks.jsx';
 import { prixHT, prixMin } from '../produits.js';
-import { PRETES, produitDe, MINIMUM, dateMaj } from './thematiques.js';
+import { PRETES, produitDe, MINIMUM } from './thematiques.js';
 import { Fil, CHOISIR } from './lead-page.jsx';
-import { FAQ_RENOV, PRIX_MINI, RENOV_MAJ } from './renovation-data.js';
+import { FAQ_RENOV, PRIX_MINI } from './renovation-data.js';
 import '../../v2/v2.css';
 import '../v3.css';
 import '../police.css';
@@ -42,7 +42,6 @@ export default function RenovationPage() {
                 <Link to="/commander" className="btn btn-order">Commander des leads</Link>
                 <a href="#reserver" className="btn btn-light">Réserver un appel</a>
               </div>
-              <p className="ld-maj">Prix et conditions mis à jour le <time dateTime={RENOV_MAJ}>{dateMaj(RENOV_MAJ)}</time>.</p>
             </div>
           </section>
 

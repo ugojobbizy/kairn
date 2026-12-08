@@ -8,7 +8,7 @@ import { Reveal, FaqList } from '../../v2/blocks.jsx';
 import { CONTACT_EMAIL } from '../../config.js';
 import { PhoneReveal, CallButton } from '../../lib/phone.jsx';
 import { GARANTIES, prixHT, prixMin, prixCourt, palierTexte } from '../produits.js';
-import { prixDe, produitDe, commandeHref, parSlug, MINIMUM, dateMaj } from './thematiques.js';
+import { prixDe, produitDe, commandeHref, parSlug, MINIMUM } from './thematiques.js';
 import Guide from './guide.jsx';
 import { CONTENUS } from './contenus.js';
 import { POSTS } from '../../blog/generated/index.js';
@@ -131,7 +131,6 @@ export default function LeadPage({ slug }) {
                   <a href="#reserver" className="btn btn-light">Réserver un appel</a>
                 </div>
                 <p className="ld-tel">Une question avant de commander ? Appelez Ugo : <PhoneReveal />.</p>
-                <p className="ld-maj">Prix et conditions mis à jour le <time dateTime={t.maj}>{dateMaj(t.maj)}</time>.</p>
               </div>
               <div ref={heroRef} className={`ld-hero-vis${heroPlay ? ' is-play' : ''}`} aria-hidden="true">
                 <div className="ld-hero-price">

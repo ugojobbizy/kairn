@@ -446,14 +446,11 @@ html.is-embed, html.is-embed body { background: transparent; }
 .v2 .ld-guide-dl dd, .v2 .ld-guide-p, .v2 .ld-guide-ul li { margin: 0; font-size: 16px; line-height: 1.6; color: rgba(15,23,42,.72); }
 .v2 .ld-guide-ul { margin: 0 0 36px; padding-left: 20px; list-style: disc; display: grid; gap: 10px; }
 .v2 .ld-guide-p a { color: #2F5BEA; text-decoration: underline; }
-.v2 .ld-maj { margin-top: 14px; font-size: 14px; color: rgba(15,23,42,.6); }
 .v2 .ld-prix-t { width: 100%; border-collapse: collapse; background: #fff; border-radius: 18px; overflow: hidden; font-size: 16px; }
 .v2 .ld-prix-t th, .v2 .ld-prix-t td { padding: 16px 18px; text-align: left; border-bottom: 1px solid rgba(15,23,42,.08); }
 .v2 .ld-prix-t thead th { font-size: 14px; font-weight: 600; color: rgba(15,23,42,.6); }
 .v2 .ld-prix-t tbody th { font-weight: 600; }
 .v2 .ld-prix-t a { color: #2F5BEA; text-decoration: underline; }
 @media (max-width: 760px) { .v2 .ld-guide-cols { grid-template-columns: 1fr; gap: 32px; } .v2 .ld-prix-t { font-size: 14px; } .v2 .ld-prix-t th, .v2 .ld-prix-t td { padding: 12px 8px; } }
-.v2 p.ld-maj { display: block; }
-.v2 .ld-maj time { display: inline; margin: 0; padding: 0; min-width: 0; width: auto; }
 .v2 #guide .ld-h3 { margin: 0 0 18px; }
 .v2 #guide .sec-head { margin-bottom: 36px; }

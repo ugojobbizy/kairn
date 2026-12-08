@@ -12,7 +12,9 @@ export function render(url) {
     let html = '';
     const sink = new Writable({
       write(chunk, _enc, cb) { html += chunk; cb(); },
-      final(cb) { resolve(html); cb(); },
+      // React 18.3.1 complète ses blocs de 2 048 octets par des octets nuls quand un caractère accentué tombe à cheval
+      // (vu en production le 08/12/2026 sur 5 pages leads) : on les retire, aucun texte n'est perdu.
+      final(cb) { resolve(html.replaceAll('\0', '')); cb(); },
     });
     const { pipe } = renderToPipeableStream(
       <StaticRouter location={url}><Shell /></StaticRouter>,

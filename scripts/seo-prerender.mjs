@@ -90,6 +90,7 @@ async function render(path) {
 let count = 0;
 for (const path of Object.keys(PAGES)) {
   const html = await render(path);
+  if (html.includes('\0')) throw new Error(`Octet nul dans ${path}`);
   if (path === '/') {
     writeFileSync(join(DIST, 'index.html'), html);
   } else {
