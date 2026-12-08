@@ -17,7 +17,7 @@ export const CONTENUS = {
   // ───────────────────────────── Pompe à chaleur ─────────────────────────────
   'leads-pompe-a-chaleur': {
     h1: ['Leads pompe à chaleur', 'exclusifs, chaque jour.'],
-    chapo: 'Un lead pompe à chaleur exclusif coûte 28 € HT chez Kairn, et 25 € HT à la première commande ou dès 100 contacts, transmis à un seul installateur, sans engagement, dès 10 contacts. C’est un particulier qui a demandé lui-même à être rappelé pour installer une PAC, après une publicité Meta dédiée à votre zone.',
+    chapo: 'Un lead pompe à chaleur exclusif coûte dès 25 € HT chez Kairn (à la première commande ou dès 100 contacts, 28 € HT sinon), transmis à un seul installateur, sans engagement, dès 10 contacts. C’est un particulier qui a demandé lui-même à être rappelé pour installer une PAC, après une publicité Meta dédiée à votre zone.',
     motTitre: 'pompe à chaleur',
     motCommande: 'PAC',
     pourLe: 'aux projets de pompe à chaleur',
@@ -60,9 +60,9 @@ export const CONTENUS = {
       ]],
       LEGAL_RESPONSABLE,
     ],
-    prixTexte: '28 € HT le contact, et 25 € HT à la première commande ou dès 100 contacts, payé sur bon de commande, par virement. Kairn paie la publicité : vous n’avancez aucun budget, vous payez les contacts livrés. Le prix ne dépend pas du département. Pour tester, une première commande se fait dès 10 contacts.',
+    prixTexte: 'Dès 25 € HT le contact : 25 € HT à la première commande ou dès 100 contacts, 28 € HT sinon, payé sur bon de commande, par virement. Kairn paie la publicité : vous n’avancez aucun budget, vous payez les contacts livrés. Le prix ne dépend pas du département. Pour tester, une première commande se fait dès 10 contacts.',
     faq: [
-      ['Combien coûte un lead pompe à chaleur ?', '28 € HT le contact chez Kairn, et 25 € HT à la première commande ou dès 100 contacts, payé sur bon de commande par virement. La publicité est payée par Kairn : vous ne payez que les contacts livrés, sans abonnement. Première commande dès 10 contacts.'],
+      ['Combien coûte un lead pompe à chaleur ?', 'Dès 25 € HT le contact chez Kairn : 25 € HT à la première commande ou dès 100 contacts, 28 € HT sinon, payé sur bon de commande par virement. La publicité est payée par Kairn : vous ne payez que les contacts livrés, sans abonnement. Première commande dès 10 contacts.'],
       ['Un lead PAC est-il vendu à plusieurs installateurs ?', 'Non. Chaque contact est envoyé à un seul installateur et n’est jamais revendu. La campagne qui le produit est dédiée à la pompe à chaleur et à votre zone.'],
       ['Dans quel délai faut-il rappeler un lead PAC ?', 'Le plus vite possible, idéalement dans l’heure : la personne a encore son projet en tête. La loi fixe aussi une limite : en rénovation énergétique, l’appel doit avoir lieu dans les 5 jours ouvrables qui suivent la demande (art. R223-4 du Code de la consommation). Chaque contact arrive avec la date et l’heure de sa demande et sa preuve de consentement.'],
       ['Faut-il être RGE pour acheter des leads pompe à chaleur ?', 'Les aides de l’État (MaPrimeRénov’, primes CEE) exigent une pose par une entreprise RGE QualiPAC. Sans qualification, vous pouvez rappeler les contacts, mais une partie des particuliers comptera sur ces aides : mieux vaut le savoir avant de commander.'],
@@ -279,7 +279,7 @@ export const CONTENUS = {
       "Leads isolation thermique par l’extérieur",
       "pour les façadiers."
     ],
-    "chapo": "Un lead ITE exclusif coûte 27 € HT chez Kairn (25 € HT à la première commande), envoyé à une seule entreprise d’isolation, sans engagement, dès 10 contacts. C’est un propriétaire de maison individuelle qui a demandé lui-même à être rappelé pour isoler ses murs par l’extérieur, après une publicité Meta diffusée dans votre zone.",
+    "chapo": "Un lead ITE exclusif coûte dès 25 € HT chez Kairn (première commande, puis 27 € HT), envoyé à une seule entreprise d’isolation, sans engagement, dès 10 contacts. C’est un propriétaire de maison individuelle qui a demandé lui-même à être rappelé pour isoler ses murs par l’extérieur, après une publicité Meta diffusée dans votre zone.",
     "motTitre": "ITE",
     "motCommande": "ITE",
     "pourLe": "aux projets d’isolation par l’extérieur",
@@ -423,11 +423,11 @@ export const CONTENUS = {
       ],
       LEGAL_RESPONSABLE
     ],
-    "prixTexte": "27 € HT le contact, 25 € HT à la première commande, payé sur bon de commande, par virement. Kairn paie la publicité : vous n’avancez aucun budget, vous payez les contacts livrés. Le prix est le même quel que soit le département.",
+    "prixTexte": "Dès 25 € HT le contact : 25 € HT à la première commande, puis 27 € HT, payé sur bon de commande, par virement. Kairn paie la publicité : vous n’avancez aucun budget, vous payez les contacts livrés. Le prix est le même quel que soit le département.",
     "faq": [
       [
         "Combien coûte un lead ITE ?",
-        "27 € HT le contact chez Kairn, et 25 € HT à votre première commande, payé sur bon de commande par virement. La publicité est payée par Kairn : vous ne payez que les contacts livrés, sans abonnement. Première commande dès 10 contacts."
+        "Dès 25 € HT le contact chez Kairn : 25 € HT à votre première commande, puis 27 € HT, payé sur bon de commande par virement. La publicité est payée par Kairn : vous ne payez que les contacts livrés, sans abonnement. Première commande dès 10 contacts."
       ],
       [
         "Vendez-vous des leads isolation et ITE séparément ?",
@@ -475,7 +475,7 @@ export const CONTENUS = {
       "Leads isolation des combles",
       "perdus ou aménagés."
     ],
-    "chapo": "Un lead isolation des combles chez Kairn est vendu 25 € HT (23 € HT à la première commande), à une seule entreprise d’isolation, sans engagement, dès 10 contacts. C’est un propriétaire qui a demandé lui-même à être rappelé pour isoler ses combles perdus ou ses rampants, après une publicité Meta diffusée dans votre zone, et qui a précisé l’accès et la surface.",
+    "chapo": "Un lead isolation des combles chez Kairn est vendu dès 23 € HT (première commande, puis 25 € HT), à une seule entreprise d’isolation, sans engagement, dès 10 contacts. C’est un propriétaire qui a demandé lui-même à être rappelé pour isoler ses combles perdus ou ses rampants, après une publicité Meta diffusée dans votre zone, et qui a précisé l’accès et la surface.",
     "motTitre": "isolation des combles",
     "motCommande": "combles",
     "pourLe": "aux projets d’isolation des combles",
@@ -619,11 +619,11 @@ export const CONTENUS = {
       ],
       LEGAL_RESPONSABLE
     ],
-    "prixTexte": "25 € HT le contact, 23 € HT à la première commande. Paiement sur bon de commande, par virement. Kairn paie la publicité : vous payez les contacts livrés.",
+    "prixTexte": "Dès 23 € HT le contact : 23 € HT à la première commande, puis 25 € HT. Paiement sur bon de commande, par virement. Kairn paie la publicité : vous payez les contacts livrés.",
     "faq": [
       [
         "Combien coûte un lead isolation des combles ?",
-        "25 € HT le contact, et 23 € HT à votre première commande. Kairn paie la publicité, vous ne payez que les contacts livrés, sans abonnement. Première commande dès 10 contacts."
+        "Dès 23 € HT le contact chez Kairn : 23 € HT à votre première commande, puis 25 € HT. Kairn paie la publicité, vous ne payez que les contacts livrés, sans abonnement. Première commande dès 10 contacts."
       ],
       [
         "Puis-je recevoir seulement des combles perdus, ou seulement des rampants ?",

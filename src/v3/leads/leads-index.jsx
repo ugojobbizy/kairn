@@ -5,8 +5,8 @@ import { Nav, Footer, useV2Favicon } from '../../v2/layout.jsx';
 import Booking from '../../v2/booking.jsx';
 import { AuditHeader } from '../../v2/trust.jsx';
 import { Reveal, FaqList } from '../../v2/blocks.jsx';
-import { prixHT } from '../produits.js';
-import { GROUPES, THEMATIQUES, PRETES, prixDe, MINIMUM } from './thematiques.js';
+import { prixCourt } from '../produits.js';
+import { GROUPES, THEMATIQUES, PRETES, produitDe, MINIMUM } from './thematiques.js';
 import { FAQ_HUB } from './hub-data.js';
 import { Fil } from './lead-page.jsx';
 import '../../v2/v2.css';
@@ -57,13 +57,14 @@ export default function LeadsIndex() {
                     <p className="eyebrow">{g.eyebrow}</p>
                     <h2 className="h2">{g.titre[0]} <span className="serif grad-text">{g.titre[1]}</span></h2>
                     <p>{g.intro}</p>
+                    {g.id === 'renovation' && <p className="ld-link-line"><Link to="/leads-renovation-energetique">Tous les prix des leads en rénovation énergétique</Link></p>}
                   </Reveal>
                   <div className="ld-cards">
                     {list.map((t) => {
-                      const prix = prixDe(t);
+                      const produit = produitDe(t);
                       return (
                         <Link key={t.slug} to={`/${t.slug}`} className="ld-card is-link">
-                          <span className="ld-card-prix">{prix ? `${prixHT(prix)} le contact` : 'Sur devis'}</span>
+                          <span className="ld-card-prix">{produit ? `${prixCourt(produit)} le contact` : 'Sur devis'}</span>
                           <h3>{t.label}</h3>
                           <p>{t.resume}</p>
                           {t.enfants && <p className="ld-card-sub">{t.enfants.map((s) => THEMATIQUES.find((x) => x.slug === s)).filter((x) => x.pret).map((x) => x.court).join(' · ')}</p>}

@@ -87,6 +87,7 @@ const BordeauxPage = lazyPage(() => import('./v2/bordeaux-page.jsx'));
 const BlogIndex = lazyPage(() => import('./v2/blog-index.jsx'));
 const LeadsIndex = lazyPage(() => import('./v3/leads/leads-index.jsx'));
 const LeadPage = lazyPage(() => import('./v3/leads/lead-page.jsx'));
+const RenovationPage = lazyPage(() => import('./v3/leads/renovation.jsx'));
 const CalculateurPage = lazyPage(() => import('./v3/leads/calculateur.jsx'));
 const EmbedCalculateur = lazyPage(() => import('./v3/leads/calculateur.jsx').then((m) => ({ default: m.EmbedCalculateur })));
 const PresentationPac = lazyPage(() => import('./v2/presentation-pac.jsx'));
@@ -163,6 +164,7 @@ export function Shell() {
         <Route path="/blog" element={<BlogIndex />} />
         {/* Pages « Leads {thématique} » (SEO et GEO, 09/11/2026) : une par entrée prête de thematiques.js. */}
         <Route path="/leads" element={<LeadsIndex />} />
+        <Route path="/leads-renovation-energetique" element={<RenovationPage />} />
         <Route path="/calculateur-cout-par-chantier" element={<CalculateurPage />} />
         <Route path="/embed/calculateur" element={<EmbedCalculateur />} />
         {PRETES.map((t) => <Route key={t.slug} path={`/${t.slug}`} element={<LeadPage slug={t.slug} />} />)}

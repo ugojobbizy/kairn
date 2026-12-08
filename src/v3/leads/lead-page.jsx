@@ -7,8 +7,9 @@ import { AuditHeader } from '../../v2/trust.jsx';
 import { Reveal, FaqList } from '../../v2/blocks.jsx';
 import { CONTACT_EMAIL } from '../../config.js';
 import { PhoneReveal, CallButton } from '../../lib/phone.jsx';
-import { GARANTIES, prixHT, palierTexte } from '../produits.js';
-import { prixDe, produitDe, commandeHref, parSlug, MINIMUM } from './thematiques.js';
+import { GARANTIES, prixHT, prixMin, prixCourt, palierTexte } from '../produits.js';
+import { prixDe, produitDe, commandeHref, parSlug, MINIMUM, dateMaj } from './thematiques.js';
+import Guide from './guide.jsx';
 import { CONTENUS } from './contenus.js';
 import { POSTS } from '../../blog/generated/index.js';
 import {
@@ -101,7 +102,8 @@ export default function LeadPage({ slug }) {
   const proches = (t.proches || []).map(parSlug).filter((x) => x.pret);
   const href = commandeHref(t);
   const toasts = DEPS.map((d) => `${t.court} · ${d}`);
-  const prixTxt = prix ? `${prix} €` : 'Sur devis';
+  const mini = prix ? prixMin(produitDe(t)) : null;
+  const prixTxt = prix ? `${mini} €` : 'Sur devis';
   const [heroRef, heroPlay] = usePlay();
   const [brefRef, brefPlay] = usePlay();
   const [stepsRef, stepsPlay] = usePlay();
@@ -129,12 +131,13 @@ export default function LeadPage({ slug }) {
                   <a href="#reserver" className="btn btn-light">Réserver un appel</a>
                 </div>
                 <p className="ld-tel">Une question avant de commander ? Appelez Ugo : <PhoneReveal />.</p>
+                <p className="ld-maj">Prix et conditions mis à jour le <time dateTime={t.maj}>{dateMaj(t.maj)}</time>.</p>
               </div>
               <div ref={heroRef} className={`ld-hero-vis${heroPlay ? ' is-play' : ''}`} aria-hidden="true">
                 <div className="ld-hero-price">
-                  <small>Prix du contact</small>
+                  <small>{prix && mini < prix ? 'Le contact, dès' : 'Prix du contact'}</small>
                   <b className={prix ? undefined : 'is-devis'}>{prixTxt}{prix && <em>HT</em>}</b>
-                  {palier && <span><Check />{produitDe(t).premiere ? `${produitDe(t).premiere} € la 1re commande` : palier}</span>}
+                  {palier && <span><Check />{produitDe(t).premiere ? `1re commande, puis ${prix} €` : palier}</span>}
                   <span><Check />Exclusif</span>
                   <span><Check />Sans engagement</span>
                 </div>
@@ -419,6 +422,8 @@ export default function LeadPage({ slug }) {
             </div>
           </section>
 
+          <Guide slug={slug} mot={t.motTitre} prix={prix} />
+
           {/* ── FAQ ── */}
           <section className="band has-halos" id="faq">
             <Halos />
@@ -451,9 +456,10 @@ export default function LeadPage({ slug }) {
                 <h2 className="ld-h3">Autres leads</h2>
                 <div className="ld-links">
                   {proches.map((p) => {
-                    const px = prixDe(p);
-                    return <Link key={p.slug} to={`/${p.slug}`} className="ld-link"><b>{p.label}</b><span>{px ? `${prixHT(px)} le contact` : 'Sur devis'}</span><i>→</i></Link>;
+                    const px = produitDe(p);
+                    return <Link key={p.slug} to={`/${p.slug}`} className="ld-link"><b>{p.label}</b><span>{px ? `${prixCourt(px)} le contact` : 'Sur devis'}</span><i>→</i></Link>;
                   })}
+                  {t.groupe === 'renovation' && <Link to="/leads-renovation-energetique" className="ld-link"><b>Leads rénovation énergétique</b><span>Tous les prix, métier par métier</span><i>→</i></Link>}
                   <Link to="/leads" className="ld-link is-all"><b>Toutes les thématiques</b><span>Le catalogue complet</span><i>→</i></Link>
                 </div>
               </div>

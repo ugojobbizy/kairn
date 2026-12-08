@@ -26,9 +26,9 @@ export const THEMATIQUES = [
     court: 'Pompe à chaleur',
     label: 'Leads pompe à chaleur',
     resume: 'Des propriétaires qui veulent remplacer leur chauffage par une pompe à chaleur.',
-    maj: '2026-12-04',
+    maj: '2026-12-08',
     title: 'Leads pompe à chaleur exclusifs (PAC) dès 25 € HT · Kairn',
-    description: 'Leads PAC exclusifs : des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur. dès 25 € HT le contact, à vous seul, sans engagement, test dès 10 contacts.',
+    description: 'Leads PAC exclusifs : des propriétaires qui ont demandé à être rappelés pour une pompe à chaleur. Dès 25 € HT le contact, à vous seul, sans engagement, test dès 10 contacts.',
   },
 
   // Pages à rédiger (étape 2 du plan) : métadonnées seulement, pour le maillage une fois prêtes.
@@ -41,7 +41,7 @@ export const THEMATIQUES = [
     "court": "Panneaux solaires",
     "label": "Leads panneaux solaires",
     "resume": "Des propriétaires qui veulent produire leur propre électricité avec des panneaux solaires.",
-    "maj": "2026-11-09",
+    "maj": "2026-12-08",
     "title": "Leads panneaux solaires exclusifs à 35 € HT · Kairn",
     "description": "Leads photovoltaïque exclusifs : des propriétaires qui ont demandé à être rappelés pour poser des panneaux solaires. 35 € HT le contact, sans engagement."
   },
@@ -54,7 +54,7 @@ export const THEMATIQUES = [
     "court": "Isolation par l’extérieur",
     "label": "Leads ITE",
     "resume": "Des propriétaires de maison qui veulent isoler leurs murs par l’extérieur.",
-    "maj": "2026-11-09",
+    "maj": "2026-12-08",
     "title": "Leads isolation et ITE exclusifs dès 25 € HT · Kairn",
     "description": "Leads ITE exclusifs : des propriétaires de maison qui ont demandé à être rappelés pour isoler leur façade. 27 € HT, 25 € HT à la première commande."
   },
@@ -67,7 +67,7 @@ export const THEMATIQUES = [
     "court": "Isolation des combles",
     "label": "Leads isolation des combles",
     "resume": "Des propriétaires qui veulent isoler leurs combles perdus ou aménagés.",
-    "maj": "2026-12-04",
+    "maj": "2026-12-08",
     "title": "Leads isolation des combles exclusifs dès 23 € HT · Kairn",
     "description": "Leads isolation des combles exclusifs : des propriétaires qui ont demandé à être rappelés pour isoler leurs combles. 25 € HT le contact, 23 € HT à la première commande."
   },
@@ -80,7 +80,7 @@ export const THEMATIQUES = [
     "court": "Toiture",
     "label": "Leads toiture",
     "resume": "Des propriétaires qui veulent refaire, réparer ou isoler leur toiture.",
-    "maj": "2026-12-05",
+    "maj": "2026-12-08",
     "title": "Leads toiture exclusifs pour couvreurs à 30 € HT · Kairn",
     "description": "Leads toiture exclusifs : des propriétaires qui ont demandé un couvreur pour leur couverture, charpente ou zinguerie. 30 € HT le contact, sans engagement."
   },
@@ -93,7 +93,7 @@ export const THEMATIQUES = [
     "court": "Fenêtres et menuiserie",
     "label": "Leads fenêtres et menuiserie",
     "resume": "Des propriétaires qui veulent remplacer leurs fenêtres, portes ou volets.",
-    "maj": "2026-12-05",
+    "maj": "2026-12-08",
     "title": "Leads fenêtres et menuiserie exclusifs à 25 € HT · Kairn",
     "description": "Leads menuiserie exclusifs : des propriétaires qui ont demandé à être rappelés pour changer leurs fenêtres, portes ou volets. 25 € HT, sans engagement."
   },

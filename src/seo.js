@@ -8,6 +8,8 @@ import { POSTS } from './blog/generated/index.js';
 import { BLOG_PATH, CATEGORIES, AUTHOR } from './blog/meta.js';
 import { PRETES, parSlug, prixDe, produitDe } from './v3/leads/thematiques.js';
 import { FAQ_HUB } from './v3/leads/hub-data.js';
+import { FAQ_RENOV, PRIX_MINI, RENOV_MAJ } from './v3/leads/renovation-data.js';
+import { PRODUITS, prixMin } from './v3/produits.js';
 import { FAQ_CALC } from './v3/leads/calc-data.js';
 
 export const SITE_URL = 'https://www.kairnagency.com';
@@ -76,6 +78,19 @@ export const PAGES = {
     faq: FAQ_HUB,
     service: { name: 'Vente de leads exclusifs', serviceType: 'Génération de leads' },
   },
+  '/leads-renovation-energetique': {
+    title: `Leads rénovation énergétique exclusifs dès ${PRIX_MINI} € HT · Kairn`,
+    description: `Leads exclusifs en rénovation énergétique dès ${PRIX_MINI} € HT : pompe à chaleur, isolation, solaire, fenêtres, toiture. Un contact, une entreprise. Test dès 10 contacts.`,
+    crumb: 'Rénovation énergétique',
+    crumbs: [['Leads', '/leads']],
+    faq: FAQ_RENOV,
+    service: {
+      name: 'Leads rénovation énergétique',
+      serviceType: 'Génération de leads',
+      offers: PRODUITS.map((p) => ({ '@type': 'Offer', name: `Lead exclusif ${p.nom}`, price: String(prixMin(p)), priceCurrency: 'EUR' })),
+    },
+    dateModified: RENOV_MAJ,
+  },
   '/calculateur-cout-par-chantier': {
     title: 'Calculateur du coût par chantier signé (leads) · Kairn',
     description: 'Calculateur gratuit : du prix de vos leads à votre coût par chantier signé, votre marge et le prix maximum à payer par lead. Comparez deux offres.',
@@ -97,7 +112,7 @@ export const PAGES = {
       service: {
         name: t.label,
         serviceType: 'Génération de leads',
-        ...(prix ? { offers: { '@type': 'Offer', price: String(pal ? pal.prix : prix), priceCurrency: 'EUR', priceSpecification: [
+        ...(prix ? { offers: { '@type': 'Offer', price: String(prixMin(produitDe(t))), priceCurrency: 'EUR', priceSpecification: [
           { '@type': 'UnitPriceSpecification', price: String(prix), priceCurrency: 'EUR', valueAddedTaxIncluded: false, unitText: 'contact', eligibleQuantity: { '@type': 'QuantitativeValue', minValue: 10, unitText: 'contact' } },
           ...(pal ? [{ '@type': 'UnitPriceSpecification', price: String(pal.prix), priceCurrency: 'EUR', valueAddedTaxIncluded: false, unitText: 'contact', eligibleQuantity: { '@type': 'QuantitativeValue', minValue: pal.des, unitText: 'contact' } }] : []),
         ] } } : {}),
@@ -182,6 +197,7 @@ const ORGANIZATION = {
   founder: { '@type': 'Person', '@id': `${SITE_URL}${BLOG_PATH}#auteur`, name: AUTHOR.name },
   // Toutes les thématiques du catalogue, tirées des pages leads (une seule source).
   knowsAbout: ['Génération de leads', 'Leads exclusifs', ...PRETES.map((t) => t.label), 'Meta Ads', 'Création de landing pages', 'CRM sur mesure', 'Tracking serveur'],
+  disambiguatingDescription: 'Agence de génération de leads exclusifs (kairnagency.com), sans lien avec le site kairn.agency.',
   hasMap: GOOGLE_PROFILE,
   sameAs: PROFILS,
 };
@@ -217,6 +233,7 @@ export function structuredData(path) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      ORGANIZATION, // sur chaque page d'offre : un moteur qui ne lit qu'elle sait qui vend
       {
         '@type': 'WebPage',
         '@id': `${SITE_URL}${path}#webpage`,

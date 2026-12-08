@@ -4,7 +4,7 @@ import { Icon } from './blocks.jsx';
 import { CONTACT_EMAIL, WHATSAPP_NUMBER, whatsappUrl } from '../config.js';
 import { PhoneReveal } from '../lib/phone.jsx';
 import { PRETES } from '../v3/leads/thematiques.js';
-import { PRODUITS, prixHT } from '../v3/produits.js';
+import { PRODUITS, prixCourt } from '../v3/produits.js';
 
 // Éléments communs aux pages de la V2 : logo, navigation, pied de page, bouton de réservation.
 
@@ -75,7 +75,7 @@ const SERVICES = [
 const GROUPE_ICO = { renovation: 'bolt', finance: 'chart', services: 'users' };
 const LEADS = PRETES.filter((t) => !t.parent).map((t) => {
   const p = t.produit && PRODUITS.find((x) => x.code === t.produit);
-  return { to: `/${t.slug}`, icon: GROUPE_ICO[t.groupe], t: t.label, d: p ? `${prixHT(p.prix)} le contact` : 'Sur devis' };
+  return { to: `/${t.slug}`, icon: GROUPE_ICO[t.groupe], t: t.label, d: p ? `${prixCourt(p)} le contact` : 'Sur devis' };
 });
 const LINKS = [
   { to: '/realisations', t: 'Réalisations' },

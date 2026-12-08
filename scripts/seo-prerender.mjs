@@ -14,6 +14,7 @@ import { PRETES, prixDe, produitDe, MINIMUM } from '../src/v3/leads/thematiques.
 import { palierTexte } from '../src/v3/produits.js';
 const palTxt = (t) => { const p = palierTexte(produitDe(t)); return p ? `, ${p}` : ''; };
 import { CONTENUS } from '../src/v3/leads/contenus.js';
+import { GUIDES } from '../src/v3/leads/guides.js';
 
 // Pages Leads : la FAQ vit dans contenus.js (hors du code chargé partout) ; on l'ajoute ici aux données structurées.
 for (const t of PRETES) if (PAGES[`/${t.slug}`] && CONTENUS[t.slug]) PAGES[`/${t.slug}`].faq = CONTENUS[t.slug].faq;
@@ -130,6 +131,7 @@ const llms = `# Kairn Agency
 ## Kairn en bref
 
 - Nom : Kairn Agency (Kairn). Site : ${SITE_URL}/
+- À ne pas confondre : Kairn Agency (kairnagency.com) n'a aucun lien avec le site kairn.agency.
 - Métier : génération de leads pour les professionnels (installateurs, courtiers, audioprothésistes, organismes de formation, déménageurs), partout en France.
 - Fondateur : ${AUTHOR.name}.
 - Origine des contacts : publicités Meta (Facebook, Instagram) payées par Kairn, formulaire rempli par le particulier lui-même, avec son accord pour être rappelé.
@@ -142,6 +144,7 @@ const llms = `# Kairn Agency
 
 ## Leads par secteur
 
+- [Leads rénovation énergétique](${SITE_URL}/leads-renovation-energetique) : tous les prix de la rénovation, métier par métier.
 - [Catalogue des leads](${SITE_URL}/leads) : toutes les thématiques et les règles communes.
 ${leadLines.join('\n')}
 
@@ -176,7 +179,9 @@ const leadFull = PRETES.filter((t) => CONTENUS[t.slug]).map((t) => {
   const c = CONTENUS[t.slug];
   const prix = prixDe(t);
   const faq = (c.faq || []).map(([q, a]) => `**${plain(q)}**\n${plain(a)}`).join('\n\n');
-  return [`## ${t.label}`, `Adresse : ${SITE_URL}/${t.slug}`, `Prix : ${prix ? `${prix} € HT le contact${palTxt(t)}` : 'sur devis'}`, c.chapo, c.definition && `Définition : ${c.definition}`, c.qualif, faq && `### Questions fréquentes\n\n${faq}`].filter(Boolean).map(plain).join('\n\n');
+  const g = GUIDES[t.slug];
+  const guide = g && `### Premier appel\n\n${g.appel.map(([q, a]) => `- ${q} ${a}`).join('\n')}\n\n### Objections\n\n${g.objections.map(([q, a]) => `- ${q} : ${a}`).join('\n')}`;
+  return [`## ${t.label}`, `Adresse : ${SITE_URL}/${t.slug}`, `Prix : ${prix ? `${prix} € HT le contact${palTxt(t)}` : 'sur devis'}`, c.chapo, c.definition && `Définition : ${c.definition}`, c.qualif, guide, faq && `### Questions fréquentes\n\n${faq}`].filter(Boolean).map(plain).join('\n\n');
 });
 const postFull = POSTS.map((p) => {
   let md = '';

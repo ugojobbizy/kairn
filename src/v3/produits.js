@@ -60,6 +60,9 @@ export const GARANTIES = [
 ];
 
 export const prixHT = (n) => `${n} € HT`;
+// Prix le plus bas réellement accessible (première commande ou palier) : c'est lui qu'on écrit en premier, avec ses conditions.
+export const prixMin = (p) => Math.min(p.prix, p.premiere || p.prix, p.palier ? p.palier.prix : p.prix);
+export const prixCourt = (p) => `${prixMin(p) < p.prix ? 'dès ' : ''}${prixHT(prixMin(p))}`;
 // Prix dégressif : « 25 € HT dès 100 contacts » (null si le produit n'en a pas).
 // Ou prix de première commande : « 23 € HT à la première commande ».
 export const palierTexte = (p) => {
