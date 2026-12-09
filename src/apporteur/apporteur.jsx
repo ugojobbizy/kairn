@@ -4,8 +4,9 @@ import { KairnLogo, useV2Favicon } from '../v2/layout.jsx';
 import { CONTACT_EMAIL } from '../config.js';
 import { db, THEMES, euro, dateFr } from '../espace/db.js';
 import { STATUTS_COMMISSION, CLASSE_COMMISSION } from './statuts.js';
-import { libelleForme, ibanLisible, siretValide, VERSION_CONTRAT } from './contrat.js';
+import { libelleForme, ibanLisible, VERSION_CONTRAT } from './contrat.js';
 import Onboarding from './onboarding.jsx';
+import Crm, { useCrm } from './crm.jsx';
 import { telecharger, telechargerReleve } from './telecharger.js';
 import '../v2/v2.css';
 import '../v3/v3.css';
@@ -21,7 +22,7 @@ import '../espace/espace.css';
 const MENU = [
   { to: '/apporteur', end: true, t: 'Tableau de bord', ico: <><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></> },
   { to: '/apporteur/clients', t: 'Mes clients', ico: <><path d="M3 21V7l9-4 9 4v14" /><path d="M9 21v-6h6v6" /></> },
-  { to: '/apporteur/prospects', t: 'Mes prospects', ico: <><path d="M12 5v14M5 12h14" /><circle cx="12" cy="12" r="9" /></> },
+  { to: '/apporteur/crm', t: 'Mon CRM', ico: <><rect x="3" y="4" width="5" height="16" rx="1.5" /><rect x="10" y="4" width="5" height="11" rx="1.5" /><rect x="17" y="4" width="4" height="7" rx="1.5" /></> },
   { to: '/apporteur/commissions', t: 'Mes commissions', ico: <><rect x="4" y="2" width="16" height="20" rx="2" /><path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h2M14 18h2" /></> },
   { to: '/apporteur/compte', t: 'Mon compte', ico: <><circle cx="12" cy="8" r="4" /><path d="M4 21v-1a8 8 0 0 1 16 0v1" /></> },
 ];
@@ -105,11 +106,26 @@ function TableLignes({ lignes }) {
 
 const REGLE = 'Une commission devient « À payer » quand la commande de votre client est entièrement livrée, réglée, et qu’aucun litige n’y est en cours. Un lead annulé après un litige ne compte pas ; celui qui le remplace compte.';
 
-function Home({ data, fiche }) {
+function Rappels({ apercu }) {
+  const [liste] = useCrm(apercu);
+  if (!liste) return null;
+  const actifs = liste.filter((p) => !['signe', 'perdu'].includes(p.etape));
+  const aRappeler = actifs.filter((p) => p.rappel_le && new Date(p.rappel_le) < new Date(new Date().setHours(23, 59, 59)));
+  return (
+    <Link to="/apporteur/crm" className="ec-card ap-rappels">
+      <div><b>{aRappeler.length ? `${aRappeler.length} entreprise${aRappeler.length > 1 ? 's' : ''} à rappeler aujourd’hui` : 'Aucun rappel aujourd’hui'}</b>
+        <span>{actifs.length} en cours dans votre CRM{aRappeler.length ? ` : ${aRappeler.slice(0, 3).map((p) => p.societe).join(', ')}${aRappeler.length > 3 ? '…' : ''}` : ''}</span></div>
+      <span className="ec-btn">Ouvrir mon CRM</span>
+    </Link>
+  );
+}
+
+function Home({ data, fiche, apercu }) {
   const { lignes } = data;
   return (
     <>
-      <Head title={`Bonjour${fiche?.prenom ? ` ${fiche.prenom}` : ''}`} sub="Les leads commandés par vos clients et vos commissions, à jour en temps réel." />
+      <Head title={`Bonjour${fiche?.prenom ? ` ${fiche.prenom}` : ''}`} sub="Votre CRM, les leads commandés par vos clients et vos commissions, à jour en temps réel." />
+      <Rappels apercu={apercu} />
       {lignes === null ? <div className="ec-loading" aria-busy="true" /> : (
         <>
           <Kpis lignes={lignes} />
@@ -196,69 +212,6 @@ export async function telechargerContrat(id) {
   return !(await telecharger('pdf', 'contrat-apporteur-kairn.pdf', id));
 }
 
-// ─ Mes prospects (14/11/2026) : l'apporteur déclare une entreprise avant de la présenter ; la date posée par la base fait
-// foi pour la règle « premier présenté » du contrat (art. 3). Kairn accepte (rattachement) ou refuse (déjà connue, etc.).
-const STATUTS_PROSPECT = { declare: 'Déclaré', accepte: 'Accepté', refuse: 'Non retenu' };
-const CLASSE_PROSPECT = { declare: 'is-en_attente', accepte: 'is-ouverte', refuse: 'is-refusee' };
-function Prospects({ apercu }) {
-  const vide = { societe: '', siret: '', ville: '', contact: '', telephone: '', note: '' };
-  const [liste, setListe] = useState(null);
-  const [f, setF] = useState(vide);
-  const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState('');
-  const [err, setErr] = useState('');
-  const charger = useCallback(async () => {
-    if (apercu) { setListe([{ id: '1', societe: 'Exemple Isolation', ville: 'Bordeaux', declare_le: new Date().toISOString(), statut: 'declare' }]); return; }
-    const { data } = await db.from('apporteur_prospects').select('*').order('declare_le', { ascending: false });
-    setListe(data || []);
-  }, [apercu]);
-  useEffect(() => { charger(); }, [charger]);
-  const set = (k) => (e) => setF((x) => ({ ...x, [k]: e.target.value }));
-  async function declarer(e) {
-    e.preventDefault();
-    setMsg(''); setErr('');
-    if (!f.societe.trim()) { setErr('Indiquez le nom de l’entreprise.'); return; }
-    if (f.siret.trim() && !siretValide(f.siret)) { setErr('SIRET invalide (14 chiffres) : corrigez-le ou laissez-le vide.'); return; }
-    if (apercu) { setMsg('Aperçu : rien n’est enregistré.'); return; }
-    setBusy(true);
-    const { error } = await db.rpc('apporteur_declarer_prospect', { p: f });
-    setBusy(false);
-    if (error) { setErr(/trop_de/.test(error.message) ? 'Trop de déclarations aujourd’hui : écrivez-nous.' : /siret/.test(error.message) ? 'SIRET invalide.' : 'La déclaration n’a pas abouti. Réessayez.'); return; }
-    setMsg(`${f.societe.trim()} est déclarée, datée d’aujourd’hui. Kairn vous répond ici.`);
-    setF(vide); charger();
-  }
-  return (
-    <>
-      <Head title="Mes prospects" sub="Déclarez une entreprise avant de nous la présenter : la date de déclaration fait foi si un autre apporteur la présente aussi." />
-      <form className="ec-card ec-form ec-form-grid" onSubmit={declarer}>
-        <label className="ec-field"><span>Entreprise *</span><input value={f.societe} onChange={set('societe')} maxLength={160} /></label>
-        <label className="ec-field"><span>SIRET (si vous l’avez)</span><input value={f.siret} onChange={set('siret')} inputMode="numeric" /></label>
-        <label className="ec-field"><span>Ville</span><input value={f.ville} onChange={set('ville')} /></label>
-        <label className="ec-field"><span>Votre contact chez eux</span><input value={f.contact} onChange={set('contact')} placeholder="Prénom, nom, fonction" /></label>
-        <label className="ec-field"><span>Son téléphone</span><input value={f.telephone} onChange={set('telephone')} inputMode="tel" /></label>
-        <label className="ec-field"><span>Note</span><input value={f.note} onChange={set('note')} placeholder="Activité, besoin, quand le présenter" /></label>
-        <div className="ec-field"><button type="submit" className="ec-btn" disabled={busy}>{busy ? 'Envoi…' : 'Déclarer ce prospect'}</button></div>
-        {err && <p className="ec-err">{err}</p>}{msg && <p className="ec-ok">{msg}</p>}
-      </form>
-      <p className="ec-note">Ne transmettez les coordonnées d’une personne qu’avec son accord. Une entreprise déjà cliente de Kairn, ou en discussion avec nous dans les six derniers mois, n’est pas retenue (contrat, article 3).</p>
-      {liste === null ? <div className="ec-loading" aria-busy="true" /> : liste.length > 0 && (
-        <div className="ec-card ec-table-wrap" style={{ marginTop: 16 }}>
-          <table className="ec-table">
-            <thead><tr><th>Déclaré le</th><th>Entreprise</th><th>Statut</th></tr></thead>
-            <tbody>{liste.map((p) => (
-              <tr key={p.id}>
-                <td>{dateFr(p.declare_le)}</td>
-                <td><b>{p.societe}</b>{(p.ville || p.siret) && <small className="ec-block">{[p.ville, p.siret].filter(Boolean).join(' · ')}</small>}</td>
-                <td><span className={`ec-status ${CLASSE_PROSPECT[p.statut]}`}>{STATUTS_PROSPECT[p.statut]}</span>{p.motif && <small className="ec-block">{p.motif}</small>}</td>
-              </tr>
-            ))}</tbody>
-          </table>
-        </div>
-      )}
-    </>
-  );
-}
-
 function Compte({ session, fiche, apercu }) {
   const [msg, setMsg] = useState('');
   async function pdf() {
@@ -292,7 +245,7 @@ function Compte({ session, fiche, apercu }) {
   );
 }
 
-function Shell({ session, fiche, apercu }) {
+function Shell({ session, fiche, apercu, client }) {
   const [open, setOpen] = useState(false);
   const data = useApporteurData(session, apercu);
   const nom = [fiche?.prenom, fiche?.nom].filter(Boolean).join(' ') || session.user.email;
@@ -315,6 +268,7 @@ function Shell({ session, fiche, apercu }) {
           ))}
         </nav>
         <div className="ec-side-foot">
+          {client && <Link to="/espace" className="ec-help">Vous êtes aussi client : <b>mon espace client</b></Link>}
           <a href={`mailto:${CONTACT_EMAIL}`} className="ec-help">Une question ? <b>{CONTACT_EMAIL}</b></a>
           <button type="button" className="ec-logout" onClick={() => db.auth.signOut()}>Se déconnecter</button>
         </div>
@@ -323,12 +277,13 @@ function Shell({ session, fiche, apercu }) {
         {apercu && <div className="ec-demo"><span><b>Aperçu</b> Données fictives : rien n’est lu en base.</span></div>}
         {data.error && <p className="ec-err">{data.error}</p>}
         <Routes>
-          <Route index element={<Home data={data} fiche={fiche} />} />
+          <Route index element={<Home data={data} fiche={fiche} apercu={apercu} />} />
           <Route path="clients" element={<Clients data={data} />} />
-          <Route path="prospects" element={<Prospects apercu={apercu} />} />
+          <Route path="crm" element={<Crm apercu={apercu} session={session} />} />
+          <Route path="prospects" element={<Navigate to="/apporteur/crm" replace />} />
           <Route path="commissions" element={<Commissions data={data} apercu={apercu} />} />
           <Route path="compte" element={<Compte session={session} fiche={fiche} apercu={apercu} />} />
-          <Route path="*" element={<Home data={data} fiche={fiche} />} />
+          <Route path="*" element={<Home data={data} fiche={fiche} apercu={apercu} />} />
         </Routes>
       </main>
     </div>
@@ -417,6 +372,6 @@ export default function Apporteur() {
   } else if (fiche.statut === 'actif' && fiche.contrat_version !== VERSION_CONTRAT) {
     // Nouveau modèle de contrat (14/11/2026) : l'espace se rouvre après signature de la version en vigueur.
     body = <Onboarding fiche={fiche} session={session} onSigne={() => setRelire((n) => n + 1)} resignature />;
-  } else body = <Shell session={session} fiche={fiche} />;
+  } else body = <Shell session={session} fiche={fiche} client={client} />;
   return <div className="v2 v3 ec-root">{body}</div>;
 }

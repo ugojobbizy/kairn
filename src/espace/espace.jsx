@@ -799,7 +799,7 @@ function Account({ session, client, apercu }) {
 }
 
 // ─ cadre : barre du haut, menu à gauche ─
-function Shell({ session, client, apercu, onQuitDemo }) {
+function Shell({ session, client, apercu, onQuitDemo, apporteur }) {
   const [open, setOpen] = useState(false);
   const data = useClientData(session, apercu);
   const initials = (client?.societe || session.user.email).split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
@@ -822,6 +822,7 @@ function Shell({ session, client, apercu, onQuitDemo }) {
             ))}
           </nav>
           <div className="ec-side-foot">
+            {apporteur && <Link to="/apporteur" className="ec-help">Apporteur d’affaires : <b>mon espace apporteur</b></Link>}
             {WHATSAPP_NUMBER && <a href={whatsappUrl('Bonjour Ugo, une question depuis mon espace client.')} target="_blank" rel="noopener noreferrer" className="ec-help">Une question ? <b>Nous écrire sur WhatsApp</b></a>}
             <button type="button" className="ec-logout" onClick={() => db.auth.signOut()}>Se déconnecter</button>
           </div>
@@ -975,7 +976,7 @@ export default function ClientSpace() {
         </div>
       </div>
     );
-  } else body = <Shell session={session} client={client} />;
+  } else body = <Shell session={session} client={client} apporteur={apporteur} />;
 
   return <div className="v2 v3 ec-root">{body}</div>;
 }

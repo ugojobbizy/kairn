@@ -1,5 +1,5 @@
 // POST /api/apporteur : apporteurs d'affaires (Ugo, 13/11/2026). Une seule fonction pour toutes les actions
-// (candidature, ouvrir, signer, pdf, releve, relancer ; les quatre dernières sont décrites plus bas)
+// (candidature, ouvrir, signer, pdf, releve, relancer, onboarder ; les quatre dernières sont décrites plus bas)
 // (le forfait Vercel limite le nombre de fonctions serveur) :
 //   { action: 'candidature', prenom, nom, societe?, email, telephone, siret?, message?, website }
 //     page publique /devenir-apporteur : enregistrée par la fonction SQL site_candidature_apporteur
@@ -33,6 +33,7 @@ export default async function handler(req, res) {
   if (body.action === 'pdf') return pdf(req, res, body);
   if (body.action === 'releve') return releve(req, res, body);
   if (body.action === 'relancer') return relancer(req, res);
+  if (body.action === 'onboarder') return onboarder(req, res, body);
   return send(res, 400, { error: 'bad_action' });
 }
 
@@ -115,9 +116,8 @@ async function ouvrir(req, res, body) {
     } else if (!l.ok && (l.status === 422 || /exist|registered/i.test(String(l.code)))) { l = await lienAcces(email, 'recovery'); nouveau = false; }
     if (!l.ok || !l.userId) { console.error('[apporteur-ouvrir] lien :', l.status, l.code); return send(res, 502, { error: 'compte_impossible' }); }
 
-    // Un compte déjà client garde son espace client : on ne le transforme pas en apporteur sans le dire.
-    const cl = await adminFetch(`/rest/v1/clients?select=user_id&user_id=eq.${l.userId}`);
-    if (Array.isArray(cl.body) && cl.body.length) return send(res, 409, { error: 'deja_client' });
+    // Un compte déjà client garde son espace client et voit en plus l'espace apporteur (Ugo, 09/12/2026, choix cliqué
+    // « Même compte, 2 espaces », pour Jules) : les deux espaces se lient l'un à l'autre dans leur menu.
 
     const maj = await adminFetch(`/rest/v1/apporteurs?id=eq.${fiche.id}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ user_id: l.userId, statut: 'actif', valide_le: fiche.valide_le || new Date().toISOString() }) });
     if (!maj.ok) { console.error('[apporteur-ouvrir] maj :', maj.status, JSON.stringify(maj.body).slice(0, 200)); return send(res, 502, { error: 'fiche_impossible' }); }
@@ -313,5 +313,48 @@ async function relancer(req, res) {
   } catch (err) {
     console.error('[apporteur] relancer :', err.message);
     return send(res, 502, { error: 'relance_impossible' });
+  }
+}
+
+// { action: 'onboarder', id, prenom, nom?, email, telephone, thematiques[], departements?, volume?, message? }, jeton de l'apporteur
+// (09/12/2026). L'apporteur pré-remplit la fiche d'un futur client depuis son CRM ; la fonction SQL apporteur_onboarder contrôle
+// et enregistre (avec le jeton de l'apporteur, donc ses droits) ; Ugo est alerté sur Telegram et valide dans Kairn Admin,
+// ce qui ouvre l'espace client et tague le client à l'apporteur (api/client-ouvrir.js).
+async function onboarder(req, res, body) {
+  const token = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+  if (!token) return send(res, 401, { error: 'no_token' });
+  if (!UUID.test(String(body.id || ''))) return send(res, 400, { error: 'bad_params' });
+  const p = {
+    prenom: clean(body.prenom, 100), nom: clean(body.nom, 120), email: clean(body.email, 200), telephone: clean(body.telephone, 30),
+    thematiques: Array.isArray(body.thematiques) ? body.thematiques.filter((t) => ['PAC', 'ITE', 'PPV', 'COMBLES', 'AUTRE'].includes(t)) : [],
+    departements: clean(body.departements, 200), volume: clean(body.volume, 60), message: clean(body.message, 1500),
+  };
+  const h = { apikey: SUPABASE_KEY, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' };
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/apporteur_onboarder`, { method: 'POST', headers: h, body: JSON.stringify({ p_id: body.id, p }) });
+    if (!r.ok) {
+      const t = await r.text();
+      const code = (t.match(/(non_autorise|introuvable|prospect_refuse|deja_envoye|email_invalide|telephone_invalide|prenom_obligatoire|trop_de_declarations)/) || [])[1];
+      if (!code) console.error('[apporteur-onboarder]', r.status, t.slice(0, 200));
+      return send(res, code === 'non_autorise' ? 403 : 400, { error: code || 'save_failed' });
+    }
+    // Pour l'alerte : nom de l'apporteur et de l'entreprise, lus avec le jeton de l'apporteur (ses droits).
+    const [ap, pr] = await Promise.all([
+      fetch(`${SUPABASE_URL}/rest/v1/apporteurs?select=prenom,nom`, { headers: h }).then((x) => x.json()).catch(() => []),
+      fetch(`${SUPABASE_URL}/rest/v1/apporteur_prospects?select=societe,ville&id=eq.${body.id}`, { headers: h }).then((x) => x.json()).catch(() => []),
+    ]);
+    try {
+      await telegram([
+        '🚀 Onboarding client proposé par un apporteur',
+        `${[ap?.[0]?.prenom, ap?.[0]?.nom].filter(Boolean).join(' ') || 'Apporteur'} → ${pr?.[0]?.societe || 'entreprise'}${pr?.[0]?.ville ? ` (${pr[0].ville})` : ''}`,
+        `${p.prenom}${p.nom ? ` ${p.nom}` : ''} · ${p.telephone} · ${p.email}`,
+        p.thematiques.length ? `Métiers : ${p.thematiques.join(', ')}${p.departements ? ` · ${p.departements}` : ''}` : null,
+        'À valider : kairnagency.com/gestion/apporteurs',
+      ].filter(Boolean).join('\n'));
+    } catch (err) { console.error('[apporteur-onboarder] telegram :', err.message); }
+    return send(res, 200, { ok: true });
+  } catch (err) {
+    console.error('[apporteur-onboarder]', err.message);
+    return send(res, 502, { error: 'save_failed' });
   }
 }

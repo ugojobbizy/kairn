@@ -50,3 +50,70 @@
 .v2 .ap-facturer { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; flex-wrap: wrap; }
 .v2 .ap-facturer b { display: block; font-size: 16px; }
 .v2 .ap-facturer span { font-size: 13.5px; color: var(--muted); }
+
+/* Mon CRM (09/12/2026) : tableau par étapes, fiche latérale, import, onboarding. */
+.v2 .ap-rappels { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; text-decoration: none; color: inherit; flex-wrap: wrap; }
+.v2 .ap-rappels b { display: block; font-size: 16px; }
+.v2 .ap-rappels span:not(.ec-btn) { font-size: 13.5px; color: var(--muted); }
+.v2 .ap-crm-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.v2 .ap-crm-ajout { margin-bottom: 16px; }
+.v2 .ap-crm-inline { display: flex; gap: 8px; }
+.v2 .ap-crm-inline input { flex: 1; }
+.v2 .ap-crm-res { list-style: none; padding: 0; margin: 8px 0 14px; display: grid; gap: 6px; }
+.v2 .ap-crm-res button { width: 100%; text-align: left; background: #F7F9FC; border: 1px solid #E1E6F0; border-radius: 10px; padding: 10px 12px; cursor: pointer; font: inherit; }
+.v2 .ap-crm-res button:hover { border-color: var(--violet, #2F5BEA); }
+.v2 .ap-crm-res small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.v2 .ap-crm-large { grid-column: 1 / -1; }
+.v2 .ap-crm-barre { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 20px 0 14px; }
+.v2 .ap-crm-barre input[type="search"] { flex: 1 1 280px; min-width: 0; height: 40px; border: 1px solid #DDE2EC; border-radius: 10px; padding: 0 12px; font: inherit; background: #fff; }
+.v2 .ap-crm-barre .ec-tabs { margin: 0; }
+.v2 .ap-crm-board { display: grid; grid-template-columns: repeat(6, minmax(210px, 1fr)); gap: 12px; overflow-x: auto; padding-bottom: 8px; align-items: start; }
+.v2 .ap-crm-col { background: #F3F5FA; border-radius: 14px; padding: 10px; min-height: 160px; }
+.v2 .ap-crm-col h3 { display: flex; justify-content: space-between; align-items: center; margin: 2px 4px 10px; font-size: 13px; font-weight: 600; color: var(--ink-2, #334155); }
+.v2 .ap-crm-col h3 span { font: 600 11.5px var(--mono, monospace); background: #fff; border-radius: 999px; padding: 2px 8px; color: var(--muted); }
+.v2 .ap-crm-col-signe h3 { color: #15803D; }
+.v2 .ap-crm-col-perdu { opacity: .8; }
+.v2 .ap-crm-cartes { display: grid; gap: 8px; max-height: 68vh; overflow-y: auto; }
+.v2 .ap-crm-carte { text-align: left; background: #fff; border: 1px solid #E3E7EF; border-radius: 10px; padding: 10px 11px; cursor: grab; font: inherit; display: grid; gap: 2px; color: inherit; }
+.v2 .ap-crm-carte:hover, .v2 .ap-crm-carte.is-on { border-color: var(--violet, #2F5BEA); box-shadow: 0 6px 16px -10px rgba(47, 91, 234, .5); }
+.v2 .ap-crm-carte b { font-size: 14px; font-weight: 600; }
+.v2 .ap-crm-carte small { color: var(--muted); font-size: 12.5px; }
+.v2 .ap-crm-pied { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+.v2 .ap-crm-pastille { border-radius: 999px; padding: 1px 7px; background: #EEF1F7; }
+.v2 .ap-crm-pastille.is-ouverte { background: #DCFCE7; color: #15803D; }
+.v2 .ap-crm-pastille.is-en_attente { background: #FEF3C7; color: #92400E; }
+.v2 .ap-crm-pastille.is-refusee { background: #FEE2E2; color: #B91C1C; }
+.v2 .ap-crm-retard { color: #B91C1C; font-weight: 600; }
+.v2 .ap-crm-jour { color: #B45309; font-weight: 600; }
+.v2 .ap-crm-fiche { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100vw); background: #fff; border-left: 1px solid #E1E6F0; box-shadow: -20px 0 50px -30px rgba(11, 9, 24, .35); padding: 22px 22px 40px; overflow-y: auto; z-index: 60; }
+.v2 .ap-crm-fiche-tete { display: flex; justify-content: space-between; gap: 12px; }
+.v2 .ap-crm-fiche-tete h2 { margin: 0; font-size: 20px; letter-spacing: -.3px; }
+.v2 .ap-crm-fiche-tete small { color: var(--muted); }
+.v2 .ap-crm-x { border: 0; background: #F1F4F9; width: 34px; height: 34px; border-radius: 50%; font-size: 20px; cursor: pointer; flex: none; }
+.v2 .ap-crm-badges { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 6px; }
+.v2 .ap-crm-gestes { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 4px; }
+.v2 .ap-crm-gestes .ec-btn, .v2 .ap-crm-gestes .ec-btn-ghost { text-decoration: none; }
+.v2 .ap-crm-onb { background: #15803D; }
+.v2 .ap-crm-titre { margin: 20px 0 8px; font: 600 11.5px var(--mono, monospace); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.v2 .ap-crm-etapes { display: flex; flex-wrap: wrap; gap: 6px; }
+.v2 .ap-crm-etapes button, .v2 .ap-crm-raccourcis button { border: 1px solid #DDE2EC; background: #fff; border-radius: 999px; padding: 6px 11px; font: inherit; font-size: 13px; cursor: pointer; }
+.v2 .ap-crm-etapes button.is-on { background: var(--violet, #2F5BEA); border-color: var(--violet, #2F5BEA); color: #fff; }
+.v2 .ap-crm-rappel input { height: 40px; border: 1px solid #DDE2EC; border-radius: 10px; padding: 0 10px; font: inherit; width: 100%; }
+.v2 .ap-crm-raccourcis { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.v2 .ap-crm-champs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.v2 .ap-crm-note { display: grid; gap: 8px; }
+.v2 .ap-crm-note textarea, .v2 .ap-crm-modal textarea { width: 100%; border: 1px solid #DDE2EC; border-radius: 10px; padding: 10px; font: inherit; resize: vertical; }
+.v2 .ap-crm-note button { justify-self: start; }
+.v2 .ap-crm-n { background: #F7F9FC; border-radius: 10px; padding: 9px 11px; margin: 8px 0 0; font-size: 14px; white-space: pre-wrap; }
+.v2 .ap-crm-n small { display: block; color: var(--muted); font-size: 11.5px; margin-bottom: 2px; }
+.v2 .ap-crm-modal { position: fixed; inset: 0; background: rgba(11, 9, 24, .45); display: grid; place-items: center; padding: 16px; z-index: 80; overflow-y: auto; }
+.v2 .ap-crm-modal > form { width: min(680px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; }
+.v2 .ap-crm-metiers { border: 0; padding: 0; margin: 12px 0; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.v2 .ap-crm-metiers legend { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.v2 .ap-crm-metiers label { display: flex; gap: 6px; align-items: center; font-size: 14px; }
+@media (max-width: 760px) {
+  .v2 .ap-crm-board { grid-template-columns: repeat(6, 78vw); scroll-snap-type: x mandatory; }
+  .v2 .ap-crm-col { scroll-snap-align: start; }
+  .v2 .ap-crm-champs { grid-template-columns: 1fr; }
+  .v2 .ap-crm-fiche { padding: 18px 16px 40px; }
+}

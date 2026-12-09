@@ -28,7 +28,10 @@ function apercuApporteurs() {
       { commande_id: '1', apporteur_id: id, client_id: 'c1', societe: 'ED Habitat', bdc_numero: 'BDC-2026-00012', approuve_le: j(5), leads: 50, taux: 60, montant: 3000, statut: 'en_cours', raison: 'En attente du règlement du client' },
       { commande_id: '2', apporteur_id: id, client_id: 'c1', societe: 'ED Habitat', bdc_numero: 'BDC-2026-00009', approuve_le: j(20), leads: 50, taux: 60, montant: 3000, statut: 'versee', verse_le: j(10) },
     ],
-    prospects: [{ id: 'p1', apporteur_id: id, societe: 'Exemple Isolation', ville: 'Bordeaux', contact: 'Paul D., gérant', telephone: '06 00 00 00 00', note: 'Fait de l’ITE, 3 équipes', declare_le: j(1), statut: 'declare' }],
+    prospects: [
+      { id: 'p1', apporteur_id: id, societe: 'Exemple Isolation', ville: 'Bordeaux', contact: 'Paul D., gérant', telephone: '06 00 00 00 00', note: 'Fait de l’ITE, 3 équipes', declare_le: j(1), statut: 'declare' },
+      { id: 'p2', apporteur_id: id, societe: 'Atlantique Combles', siret: '55203253400703', ville: 'Pessac', departement: '33', declare_le: j(0), statut: 'declare', onb_statut: 'a_valider', onb_le: j(0), onb: { prenom: 'Sophie', nom: 'Durand', email: 'sophie@exemple.fr', telephone: '0600000003', thematiques: ['COMBLES', 'ITE'], departements: '33, 40', volume: '20 à 50 par mois', message: 'Équipe de 6, achète déjà des leads ailleurs.' } },
+    ],
   };
 }
 
@@ -39,7 +42,8 @@ export function useApporteurs(apercu) {
     const [a, l, p] = await Promise.all([
       db.from('apporteurs').select('*').order('created_at', { ascending: false }),
       db.rpc('admin_commissions'),
-      db.from('apporteur_prospects').select('*').order('declare_le', { ascending: true }),
+      // Les « pistes » du CRM de l'apporteur (non déclarées) ne concernent pas Kairn (09/12/2026).
+      db.from('apporteur_prospects').select('*').neq('statut', 'piste').order('declare_le', { ascending: true }),
     ]);
     setD({ apporteurs: a.data || [], lignes: l.data || [], prospects: p.data || [], error: a.error || l.error || p.error ? 'Apporteurs illisibles (migration non appliquée ?).' : '' });
   }, [apercu]);
@@ -93,6 +97,60 @@ async function appelAdmin(action, extra = {}) {
 }
 
 // Prospects déclarés par les apporteurs : accepter (le client se rattache ensuite depuis sa fiche) ou refuser avec un motif.
+// Onboardings proposés par un apporteur depuis son CRM (09/12/2026) : Valider ouvre l'espace client (api/client-ouvrir.js),
+// tague le client à l'apporteur (date de début : aujourd'hui) et envoie l'accès au client. Commission par lead : facultative ici,
+// à poser plus tard sur la fiche client (Ugo, 09/12 : « a voir plus tard ») ; sans elle, aucune commission ne se calcule.
+const LIB_METIER = { PAC: 'Pompe à chaleur', ITE: 'Isolation extérieure', COMBLES: 'Combles', PPV: 'Photovoltaïque', AUTRE: 'Autre' };
+function OnboardingsAValider({ prospects, apporteurs, reload, setMsg, setErr, apercu }) {
+  const [commission, setCommission] = useState({});
+  const [busy, setBusy] = useState('');
+  const [lien, setLien] = useState('');
+  if (!prospects.length) return null;
+  async function valider(p) {
+    setMsg(''); setErr(''); setLien('');
+    const c = commission[p.id];
+    if (c && !(Number(c.replace(',', '.')) >= 0)) { setErr('Commission invalide.'); return; }
+    if (apercu || !window.confirm(`Ouvrir l’espace client de ${p.societe} ? ${p.onb.prenom} reçoit son accès à ${p.onb.email}, et le client est rattaché à ${nomAp(apporteurs.find((a) => a.id === p.apporteur_id))}${c ? ` à ${c} € HT par lead` : ' (commission à poser plus tard sur la fiche client)'}.`)) return;
+    setBusy(p.id);
+    const { data: sd } = await db.auth.getSession();
+    const r = await fetch('/api/client-ouvrir', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sd.session?.access_token}`, ...appareilHeaders() }, body: JSON.stringify({ email: p.onb.email, societe: p.societe, prenom: p.onb.prenom, telephone: p.onb.telephone, siret: p.siret, prospect_id: p.id, commission_ht: c ? Number(c.replace(',', '.')) : null }) }).catch(() => null);
+    const j = r ? await r.json().catch(() => ({})) : {};
+    setBusy('');
+    if (!r || !r.ok) { setErr(j.error === 'deja_client' ? `${p.onb.email} a déjà un espace client : rattachez-le à l’apporteur depuis sa fiche client, puis refusez cet onboarding avec ce motif.` : `Ouverture impossible (${j.error || 'réseau'}).`); return; }
+    setMsg(`Espace client de ${p.societe} ouvert, rattaché à l’apporteur. ${j.email_envoye ? `Accès envoyé à ${p.onb.email}.` : 'L’e-mail n’est pas parti : envoyez le lien ci-dessous.'}`);
+    setLien(j.lien); reload();
+  }
+  async function refuser(p) {
+    setMsg(''); setErr('');
+    const motif = window.prompt(`Refuser l’onboarding de ${p.societe} ? Motif visible par l’apporteur :`, 'Zone ou métier non couverts pour le moment');
+    if (motif === null || apercu) return;
+    const { error } = await db.from('apporteur_prospects').update({ onb_statut: 'refuse', onb_motif: motif.trim() || null, maj_le: new Date().toISOString() }).eq('id', p.id);
+    if (error) setErr(errMsg(error)); else { setMsg(`Onboarding de ${p.societe} refusé.`); reload(); }
+  }
+  return (
+    <>
+      <h2 style={{ margin: '26px 0 12px', fontSize: 18, fontWeight: 600 }}>Onboardings à valider</h2>
+      {lien && <div className="ec-card"><Lien lien={lien} /></div>}
+      <div className="ec-card ec-table-wrap">
+        <table className="ec-table">
+          <thead><tr><th>Reçu le</th><th>Apporteur</th><th>Entreprise</th><th>Dirigeant</th><th>Besoin</th><th>Commission € HT / lead</th><th /></tr></thead>
+          <tbody>{prospects.map((p) => (
+            <tr key={p.id}>
+              <td>{dateHeure(p.onb_le)}</td>
+              <td>{nomAp(apporteurs.find((a) => a.id === p.apporteur_id))}</td>
+              <td className="ec-wrap"><b>{p.societe}</b><small className="ec-block">{[p.ville, p.siret].filter(Boolean).join(' · ') || 'SIRET non donné'}</small></td>
+              <td>{[p.onb.prenom, p.onb.nom].filter(Boolean).join(' ')}<small className="ec-block"><a href={`tel:${p.onb.telephone}`}>{p.onb.telephone}</a></small><small className="ec-block">{p.onb.email}</small></td>
+              <td className="ec-wrap">{(p.onb.thematiques || []).map((t) => LIB_METIER[t] || t).join(', ') || '·'}<small className="ec-block">{[p.onb.departements, p.onb.volume].filter(Boolean).join(' · ')}</small>{p.onb.message && <small className="ec-block">« {p.onb.message} »</small>}</td>
+              <td><input className="ec-input" style={{ width: 90 }} inputMode="decimal" placeholder="plus tard" value={commission[p.id] || ''} onChange={(e) => setCommission((x) => ({ ...x, [p.id]: e.target.value }))} /></td>
+              <td style={{ whiteSpace: 'nowrap' }}><button type="button" className="ec-btn" disabled={busy === p.id} onClick={() => valider(p)}>{busy === p.id ? 'Ouverture…' : 'Valider et ouvrir'}</button> <button type="button" className="ec-btn-ghost" onClick={() => refuser(p)}>Refuser</button></td>
+            </tr>
+          ))}</tbody>
+        </table>
+      </div>
+    </>
+  );
+}
+
 function ProspectsATraiter({ prospects, apporteurs, reload, setMsg, setErr }) {
   if (!prospects.length) return null;
   const parSiret = (p) => prospects.filter((q) => q.id !== p.id && ((p.siret && q.siret === p.siret) || q.societe.trim().toLowerCase() === p.societe.trim().toLowerCase()));
@@ -265,7 +323,8 @@ export function Apporteurs({ data, apercu }) {
         <div className="ec-kpi"><b>Candidatures</b><span>À valider ou refuser</span><strong>{candidatures.length}</strong></div>
       </div>
       {a.apporteurs && <ATraiter apporteurs={a.apporteurs} lignes={a.lignes || []} reload={a.reload} setMsg={setMsg} setErr={setErr} />}
-      {a.prospects && <ProspectsATraiter prospects={a.prospects.filter((p) => p.statut === 'declare')} apporteurs={a.apporteurs || []} reload={a.reload} setMsg={setMsg} setErr={setErr} />}
+      {a.prospects && <OnboardingsAValider prospects={a.prospects.filter((p) => p.onb_statut === 'a_valider' && p.onb)} apporteurs={a.apporteurs || []} reload={a.reload} setMsg={setMsg} setErr={setErr} apercu={apercu} />}
+      {a.prospects && <ProspectsATraiter prospects={a.prospects.filter((p) => p.statut === 'declare' && p.onb_statut !== 'a_valider')} apporteurs={a.apporteurs || []} reload={a.reload} setMsg={setMsg} setErr={setErr} />}
 
       {candidatures.length > 0 && (
         <>
