@@ -366,6 +366,10 @@ export default function Apporteur() {
         <button type="button" className="ec-btn" onClick={() => db.auth.signOut()}>Se déconnecter</button>
       </div></div>
     );
+  } else if (fiche.statut === 'actif' && fiche.acces_sans_contrat && !fiche.contrat_signe_le) {
+    // Accès ouvert avant signature, sur décision d'Ugo (09/12/2026 : « tout ça on s'en fout pour l'instant [...] envoie moi l'accès »).
+    // Colonne apporteurs.acces_sans_contrat, posée en base à la main ; l'onboarding et le contrat reviennent quand on la remet à false.
+    body = <Shell session={session} fiche={fiche} client={client} />;
   } else if (fiche.statut === 'actif' && !fiche.contrat_signe_le) {
     // Première connexion : onboarding et contrat avant l'accès à l'espace (Ugo, 13/11/2026).
     body = <Onboarding fiche={fiche} session={session} onSigne={() => setRelire((n) => n + 1)} />;

@@ -194,3 +194,13 @@ grant execute on function public.apporteur_onboarder(uuid, jsonb) to authenticat
 -- alter table public.apporteur_prospects drop constraint apporteur_prospects_statut_check;
 -- alter table public.apporteur_prospects add constraint apporteur_prospects_statut_check check (statut in ('declare', 'accepte', 'refuse'));
 -- alter table public.apporteur_prospects alter column declare_le set not null;
+
+-- ─ Ajout du 09/12/2026 (appliqué) : accès avant signature du contrat ─
+-- Ugo, 09/12 : « tout ça on s'en fout pour l'instant là, envoie moi l'accès » (identité de Kairn pas encore saisie, Kbis non reçu).
+alter table public.apporteurs add column if not exists acces_sans_contrat boolean not null default false;
+create or replace function public.apporteur_courant() returns uuid
+language sql stable security definer set search_path = '' as $$
+  select id from public.apporteurs where user_id = auth.uid() and statut = 'actif' and (contrat_signe_le is not null or acces_sans_contrat);
+$$;
+-- update public.apporteurs set acces_sans_contrat = true where email = '<apporteur>';
+-- Retour arrière : recréer apporteur_courant sans « or acces_sans_contrat », puis alter table public.apporteurs drop column acces_sans_contrat;
