@@ -179,7 +179,7 @@ const BRAND_NAME = 'Kairn';
 const ANCIEN_NOM = 'Kairn Agency';
 const GOOGLE_PROFILE = 'https://maps.google.com/?cid=17839410346044495568';
 // Profils de la marque (donnés par Ugo, 09/11/2026), reliés pour que Google et les IA reconnaissent une seule entité.
-const PROFILS = [GOOGLE_PROFILE, 'https://www.linkedin.com/company/kairn-agence/', 'https://www.instagram.com/kairnagency/'];
+const PROFILS = [GOOGLE_PROFILE, 'https://www.linkedin.com/company/kairn-agence/', 'https://www.instagram.com/kairnagency/', 'https://www.pagesjaunes.fr/pros/65621543'];
 
 const ORGANIZATION = {
   '@type': 'ProfessionalService',
