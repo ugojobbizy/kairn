@@ -101,14 +101,14 @@ export function MentionsLegales() {
   return (
     <LegalLayout title="Mentions légales" lastUpdate="10 décembre 2026">
       <p>
-        Le site <strong>kairnagency.com</strong> est édité par la société KAIRN MEDIA, qui exerce sous le nom commercial Kairn Agency.
+        Le site <strong>kairnagency.com</strong> est édité par la société KAIRN MEDIA, qui exerce sous le nom Kairn.
         Les informations ci-dessous sont données en application de l'article 6 de la loi n°&nbsp;2004-575 du 21&nbsp;juin 2004 pour la confiance dans l'économie numérique (LCEN).
       </p>
 
       <h2>Éditeur du site</h2>
       <ul>
         <li><strong>Dénomination sociale&nbsp;:</strong> KAIRN MEDIA</li>
-        <li><strong>Nom commercial&nbsp;:</strong> Kairn Agency</li>
+        <li><strong>Nom d'usage&nbsp;:</strong> Kairn</li>
         <li><strong>Forme juridique&nbsp;:</strong> société par actions simplifiée à associé unique (SASU)</li>
         <li><strong>Capital social&nbsp;:</strong> 1&nbsp;000&nbsp;€</li>
         <li><strong>Siège social&nbsp;:</strong> 16 Place des Quinconces, 33000 Bordeaux, France</li>
@@ -190,7 +190,7 @@ export function Confidentialite() {
 
       <h2>Responsable du traitement</h2>
       <p>
-        <strong>KAIRN MEDIA</strong> (nom commercial Kairn Agency), SASU au capital de 1&nbsp;000&nbsp;€, RCS Bordeaux 133&nbsp;955&nbsp;286, siège 16 Place des Quinconces, 33000 Bordeaux, dont les coordonnées complètes figurent dans les{' '}
+        <strong>KAIRN MEDIA</strong> (Kairn), SASU au capital de 1&nbsp;000&nbsp;€, RCS Bordeaux 133&nbsp;955&nbsp;286, siège 16 Place des Quinconces, 33000 Bordeaux, dont les coordonnées complètes figurent dans les{' '}
         <Link to="/mentions-legales">mentions légales</Link>. Pour toute demande relative à vos données personnelles&nbsp;:{' '}
         <a href={`mailto:${CONTACT_EMAIL}?subject=Donn%C3%A9es%20personnelles`}>{CONTACT_EMAIL}</a>.
       </p>
@@ -304,7 +304,7 @@ export function CGV() {
   return (
     <LegalLayout title="Conditions générales de vente" lastUpdate="10 décembre 2026">
       <p>
-        Les présentes Conditions Générales de Vente (ci-après «&nbsp;CGV&nbsp;») régissent toute prestation fournie par <strong>KAIRN MEDIA</strong>, SASU au capital de 1&nbsp;000&nbsp;€, RCS Bordeaux 133&nbsp;955&nbsp;286, siège 16 Place des Quinconces, 33000 Bordeaux, sous le nom commercial Kairn Agency{' '}
+        Les présentes Conditions Générales de Vente (ci-après «&nbsp;CGV&nbsp;») régissent toute prestation fournie par <strong>KAIRN MEDIA</strong>, SASU au capital de 1&nbsp;000&nbsp;€, RCS Bordeaux 133&nbsp;955&nbsp;286, siège 16 Place des Quinconces, 33000 Bordeaux, sous le nom Kairn{' '}
         (ci-après «&nbsp;le Prestataire&nbsp;») à un client professionnel (ci-après «&nbsp;le Client&nbsp;») dans le cadre de l'offre tout-en-un{' '}
         <em>création de landing page + lancement et gestion mensuelle des campagnes Meta&nbsp;Ads</em>.
       </p>

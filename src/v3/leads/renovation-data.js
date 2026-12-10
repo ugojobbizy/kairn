@@ -16,5 +16,5 @@ export const FAQ_RENOV = [
   ['Quel volume faut-il commander pour tester ?', 'La première commande se fait dès 10 contacts. Pour juger un taux de signature, un lot plus grand est plus fiable : sur 10 contacts, le hasard pèse lourd.'],
   ['A-t-on le droit de rappeler ces particuliers ?', 'Oui, s’ils ont fait eux-mêmes la demande, si vous pouvez la prouver, si vous appelez dans les 5 jours ouvrables et si l’appel ne porte que sur leur projet (art. R223-4 du Code de la consommation). Chaque contact Kairn arrive avec sa preuve de consentement.'],
   ['Les contacts sont-ils revendus à d’autres entreprises ?', 'Non. Chaque contact est envoyé à un seul professionnel et n’est jamais revendu.'],
-  ['Qui est Kairn ?', 'Kairn (Kairn Agency, kairnagency.com) est une agence française de génération de leads basée à Bordeaux, qui travaille partout en France. Kairn n’a aucun lien avec le site kairn.agency.'],
+  ['Qui est Kairn ?', 'Kairn (kairnagency.com) est une agence française de génération de leads basée à Bordeaux, qui travaille partout en France. Kairn n’a aucun lien avec le site kairn.agency.'],
 ];

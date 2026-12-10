@@ -66,7 +66,7 @@ export const PAGES = {
       areaServed: [{ '@type': 'City', name: 'Bordeaux' }, { '@type': 'Country', name: 'France' }],
     },
   },
-  '/mentions-legales': { title: 'Mentions légales · Kairn', description: 'Mentions légales du site kairnagency.com, édité par KAIRN MEDIA (Kairn Agency), SASU, RCS Bordeaux 133 955 286.' },
+  '/mentions-legales': { title: 'Mentions légales · Kairn', description: 'Mentions légales du site kairnagency.com, édité par KAIRN MEDIA (Kairn), SASU, RCS Bordeaux 133 955 286.' },
   '/confidentialite': { title: 'Politique de confidentialité · Kairn', description: 'Comment Kairn collecte, utilise et protège vos données personnelles sur kairnagency.com.' },
   '/cgv': { title: 'Conditions générales de vente · Kairn', description: 'Conditions générales de vente des prestations de Kairn : création web, campagnes publicitaires et CRM sur mesure.' },
 
@@ -173,9 +173,10 @@ export function pageFor(pathname) {
 }
 
 // ─ Données structurées (schema.org) ─
-// Nom de la fiche Google et du domaine : « Kairn Agency » (choix d'Ugo, 20/10), alors que le site affiche « Kairn ».
-// Il ne figure que dans ces données invisibles, pour que Google relie le site, la fiche et les recherches « Kairn Agency ».
-const BRAND_NAME = 'Kairn Agency';
+// Nom public : « Kairn » seul (Ugo, 10/12/2026 : « je vais garder uniquement KAIRN comme nom »).
+// « Kairn Agency » reste en alternateName (données invisibles) : ancien nom de la fiche Google, et le domaine kairnagency.com.
+const BRAND_NAME = 'Kairn';
+const ANCIEN_NOM = 'Kairn Agency';
 const GOOGLE_PROFILE = 'https://maps.google.com/?cid=17839410346044495568';
 // Profils de la marque (donnés par Ugo, 09/11/2026), reliés pour que Google et les IA reconnaissent une seule entité.
 const PROFILS = [GOOGLE_PROFILE, 'https://www.linkedin.com/company/kairn-agence/', 'https://www.instagram.com/kairnagency/'];
@@ -184,7 +185,7 @@ const ORGANIZATION = {
   '@type': 'ProfessionalService',
   '@id': `${SITE_URL}/#organization`,
   name: BRAND_NAME,
-  alternateName: SITE_NAME,
+  alternateName: ANCIEN_NOM,
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/logo-512.png`,
   image: OG_IMAGE,
@@ -214,7 +215,7 @@ const WEBSITE = {
   '@id': `${SITE_URL}/#website`,
   url: `${SITE_URL}/`,
   name: BRAND_NAME,
-  alternateName: SITE_NAME,
+  alternateName: ANCIEN_NOM,
   inLanguage: 'fr-FR',
   publisher: { '@id': `${SITE_URL}/#organization` },
 };
