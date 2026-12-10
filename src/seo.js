@@ -66,7 +66,7 @@ export const PAGES = {
       areaServed: [{ '@type': 'City', name: 'Bordeaux' }, { '@type': 'Country', name: 'France' }],
     },
   },
-  '/mentions-legales': { title: 'Mentions légales · Kairn', description: 'Mentions légales du site kairnagency.com, édité par Kairn.' },
+  '/mentions-legales': { title: 'Mentions légales · Kairn', description: 'Mentions légales du site kairnagency.com, édité par KAIRN MEDIA (Kairn Agency), SASU, RCS Bordeaux 133 955 286.' },
   '/confidentialite': { title: 'Politique de confidentialité · Kairn', description: 'Comment Kairn collecte, utilise et protège vos données personnelles sur kairnagency.com.' },
   '/cgv': { title: 'Conditions générales de vente · Kairn', description: 'Conditions générales de vente des prestations de Kairn : création web, campagnes publicitaires et CRM sur mesure.' },
 
@@ -190,7 +190,14 @@ const ORGANIZATION = {
   image: OG_IMAGE,
   email: 'contact@kairnagency.com',
   telephone: '+33781274179',
-  address: { '@type': 'PostalAddress', addressLocality: 'Bordeaux', addressRegion: 'Nouvelle-Aquitaine', addressCountry: 'FR' },
+  // Identité légale lue sur l'extrait Kbis du 10/12/2026 (RCS Bordeaux). Adresse = siège social.
+  legalName: 'KAIRN MEDIA',
+  foundingDate: '2026-12-08',
+  identifier: [
+    { '@type': 'PropertyValue', propertyID: 'SIREN', value: '133955286' },
+    { '@type': 'PropertyValue', propertyID: 'EUID', value: 'FR3302.133955286' },
+  ],
+  address: { '@type': 'PostalAddress', streetAddress: '16 Place des Quinconces', postalCode: '33000', addressLocality: 'Bordeaux', addressRegion: 'Nouvelle-Aquitaine', addressCountry: 'FR' },
   areaServed: { '@type': 'Country', name: 'France' },
   description: PAGES['/'].description,
   // Fondateur relié à l'auteur du blog (même @id) : les IA rattachent la personne, ses articles et l'entreprise.

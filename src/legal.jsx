@@ -99,92 +99,98 @@ const PH = ({ children }) => <code className="legal-placeholder">{children}</cod
 // ═════════════════════════════════════════════════════════════
 export function MentionsLegales() {
   return (
-    <LegalLayout title="Mentions légales" lastUpdate="6 mai 2026">
+    <LegalLayout title="Mentions légales" lastUpdate="10 décembre 2026">
       <p>
-        Le présent site <strong>kairnagency.com</strong> est édité dans le cadre d'une activité indépendante exercée en Suisse romande.
-        En vertu du droit suisse (notamment l'art. 3 LCD) et du règlement (UE) 2016/679 (RGPD), les informations suivantes sont mises à votre disposition.
+        Le site <strong>kairnagency.com</strong> est édité par la société KAIRN MEDIA, qui exerce sous le nom commercial Kairn Agency.
+        Les informations ci-dessous sont données en application de l'article 6 de la loi n°&nbsp;2004-575 du 21&nbsp;juin 2004 pour la confiance dans l'économie numérique (LCEN).
       </p>
 
       <h2>Éditeur du site</h2>
       <ul>
-        <li><strong>Raison sociale&nbsp;:</strong> <PH>[À COMPLÉTER · ex&nbsp;: Kairn — Moshe Chemouni, raison individuelle]</PH></li>
-        <li><strong>Forme juridique&nbsp;:</strong> <PH>[À COMPLÉTER · raison individuelle / Sàrl / SA en formation]</PH></li>
-        <li><strong>Adresse&nbsp;:</strong> <PH>[À COMPLÉTER · rue, NPA, ville, Suisse]</PH></li>
-        <li><strong>Numéro IDE / CHE&nbsp;:</strong> <PH>[À COMPLÉTER · CHE-XXX.XXX.XXX]</PH></li>
-        <li><strong>Représentant légal&nbsp;:</strong> Moshe Chemouni, fondateur</li>
-        <li><strong>Contact&nbsp;:</strong> <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
+        <li><strong>Dénomination sociale&nbsp;:</strong> KAIRN MEDIA</li>
+        <li><strong>Nom commercial&nbsp;:</strong> Kairn Agency</li>
+        <li><strong>Forme juridique&nbsp;:</strong> société par actions simplifiée à associé unique (SASU)</li>
+        <li><strong>Capital social&nbsp;:</strong> 1&nbsp;000&nbsp;€</li>
+        <li><strong>Siège social&nbsp;:</strong> 16 Place des Quinconces, 33000 Bordeaux, France</li>
+        <li><strong>Immatriculation&nbsp;:</strong> RCS Bordeaux 133&nbsp;955&nbsp;286</li>
+        <li><strong>Numéro européen (EUID)&nbsp;:</strong> FR3302.133955286</li>
+        <li><strong>Président&nbsp;:</strong> Ugo Gianeselli</li>
+        <li><strong>Téléphone&nbsp;:</strong> <a href="tel:+33781274179">07 81 27 41 79</a></li>
+        <li><strong>E-mail&nbsp;:</strong> <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
       </ul>
 
       <h2>Directeur de la publication</h2>
       <p>
-        Moshe Chemouni, en sa qualité de fondateur. Pour toute demande relative au contenu publié, écrivez à
+        Ugo Gianeselli, président de KAIRN MEDIA. Pour toute demande relative au contenu publié, écrivez à
         {' '}<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>
 
       <h2>Hébergement</h2>
       <ul>
-        <li><strong>Hébergeur du site&nbsp;:</strong> Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA — datacenter Frankfurt (UE).</li>
-        <li><strong>Stockage des données utilisateurs&nbsp;:</strong> Supabase (Postgres) — région Frankfurt (UE).</li>
-        <li><strong>Domaine&nbsp;:</strong> géré via <PH>[À COMPLÉTER · ex Infomaniak / Cloudflare]</PH>.</li>
+        <li><strong>Hébergeur du site&nbsp;:</strong> Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis (<a href="mailto:privacy@vercel.com">privacy@vercel.com</a>).</li>
+        <li><strong>Stockage des données des utilisateurs&nbsp;:</strong> Supabase (base PostgreSQL), région Francfort (Union européenne).</li>
       </ul>
 
       <h2>Propriété intellectuelle</h2>
       <p>
-        L'ensemble du contenu présent sur ce site (textes, visuels, logos, icônes, code) est la propriété exclusive de l'éditeur,
-        à l'exception des marques tierces (Meta, Google, etc.) qui appartiennent à leurs détenteurs respectifs et sont mentionnées à titre informatif.
+        L'ensemble du contenu présent sur ce site (textes, visuels, logos, icônes, code) est la propriété de KAIRN MEDIA,
+        à l'exception des marques tierces (Meta, Google, etc.) qui appartiennent à leurs détenteurs et sont citées à titre informatif.
       </p>
       <p>
         Toute reproduction, représentation ou diffusion, totale ou partielle, sans autorisation écrite préalable, est interdite et constitue une contrefaçon
-        sanctionnée par les articles 67 ss de la Loi fédérale sur le droit d'auteur (LDA).
+        sanctionnée par les articles L.335-2 et suivants du Code de la propriété intellectuelle.
       </p>
 
       <h2>Marques tierces</h2>
       <p>
         Les marques <strong>Meta</strong>, <strong>Facebook</strong>, <strong>Instagram</strong>, <strong>WhatsApp</strong> et <strong>Google</strong> sont des marques déposées de leurs détenteurs respectifs.
-        Le statut <em>«&nbsp;Meta Business Partner&nbsp;»</em> mentionné sur ce site désigne une certification officielle attribuée par Meta Platforms, Inc.
       </p>
 
       <h2>Responsabilité</h2>
       <p>
-        L'éditeur s'efforce de fournir des informations exactes et à jour sur ce site. Toutefois, il ne saurait être tenu responsable des erreurs,
-        omissions ou résultats qui pourraient découler de l'utilisation des informations qui y figurent. Les performances passées (CPL, taux de conversion,
-        nombre de leads) communiquées dans les études de cas ne constituent pas une garantie de résultats futurs.
+        L'éditeur s'efforce de fournir des informations exactes et à jour sur ce site. Il ne saurait toutefois être tenu responsable des erreurs,
+        omissions ou résultats qui pourraient découler de l'utilisation des informations qui y figurent. Les résultats passés (coût par lead, taux de conversion,
+        nombre de leads) donnés dans les études de cas ne garantissent pas les résultats futurs.
       </p>
 
       <h2>Liens hypertextes</h2>
       <p>
         Ce site peut contenir des liens vers des sites tiers. L'éditeur n'exerce aucun contrôle sur leur contenu et décline toute responsabilité quant à
-        leurs pratiques de protection des données ou la nature de leurs informations.
+        leurs pratiques de protection des données ou à la nature de leurs informations.
+      </p>
+
+      <h2>Données personnelles</h2>
+      <p>
+        Le traitement de vos données est décrit dans la <Link to="/confidentialite">politique de confidentialité</Link>.
       </p>
 
       <h2>Droit applicable</h2>
       <p>
-        Les présentes mentions légales sont régies par le <strong>droit suisse</strong>. Tout litige relatif à leur interprétation ou à leur exécution sera soumis
-        à la juridiction exclusive des tribunaux de <PH>[À COMPLÉTER · ex&nbsp;: Lausanne, canton de Vaud]</PH>.
+        Les présentes mentions légales sont régies par le <strong>droit français</strong>. Tout litige relatif à leur interprétation ou à leur exécution relève
+        des tribunaux compétents de Bordeaux, sous réserve des règles impératives contraires.
       </p>
     </LegalLayout>
   );
 }
 
 // ═════════════════════════════════════════════════════════════
-// 2. POLITIQUE DE CONFIDENTIALITÉ (RGPD + nLPD)
+// 2. POLITIQUE DE CONFIDENTIALITÉ (RGPD)
 // ═════════════════════════════════════════════════════════════
 export function Confidentialite() {
   return (
-    <LegalLayout title="Politique de confidentialité" lastUpdate="6 mai 2026">
+    <LegalLayout title="Politique de confidentialité" lastUpdate="10 décembre 2026">
       <p>
         Cette politique décrit comment Kairn collecte, utilise et protège vos données à caractère personnel. Elle s'applique à toute personne qui visite
         le site <strong>kairnagency.com</strong>, remplit un formulaire de contact, prend rendez-vous via Calendly ou échange par email avec nous.
       </p>
       <p>
-        Le présent document est rédigé en conformité avec la <strong>Loi fédérale sur la protection des données (nLPD, en vigueur depuis le 1er&nbsp;septembre 2023)</strong> et
-        avec le <strong>Règlement général sur la protection des données (RGPD — Règlement (UE) 2016/679)</strong>, dans la mesure où ce dernier s'applique aux personnes
-        résidant dans l'Union européenne.
+        Le présent document est rédigé en conformité avec le <strong>Règlement général sur la protection des données (RGPD, règlement (UE) 2016/679)</strong> et
+        avec la loi n°&nbsp;78-17 du 6&nbsp;janvier 1978 relative à l'informatique, aux fichiers et aux libertés.
       </p>
 
       <h2>Responsable du traitement</h2>
       <p>
-        <strong>Kairn</strong> — <PH>[À COMPLÉTER · raison sociale légale]</PH>, dont les coordonnées figurent dans les{' '}
+        <strong>KAIRN MEDIA</strong> (nom commercial Kairn Agency), SASU au capital de 1&nbsp;000&nbsp;€, RCS Bordeaux 133&nbsp;955&nbsp;286, siège 16 Place des Quinconces, 33000 Bordeaux, dont les coordonnées complètes figurent dans les{' '}
         <Link to="/mentions-legales">mentions légales</Link>. Pour toute demande relative à vos données personnelles&nbsp;:{' '}
         <a href={`mailto:${CONTACT_EMAIL}?subject=Donn%C3%A9es%20personnelles`}>{CONTACT_EMAIL}</a>.
       </p>
@@ -218,9 +224,9 @@ export function Confidentialite() {
 
       <h2>Bases légales</h2>
       <ul>
-        <li><strong>Consentement</strong> (art. 6 RGPD §1.a / art. 31 nLPD)&nbsp;: en remplissant le formulaire et en cochant les cases requises, vous consentez expressément au traitement de vos données pour les finalités décrites ci-dessus.</li>
-        <li><strong>Intérêt légitime</strong> (art. 6 RGPD §1.f / art. 31 nLPD)&nbsp;: pour les mesures techniques de sécurité, anti-fraude et amélioration du service.</li>
-        <li><strong>Exécution contractuelle</strong> (art. 6 RGPD §1.b)&nbsp;: lorsqu'une mission est engagée, certaines données sont nécessaires à l'exécution du contrat.</li>
+        <li><strong>Consentement</strong> (art. 6.1.a RGPD)&nbsp;: en remplissant le formulaire et en cochant les cases requises, vous consentez expressément au traitement de vos données pour les finalités décrites ci-dessus.</li>
+        <li><strong>Intérêt légitime</strong> (art. 6.1.f RGPD)&nbsp;: pour les mesures techniques de sécurité, anti-fraude et amélioration du service.</li>
+        <li><strong>Exécution contractuelle</strong> (art. 6.1.b RGPD)&nbsp;: lorsqu'une mission est engagée, certaines données sont nécessaires à l'exécution du contrat.</li>
       </ul>
 
       <h2>Sous-traitants et destinataires</h2>
@@ -234,7 +240,7 @@ export function Confidentialite() {
       </ul>
       <p>Aucune donnée n'est revendue à des tiers à des fins commerciales.</p>
 
-      <h2>Transferts hors UE/Suisse</h2>
+      <h2>Transferts hors de l'Union européenne</h2>
       <p>
         Lorsque des données sont transférées vers des prestataires établis aux États-Unis (notamment Calendly), ces transferts sont encadrés par les{' '}
         <strong>Clauses Contractuelles Types (SCC) de la Commission européenne</strong> et, le cas échéant, par le <strong>EU-US Data Privacy Framework</strong>.
@@ -243,13 +249,13 @@ export function Confidentialite() {
       <h2>Durée de conservation</h2>
       <ul>
         <li>Leads non convertis&nbsp;: <strong>36&nbsp;mois</strong> à compter du dernier contact, puis suppression automatique.</li>
-        <li>Clients actifs&nbsp;: durée de la relation contractuelle + 10 ans pour respecter les obligations comptables suisses (art.&nbsp;958f CO).</li>
+        <li>Clients actifs&nbsp;: durée de la relation contractuelle, puis 10&nbsp;ans pour les pièces comptables (article L.123-22 du Code de commerce).</li>
         <li>Cookies techniques&nbsp;: 13 mois maximum.</li>
         <li>Données de mesure publicitaire (Meta Pixel)&nbsp;: 90 jours.</li>
       </ul>
 
       <h2>Vos droits</h2>
-      <p>Conformément à la nLPD et au RGPD, vous disposez à tout moment des droits suivants sur vos données&nbsp;:</p>
+      <p>Conformément au RGPD, vous disposez à tout moment des droits suivants sur vos données&nbsp;:</p>
       <ul>
         <li>Droit d'<strong>accès</strong>&nbsp;: obtenir une copie des données vous concernant</li>
         <li>Droit de <strong>rectification</strong>&nbsp;: corriger des données inexactes</li>
@@ -260,12 +266,12 @@ export function Confidentialite() {
       </ul>
       <p>
         Pour exercer l'un de ces droits, écrivez à{' '}
-        <a href={`mailto:${CONTACT_EMAIL}?subject=Exercice%20de%20droit%20RGPD%2FnLPD`}>{CONTACT_EMAIL}</a>{' '}
+        <a href={`mailto:${CONTACT_EMAIL}?subject=Exercice%20de%20droit%20RGPD`}>{CONTACT_EMAIL}</a>{' '}
         en précisant la nature de votre demande. Une réponse vous sera apportée dans un délai maximum de <strong>30&nbsp;jours</strong>.
       </p>
       <p>
-        Vous avez également le droit d'introduire une réclamation auprès du <strong>Préposé fédéral à la protection des données et à la transparence (PFPDT, Berne)</strong> ou,
-        si vous êtes résident de l'UE, auprès de l'autorité de contrôle de votre pays de résidence.
+        Vous avez également le droit d'introduire une réclamation auprès de la <strong>CNIL</strong> (3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07, <a href="https://www.cnil.fr">cnil.fr</a>)
+        ou de l'autorité de contrôle de votre pays de résidence.
       </p>
 
       <h2>Cookies et traceurs</h2>
@@ -296,9 +302,9 @@ export function Confidentialite() {
 // ═════════════════════════════════════════════════════════════
 export function CGV() {
   return (
-    <LegalLayout title="Conditions générales de vente" lastUpdate="6 mai 2026">
+    <LegalLayout title="Conditions générales de vente" lastUpdate="10 décembre 2026">
       <p>
-        Les présentes Conditions Générales de Vente (ci-après «&nbsp;CGV&nbsp;») régissent toute prestation fournie par <strong>Kairn</strong>{' '}
+        Les présentes Conditions Générales de Vente (ci-après «&nbsp;CGV&nbsp;») régissent toute prestation fournie par <strong>KAIRN MEDIA</strong>, SASU au capital de 1&nbsp;000&nbsp;€, RCS Bordeaux 133&nbsp;955&nbsp;286, siège 16 Place des Quinconces, 33000 Bordeaux, sous le nom commercial Kairn Agency{' '}
         (ci-après «&nbsp;le Prestataire&nbsp;») à un client professionnel (ci-après «&nbsp;le Client&nbsp;») dans le cadre de l'offre tout-en-un{' '}
         <em>création de landing page + lancement et gestion mensuelle des campagnes Meta&nbsp;Ads</em>.
       </p>
@@ -317,11 +323,10 @@ export function CGV() {
       </ul>
 
       <h2>2. Tarifs</h2>
-      <p>Les tarifs publics du Prestataire sont les suivants, libellés en francs suisses (CHF), TVA non incluse&nbsp;:</p>
-      <ul>
-        <li><strong>Lancement (one-shot)&nbsp;:</strong> à partir de <strong>CHF 2'490</strong> — facturé à la signature, comprenant la création de la landing page et le setup complet des campagnes.</li>
-        <li><strong>Pilotage mensuel&nbsp;:</strong> à partir de <strong>CHF 590/mois</strong> — facturé chaque début de mois calendaire, comprenant la gestion, l'optimisation et le reporting.</li>
-      </ul>
+      <p>
+        Les prix sont ceux du devis accepté par le Client. Ils sont exprimés en euros hors taxes&nbsp;; la TVA au taux en vigueur s'y ajoute.
+        Le lancement est facturé à la signature, le pilotage mensuel au début de chaque mois calendaire.
+      </p>
       <p>
         Le <strong>budget publicitaire</strong> versé directement aux régies (Meta, Google) est <em>en sus</em> des honoraires du Prestataire.
         Il est réglé directement par le Client à la régie, qui en garde le contrôle intégral.
@@ -334,7 +339,7 @@ export function CGV() {
       <ul>
         <li><strong>Lancement&nbsp;:</strong> 100&nbsp;% à la signature, par virement bancaire sous 7&nbsp;jours.</li>
         <li><strong>Pilotage mensuel&nbsp;:</strong> facturé en début de mois, payable sous 14&nbsp;jours par virement bancaire ou prélèvement automatique.</li>
-        <li>Toute facture impayée à l'échéance entraîne, sans mise en demeure préalable, l'application d'<strong>intérêts moratoires de 5&nbsp;%</strong> par an conformément à l'art.&nbsp;104 du Code des obligations suisse.</li>
+        <li>Toute facture impayée à l'échéance entraîne, sans mise en demeure préalable, l'application d'<strong>pénalités de retard</strong> au taux d'intérêt appliqué par la Banque centrale européenne à son opération de refinancement la plus récente, majoré de 10&nbsp;points, ainsi qu'une <strong>indemnité forfaitaire de 40&nbsp;€</strong> pour frais de recouvrement (articles L.441-10 et D.441-5 du Code de commerce).</li>
         <li>En cas de défaut de paiement persistant, le Prestataire se réserve le droit de suspendre la prestation après mise en demeure non honorée sous 10&nbsp;jours.</li>
       </ul>
 
@@ -398,7 +403,7 @@ export function CGV() {
       <h2>10. Données personnelles</h2>
       <p>
         Le traitement des données personnelles est encadré par la <Link to="/confidentialite">Politique de confidentialité</Link>, qui fait partie intégrante des présentes CGV.
-        Lorsque le Prestataire agit en qualité de sous-traitant au sens du RGPD/nLPD pour le compte du Client, un accord de traitement spécifique peut être annexé sur demande.
+        Lorsque le Prestataire agit en qualité de sous-traitant au sens du RGPD pour le compte du Client, un accord de traitement spécifique peut être annexé sur demande.
       </p>
 
       <h2>11. Modifications</h2>
@@ -409,9 +414,9 @@ export function CGV() {
 
       <h2>12. Droit applicable et juridiction</h2>
       <p>
-        Les présentes CGV sont soumises au <strong>droit suisse</strong>, à l'exclusion des règles de conflit de lois. Tout litige relatif à leur formation, leur exécution
-        ou leur interprétation relèvera de la <strong>juridiction exclusive des tribunaux de <PH>[À COMPLÉTER · ex&nbsp;: Lausanne, canton de Vaud]</PH></strong>,
-        sous réserve des règles impératives de protection du consommateur.
+        Les présentes CGV sont soumises au <strong>droit français</strong>. Tout litige relatif à leur formation, leur exécution
+        ou leur interprétation relèvera de la <strong>compétence exclusive du tribunal de commerce de Bordeaux</strong>,
+        sous réserve des règles impératives contraires.
       </p>
       <p>
         Les parties s'efforceront, préalablement à toute action judiciaire, de résoudre tout différend à l'amiable.
