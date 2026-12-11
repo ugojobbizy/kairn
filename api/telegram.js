@@ -58,7 +58,8 @@ export default async function handler(req, res) {
     const t = await adminFetch(`/rest/v1/tickets?select=sujet,statut,client_id&id=eq.${ticketId}`);
     const ticket = Array.isArray(t.body) ? t.body[0] : null;
     const c = ticket ? await adminFetch(`/rest/v1/clients?select=societe&user_id=eq.${ticket.client_id}`) : null;
-    const societe = (Array.isArray(c?.body) && c.body[0]?.societe) || 'le client';
+    const a = ticket && !c?.body?.[0] ? await adminFetch(`/rest/v1/apporteurs?select=prenom,nom&user_id=eq.${ticket.client_id}`) : null;
+    const societe = c?.body?.[0]?.societe || [a?.body?.[0]?.prenom, a?.body?.[0]?.nom].filter(Boolean).join(' ') || 'le client';
     const texte = m.text.trim();
 
     if (/^\/fermer\b/i.test(texte)) {

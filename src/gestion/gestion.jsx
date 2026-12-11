@@ -427,7 +427,7 @@ function Shell({ session, apercu }) {
   const [nTickets, setNTickets] = useState(0);
   useEffect(() => {
     if (apercu) return undefined;
-    const count = () => db.from('tickets').select('statut, dernier_client_le, vu_admin_le').eq('statut', 'ouvert')
+    const count = () => db.from('tickets').select('statut, dernier_client_le, vu_admin_le').eq('statut', 'ouvert').eq('bot', false)
       .then(({ data: t }) => setNTickets((t || []).filter((x) => x.dernier_client_le && (!x.vu_admin_le || x.dernier_client_le > x.vu_admin_le)).length));
     count();
     const i = setInterval(() => { if (!document.hidden) count(); }, 60000);

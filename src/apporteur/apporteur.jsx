@@ -8,6 +8,7 @@ import { libelleForme, ibanLisible, VERSION_CONTRAT } from './contrat.js';
 import Onboarding from './onboarding.jsx';
 import Crm, { useCrm } from './crm.jsx';
 import { telecharger, telechargerReleve } from './telecharger.js';
+import Bulle from '../support/bulle.jsx';
 import '../v2/v2.css';
 import '../v3/v3.css';
 import '../espace/espace.css';
@@ -273,6 +274,7 @@ function Shell({ session, fiche, apercu, client }) {
           <button type="button" className="ec-logout" onClick={() => db.auth.signOut()}>Se déconnecter</button>
         </div>
       </aside>
+      <Bulle session={session} prenom={fiche?.prenom} espace="apporteur" apercu={Boolean(apercu)} />
       <main className="ec-main">
         {apercu && <div className="ec-demo"><span><b>Aperçu</b> Données fictives : rien n’est lu en base.</span></div>}
         {data.error && <p className="ec-err">{data.error}</p>}

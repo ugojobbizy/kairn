@@ -84,6 +84,9 @@
   "functions": {
     "api/lead.js": {
       "maxDuration": 300
+    },
+    "api/notif.js": {
+      "maxDuration": 60
     }
   }
 }

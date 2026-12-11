@@ -5,11 +5,9 @@
 // Variables Vercel : TELEGRAM_BOT_TOKEN (bot créé avec @BotFather), TELEGRAM_CHAT_ID (conversation d'Ugo).
 import { send, readJson } from './_calendar.js';
 import { telegram } from './_telegram.js';
-import { serviceKey, adminFetch } from './_auth-admin.js';
 import crypto from 'node:crypto';
 import { rapportTrafic, reglage } from './_trafic.js';
-
-const CATEGORIES = { bug: '🐞 Bug', erreur: '⚠️ Erreur', suggestion: '💡 Suggestion', question: '💬 Question' };
+import { conversation, alerterTicket } from './_bot.js';
 
 const SUPABASE_URL = 'https://bmqvlwdbwfnafuovzzhi.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_xyIez0a8masZaN3RM_GQIw_e4KyILCV';
@@ -59,7 +57,9 @@ export default async function handler(req, res) {
   const token = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
   if (!token) return send(res, 401, { error: 'no_token' });
   let body;
-  try { body = await readJson(req); } catch { return send(res, 400, { error: 'bad_body' }); }
+  try { body = await readJson(req, 12000); } catch { return send(res, 400, { error: 'bad_body' }); }
+  // Bulle des espaces client et apporteur : message pour l'assistant ou pour Kairn (api/_bot.js).
+  if (body.type === 'bot') return conversation(req, res, token, body);
   const id = String(body.id || '');
   if (!/^[0-9a-f-]{36}$/i.test(id)) return send(res, 400, { error: 'bad_id' });
 
@@ -77,17 +77,9 @@ export default async function handler(req, res) {
         ? `🛒 Achat Leads Shop\n${qui}\n${c.volume} lead(s) ${THEMES[c.thematique] || c.thematique}, ${c.montant_ht} € HT\n${c.bdc_numero}\n${SITE}/gestion/commandes`
         : `🆕 Nouvelle pré-commande\n${qui}\n${c.volume} leads ${THEMES[c.thematique] || c.thematique}\nZone : ${c.zone || 'non précisée'}\nÀ valider et lancer : ${SITE}/gestion/campagnes`;
     } else if (body.type === 'ticket') {
-      const [t] = await rest(`tickets?select=sujet,urgent,categorie&id=eq.${id}`, token);
+      const [t] = await rest(`tickets?select=id,sujet,urgent,categorie&id=eq.${id}`, token);
       if (!t) return send(res, 404, { error: 'not_found' });
-      const [m] = await rest(`ticket_messages?select=texte&ticket_id=eq.${id}&order=created_at.desc&limit=1`, token);
-      // Ugo répond en répondant à ce message dans Telegram (api/telegram.js) ; /fermer clôt la demande.
-      text = `${t.urgent ? '🚨 URGENT · ' : ''}${CATEGORIES[t.categorie] || '💬 Message'} client\n${qui}${client?.telephone ? ` · ${client.telephone}` : ''}\n« ${t.sujet} »\n${(m?.texte || '').slice(0, 600)}\n\n↩️ Répondez à ce message pour écrire au client (/fermer pour clore).\n${SITE}/gestion/tickets`;
-      const sent = await telegram(text);
-      if (typeof sent === 'number' && serviceKey()) {
-        await adminFetch('/rest/v1/telegram_liens', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ message_id: sent, ticket_id: id }) })
-          .catch((err) => console.error('[notif] lien Telegram :', err.message));
-      }
-      return send(res, 200, { ok: true, sent: Boolean(sent) });
+      return send(res, 200, { ok: true, sent: await alerterTicket(t, { qui, telephone: client?.telephone }) });
     } else return send(res, 400, { error: 'bad_type' });
     const sent = await telegram(text);
     return send(res, 200, { ok: true, sent: Boolean(sent) });

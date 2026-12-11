@@ -4,8 +4,7 @@ import { KairnLogo, useV2Favicon } from '../v2/layout.jsx';
 import { PRODUITS, GARANTIES } from '../v3/produits.js';
 import { CONTACT_EMAIL, WHATSAPP_NUMBER, whatsappUrl } from '../config.js';
 import { db, THEMES, MOTIFS, SUIVI, LITIGE_STATUTS, TVA, ETAPES, euro, dateFr, dateHeure, errMsg, downloadCsv, notifier } from './db.js';
-import Tickets from './tickets.jsx';
-import Aide from './aide.jsx';
+import Bulle from '../support/bulle.jsx';
 import { Data, useData } from './data.js';
 import Contacts, { useFilters, ETAPES_CRM, age } from './crm.jsx';
 import { PlanRelance, ModelesMessages } from './reglages.jsx';
@@ -827,9 +826,7 @@ function Shell({ session, client, apercu, onQuitDemo, apporteur }) {
             <button type="button" className="ec-logout" onClick={() => db.auth.signOut()}>Se déconnecter</button>
           </div>
         </aside>
-        {/* Bulle de conversation au-dessus, bouton d'aide « ? » dessous (Ugo, 31/10/2026). */}
-        <Tickets session={session} apercu={Boolean(apercu)} />
-        <Aide />
+        <Bulle session={session} prenom={client?.prenom} espace="client" apercu={Boolean(apercu)} />
         <nav className="ec-tabbar" aria-label="Navigation rapide">
           {MENU.filter((m) => m.tab).map((m) => (
             <NavLink key={m.to} to={m.to} end={m.end} className={({ isActive }) => (isActive ? 'is-active' : undefined)} onClick={() => setOpen(false)}>

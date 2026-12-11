@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { db, THEMES, ETAPES, euro, dateFr, dateHeure, errMsg, appareilHeaders } from '../espace/db.js';
-import { CATEGORIES } from '../espace/tickets.jsx';
+import { CATEGORIES } from '../support/categories.js';
 
 // Kairn Admin, suite (29/10/2026, demandes d'Ugo) : suivi des campagnes par client (4 étapes, « campagne lancée » au clic),
 // tickets des clients avec réponse, gestion du Leads Shop (hors zone remis en vente, prix, retrait).
@@ -102,6 +102,7 @@ function BrancherTelegram({ apercu }) {
 export function TicketsAdmin({ data, apercu, onCount }) {
   const { clients } = data;
   const [tickets, setTickets] = useState(null);
+  const [apporteurs, setApporteurs] = useState({});
   const [cur, setCur] = useState(null);
   const [msgs, setMsgs] = useState([]);
   const [texte, setTexte] = useState('');
@@ -111,9 +112,11 @@ export function TicketsAdmin({ data, apercu, onCount }) {
     if (apercu) { setTickets([]); return; }
     const { data: t } = await db.from('tickets').select('*').order('maj_le', { ascending: false });
     setTickets(t || []);
+    const { data: a } = await db.from('apporteurs').select('user_id, prenom, nom').not('user_id', 'is', null);
+    setApporteurs(Object.fromEntries((a || []).map((x) => [x.user_id, `${x.prenom || ''} ${x.nom || ''}`.trim() + ' (apporteur)'])));
   }, [apercu]);
   useEffect(() => { load(); const i = setInterval(load, 60000); return () => clearInterval(i); }, [load]);
-  useEffect(() => { onCount?.((tickets || []).filter((t) => t.statut === 'ouvert' && t.dernier_client_le && (!t.vu_admin_le || t.dernier_client_le > t.vu_admin_le)).length); }, [tickets, onCount]);
+  useEffect(() => { onCount?.((tickets || []).filter((t) => t.statut === 'ouvert' && !t.bot && t.dernier_client_le && (!t.vu_admin_le || t.dernier_client_le > t.vu_admin_le)).length); }, [tickets, onCount]);
   async function ouvrir(t) {
     setCur(t); setError(''); setTexte('');
     const { data: m } = await db.from('ticket_messages').select('*').eq('ticket_id', t.id).order('created_at');
@@ -135,12 +138,12 @@ export function TicketsAdmin({ data, apercu, onCount }) {
     setCur({ ...t, statut });
     load();
   }
-  const nom = (uid) => (clients || []).find((c) => c.user_id === uid)?.societe || 'Client';
-  const nonLu = (t) => t.statut === 'ouvert' && t.dernier_client_le && (!t.vu_admin_le || t.dernier_client_le > t.vu_admin_le);
+  const nom = (uid) => (clients || []).find((c) => c.user_id === uid)?.societe || apporteurs[uid] || 'Client';
+  const nonLu = (t) => t.statut === 'ouvert' && !t.bot && t.dernier_client_le && (!t.vu_admin_le || t.dernier_client_le > t.vu_admin_le);
   const rows = (tickets || []).filter((t) => (tab === 'tous' ? true : t.statut === tab));
   return (
     <>
-      <header className="ec-head ec-head-row"><div><h1>Tickets</h1><p>Les messages des clients (bugs, erreurs, suggestions, questions), envoyés depuis la bulle de leur espace. Chaque message vous arrive sur Telegram : répondez à l’alerte dans Telegram, le client reçoit votre réponse ici et dans sa bulle.</p></div>
+      <header className="ec-head ec-head-row"><div><h1>Tickets</h1><p>Les messages des clients et des apporteurs, envoyés depuis la bulle de leur espace. Ceux qui vous attendent arrivent aussi sur Telegram : répondez à l’alerte, la réponse part dans leur bulle. Si vous répondez dans une conversation tenue par l’assistant, il s’arrête.</p></div>
         <BrancherTelegram apercu={apercu} /></header>
       <div className="ec-tabs">{[['ouvert', 'Ouverts'], ['ferme', 'Fermés'], ['tous', 'Tous']].map(([k, t]) => <button type="button" key={k} className={tab === k ? 'is-on' : ''} onClick={() => setTab(k)}>{t}{k === 'ouvert' && (tickets || []).some(nonLu) && <b>{tickets.filter(nonLu).length}</b>}</button>)}</div>
       <div className="gp-tickets">
@@ -149,7 +152,7 @@ export function TicketsAdmin({ data, apercu, onCount }) {
           {rows.map((t) => (
             <button type="button" key={t.id} className={`gp-t${cur?.id === t.id ? ' is-on' : ''}`} onClick={() => ouvrir(t)}>
               <b>{nonLu(t) && <i className="gp-dot" />}{t.urgent && <em>Urgent</em>}{t.categorie && <i className={`tk-cat is-${t.categorie}`}>{CATEGORIES[t.categorie]}</i>}{t.sujet}</b>
-              <span>{nom(t.client_id)} · {dateHeure(t.maj_le)}</span>
+              <span>{nom(t.client_id)} · {dateHeure(t.maj_le)}{t.bot ? ' · tenu par l’assistant' : ''}</span>
             </button>
           ))}
         </div>
@@ -160,7 +163,7 @@ export function TicketsAdmin({ data, apercu, onCount }) {
                 {cur.statut === 'ouvert' ? <button type="button" className="ec-btn-ghost" onClick={() => fermer(cur, 'ferme')}>Fermer</button> : <button type="button" className="ec-btn-ghost" onClick={() => fermer(cur, 'ouvert')}>Rouvrir</button>}
               </div>
               <div className="tk-thread gp-thread">
-                {msgs.map((m) => <div key={m.id} className={`tk-msg${m.de_kairn ? '' : ' is-kairn'}`}><p>{m.texte}</p><span>{m.de_kairn ? 'Vous' : nom(cur.client_id)} · {dateHeure(m.created_at)}</span></div>)}
+                {msgs.map((m) => <div key={m.id} className={`tk-msg${m.de_kairn ? '' : ' is-kairn'}`}><p>{m.texte}</p><span>{m.bot ? 'Assistant' : m.de_kairn ? 'Vous' : nom(cur.client_id)} · {dateHeure(m.created_at)}</span></div>)}
               </div>
               {cur.statut === 'ouvert' && (
                 <form className="tk-reply" onSubmit={repondre}>

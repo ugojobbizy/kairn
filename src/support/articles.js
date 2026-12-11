@@ -1,12 +1,7 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { useLocation } from 'react-router-dom';
-
-// Centre d'aide de l'espace client (Ugo, 31/10/2026 : « une petite icône pour l'interrogation [...] la documentation exacte
-// de comment fonctionne la plateforme et comment s'en servir »). Bouton « ? » en bas à droite, sous la bulle de conversation.
-// À l'ouverture, l'article de l'écran en cours est affiché ; une recherche parcourt tous les articles.
-// Le contenu décrit ce que fait la plateforme au 31/10/2026 : à mettre à jour à chaque évolution d'un écran.
-
-const ARTICLES = [
+// Articles d'aide de l'espace client et de l'espace apporteur. Module sans React : affiché dans la bulle
+// (src/support/bulle.jsx) et lu par l'assistant automatique (api/_bot.js). Une seule source pour les deux :
+// à mettre à jour à chaque évolution d'un écran, sinon l'assistant répond faux.
+export const ARTICLES_CLIENT = [
   { id: 'demarrer', route: null, titre: 'Bien démarrer', resume: 'Comment fonctionne votre espace, en 1 minute.', corps: [
     ['p', 'Votre espace Kairn sert à trois choses : recevoir vos contacts, les suivre jusqu’à la signature, et gérer vos commandes.'],
     ['ol', ['Vous commandez des contacts (thématique, zone, volume) depuis « Mes commandes » ou « Commander des contacts ».', 'Nous validons votre zone et votre volume, puis le bon de commande arrive dans « Mes commandes ».', 'Les contacts arrivent dans « Mes contacts », chacun envoyé à vous seul.', 'Vous les appelez, vous notez où vous en êtes, et le tableau de bord suit vos résultats.']],
@@ -34,7 +29,7 @@ const ARTICLES = [
     ['tip', 'Pour envoyer chaque nouveau contact automatiquement vers votre CRM, renseignez un webhook dans « Compte et alertes ».'],
   ] },
   { id: 'commander', route: '/espace/precommande', titre: 'Commander ou relancer une campagne', resume: 'Thématique, zone, volume, et bon de commande.', corps: [
-    ['ol', ['Choisissez la thématique et le nombre de contacts (50 au minimum).', 'Choisissez la zone sur la carte : France entière, régions, départements (3 au moins) ou zones climatiques H1, H2, H3.', 'Envoyez la demande. Nous validons la zone et le volume, puis le bon de commande arrive dans « Mes commandes ».']],
+    ['ol', ['Choisissez la thématique et le nombre de contacts : 50, 100, 200 ou 500. Pour une première commande plus petite (dès 10 contacts), écrivez-nous ici.', 'Choisissez la zone sur la carte : France entière, régions, départements (3 au moins) ou zones climatiques H1, H2, H3.', 'Envoyez la demande. Nous validons la zone et le volume, puis le bon de commande arrive dans « Mes commandes ».']],
     ['p', 'Le bouton « Relancer une campagne » de « Mes contacts » reprend votre dernière campagne (thématique, zone) : changez le volume si besoin et envoyez en un clic.'],
     ['p', 'Le règlement se fait par virement à réception du bon de commande.'],
   ] },
@@ -58,61 +53,42 @@ const ARTICLES = [
     ['ul', ['Par e-mail : activé d’office, sur l’adresse de votre choix.', 'Notification sur le téléphone : à activer sur chaque appareil. Sur iPhone, ajoutez d’abord l’espace à l’écran d’accueil (Partager, puis « Sur l’écran d’accueil »), ouvrez-le depuis l’icône, puis activez.', 'Webhook (facultatif) : chaque contact livré part aussitôt vers l’adresse indiquée, par exemple Zapier ou Make, pour arriver dans votre CRM ou votre Google Sheet.']],
     ['p', '« Envoyer un test » envoie un faux contact sur vos canaux et vous dit ce qui est parti.'],
   ] },
-  { id: 'contact', route: null, titre: 'Nous écrire', resume: 'Un bug, une erreur, une suggestion, une question.', corps: [
-    ['p', 'La bulle juste au-dessus de ce bouton ouvre vos échanges avec nous. Choisissez Bug, Erreur, Suggestion ou Question, puis écrivez.'],
-    ['p', 'Nous sommes prévenus tout de suite, et notre réponse arrive dans cette même bulle (une pastille rouge vous le signale).'],
+  { id: 'contact', route: null, titre: 'Nous écrire', resume: 'Une question, un bug, une erreur, une suggestion.', corps: [
+    ['p', 'Dans cette bulle, onglet « Messages » : posez votre question, ou signalez un bug, une erreur ou une idée.'],
+    ['p', 'La réponse arrive au même endroit (une pastille rouge vous le signale). « Urgent » prévient Kairn tout de suite.'],
   ] },
 ];
 
-function Corps({ blocs }) {
-  return blocs.map(([t, v], i) => {
-    if (t === 'p') return <p key={i}>{v}</p>;
-    if (t === 'h') return <h4 key={i}>{v}</h4>;
-    if (t === 'tip') return <p key={i} className="ad-tip">{v}</p>;
-    const L = t === 'ol' ? 'ol' : 'ul';
-    return <L key={i}>{v.map((x) => <li key={x}>{x}</li>)}</L>;
-  });
-}
-const texte = (a) => [a.titre, a.resume, ...a.corps.flatMap(([, v]) => (Array.isArray(v) ? v : [v]))].join(' ').toLowerCase();
-const sansAccents = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
-
-export default function Aide() {
-  const loc = useLocation();
-  const [open, setOpen] = useState(false);
-  const [q, setQ] = useState('');
-  const [art, setArt] = useState(null);
-  // À l'ouverture : l'article de l'écran en cours (le plus précis), sinon la liste.
-  useEffect(() => {
-    if (!open) return;
-    const p = loc.pathname.replace(/\/$/, '') || '/espace';
-    const a = ARTICLES.find((x) => x.route && (x.exact ? p === x.route || p === '/espace/demo' : p.startsWith(x.route)));
-    setArt(a ? a.id : null); setQ('');
-  }, [open, loc.pathname]);
-  useEffect(() => { const k = (e) => { if (e.key === 'Escape') setOpen(false); }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, []);
-  const res = useMemo(() => { const s = sansAccents(q.trim().toLowerCase()); return s ? ARTICLES.filter((a) => sansAccents(texte(a)).includes(s)) : ARTICLES; }, [q]);
-  const a = art && ARTICLES.find((x) => x.id === art);
-  return (
-    <>
-      <button type="button" className={`ad-fab${open ? ' is-open' : ''}`} onClick={() => setOpen((o) => !o)} aria-label={open ? 'Fermer l’aide' : 'Aide et documentation'} aria-expanded={open}>{open ? '×' : '?'}</button>
-      {open && (
-        <div className="ad-panel" role="dialog" aria-label="Aide et documentation">
-          <header className="ad-head">
-            {a ? <button type="button" className="tk-back" onClick={() => setArt(null)}>‹ Tous les articles</button> : <b>Aide et documentation</b>}
-            <span>Comment fonctionne votre espace</span>
-          </header>
-          {a ? (
-            <article className="ad-body ad-art"><h3>{a.titre}</h3><Corps blocs={a.corps} /></article>
-          ) : (
-            <div className="ad-body">
-              <input className="ad-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher : rappel, export, zone…" aria-label="Rechercher dans l’aide" autoFocus />
-              {res.length === 0 ? <p className="ad-empty">Rien trouvé. Écrivez-nous avec la bulle juste au-dessus.</p> : (
-                <ul className="ad-list">{res.map((x) => <li key={x.id}><button type="button" onClick={() => setArt(x.id)}><b>{x.titre}</b><span>{x.resume}</span></button></li>)}</ul>
-              )}
-              <p className="ad-foot">Pas de réponse ? Écrivez-nous avec la bulle juste au-dessus.</p>
-            </div>
-          )}
-        </div>
-      )}
-    </>
-  );
-}
+// Aide de l'espace apporteur (11/12/2026), écrite d'après les écrans de src/apporteur et le contrat (contrat.js).
+export const ARTICLES_APPORTEUR = [
+  { id: 'a-demarrer', route: '/apporteur', exact: true, titre: 'Bien démarrer', resume: 'Votre rôle et votre espace, en 1 minute.', corps: [
+    ['p', 'Vous présentez à Kairn des entreprises qui peuvent acheter des contacts. Kairn négocie, vend et livre. Vous touchez une commission par contact livré.'],
+    ['ol', ['Ajoutez une entreprise dans « Mon CRM ».', 'Déclarez-la à Kairn, ou envoyez directement son onboarding.', 'Kairn valide et ouvre son espace client.', 'Quand elle commande, la commande et votre commission apparaissent dans « Mes commissions ».']],
+  ] },
+  { id: 'a-crm', route: '/apporteur/crm', titre: 'Mon CRM', resume: 'Ajouter, importer et suivre vos entreprises.', corps: [
+    ['ul', ['Ajouter : cherchez l’entreprise dans l’annuaire (nom, ville ou SIRET) ou remplissez à la main.', 'Importer : un fichier CSV avec une ligne de titres ; seule la colonne « Entreprise » est obligatoire. 500 lignes par envoi et 2 000 par jour au plus.', 'Étapes : À contacter, Contacté, RDV, Onboarding, Client signé, Perdu.', 'Rappel : posez une date dans la fiche, il remonte sur le tableau de bord le jour venu.']],
+    ['tip', 'Importer ou ajouter une entreprise ne la déclare pas à Kairn : la déclaration est un geste à part.'],
+  ] },
+  { id: 'a-declarer', route: '/apporteur/crm', titre: 'Déclarer une entreprise à Kairn', resume: 'La date de déclaration fait foi.', corps: [
+    ['p', 'Dans la fiche, « Déclarer à Kairn ». La date du jour fait foi si un autre apporteur présente la même entreprise : elle revient au premier qui l’a déclarée. Le nom et le SIRET ne sont plus modifiables ensuite.'],
+    ['p', 'Limite : 50 déclarations par jour. Kairn accepte ou non chaque entreprise, et la réponse s’affiche dans la fiche.'],
+    ['p', 'Une entreprise déjà cliente de Kairn, ou en discussion avec Kairn dans les six mois qui précèdent, ne peut pas vous être rattachée.'],
+  ] },
+  { id: 'a-onboarding', route: '/apporteur/crm', titre: 'Onboarder un client', resume: 'Vous remplissez, Kairn valide et ouvre son espace.', corps: [
+    ['p', 'Dans la fiche, « Onboarder ce client » : dirigeant, e-mail, téléphone, métiers, départements et volume souhaité. Demandez d’abord l’accord du client.'],
+    ['p', 'Kairn vérifie sous 24 h ouvrées, puis le client reçoit son accès par e-mail. Il vous est rattaché dès l’ouverture.'],
+  ] },
+  { id: 'a-commissions', route: '/apporteur/commissions', titre: 'Comment sont calculées mes commissions', resume: 'En cours, à payer, versée.', corps: [
+    ['p', 'Commission d’une commande = contacts livrés et non annulés × votre commission par contact, fixée client par client et affichée dans « Mes clients ».'],
+    ['ul', ['En cours : la livraison, le règlement du client ou un litige n’est pas terminé.', 'À payer : la commande est entièrement livrée, réglée par le client, sans litige en cours.', 'Versée : le virement est fait.']],
+    ['p', 'Un contact annulé après un litige ne compte pas ; celui qui le remplace compte une fois.'],
+    ['p', 'La commission porte sur les commandes approuvées pendant les 12 mois qui suivent la première commande approuvée du client.'],
+  ] },
+  { id: 'a-payer', route: '/apporteur/commissions', titre: 'Être payé', resume: 'Relevé, facture, virement sous 30 jours.', corps: [
+    ['ol', ['Dans « Mes commissions », téléchargez le relevé à facturer.', 'Établissez votre facture du montant « À payer » (une par mois au plus).', 'Envoyez-la à contact@kairnagency.com.', 'Kairn la règle par virement dans les 30 jours de sa réception.']],
+  ] },
+  { id: 'a-compte', route: '/apporteur/compte', titre: 'Mon compte et mon contrat', resume: 'Vos informations et le PDF signé.', corps: [
+    ['p', '« Mon compte » affiche vos informations et le contrat signé, à télécharger en PDF. Pour changer une information (adresse, compte bancaire), écrivez à contact@kairnagency.com.'],
+    ['p', 'Le contrat n’a pas de durée fixée. Chacun peut y mettre fin par écrit, avec un mois de préavis.'],
+  ] },
+];
