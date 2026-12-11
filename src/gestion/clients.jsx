@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { db, THEMES, MOTIFS, LITIGE_STATUTS, SUIVI, TVA, euro, dateFr, dateHeure, appareilHeaders } from '../espace/db.js';
 import { TagApporteur } from './apporteurs.jsx';
 import { Historique } from './crm-fiche.jsx';
+import { confirmerSuppressionClient } from './crm-db.js';
 
 // Clients de Kairn Admin (Ugo, 30/10/2026 : « visualiser tous mes clients et avoir une fiche sur eux avec toutes les infos,
 // le nombre de leads achetés, le montant dépensé, les encours, les factures réglées, celles à régler »).
@@ -171,6 +172,7 @@ export function Clients({ data, apercu }) {
 // ─ Fiche ─
 export function FicheClient({ data, crm, apercu }) {
   const { id } = useParams();
+  const navigate = useNavigate();
   const { clients, leads, litiges, reload } = data;
   const c = (clients || []).find((x) => x.user_id === id);
   const s = useMemo(() => (c ? statsClient(id, data) : null), [c, id, data]);
@@ -221,6 +223,13 @@ export function FicheClient({ data, crm, apercu }) {
     setMsg(r.email_envoye ? `Nouveau lien envoyé à ${email}.` : 'L’e-mail n’est pas parti : envoyez-lui le lien ci-dessous.');
     setLien(r.lien);
   }
+  async function supprimer() {
+    setMsg(''); setErr('');
+    const r = await confirmerSuppressionClient(crm.api, id, c.societe);
+    if (!r) return;
+    if (r.error) { setErr(r.error); return; }
+    await crm.reload(); await reload(); navigate('/gestion/clients');
+  }
   async function regler(cmd) {
     if (apercu || !window.confirm(`Marquer le bon de commande ${cmd.bdc_numero} comme réglé (${euro(cmd.montant_ht)} HT) ?`)) return;
     const { error } = await db.from('commandes').update({ regle_le: new Date().toISOString() }).eq('id', cmd.id);
@@ -234,6 +243,7 @@ export function FicheClient({ data, crm, apercu }) {
         <div className="ec-head-tools">
           <button type="button" className="ec-btn-ghost" onClick={renvoyer}>Renvoyer l’accès</button>
           <button type="button" className="ec-btn-ghost" onClick={() => setEdit(edit ? null : { societe: c.societe || '', prenom: c.prenom || '', telephone: c.telephone || '', siret: c.siret || '' })}>{edit ? 'Annuler' : 'Modifier'}</button>
+          <button type="button" className="ec-btn ec-btn-no" onClick={supprimer}>Supprimer</button>
         </div>
       </Head>
       {err && <p className="ec-err">{err}</p>}{msg && <p className="ec-ok">{msg}</p>}

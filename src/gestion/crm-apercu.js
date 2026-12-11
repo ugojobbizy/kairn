@@ -64,6 +64,7 @@ export function apercuCrm() {
     },
     rappeler: async (cid, oui) => { const le = new Date().toISOString(); maj(cid, oui ? { a_rappeler_le: le } : { a_rappeler_le: null, traite_le: le }); return { ok: true }; },
     supprimer: async (cid) => { contacts = contacts.filter((c) => c.id !== cid); return { ok: true }; },
+    supprimerClient: async (uid) => { contacts = contacts.filter((c) => c.client_id !== uid); return { ok: true, garde: false }; },
     modifierNote: async (jid, texte) => { const j = journal.find((x) => x.id === jid); j.texte = texte; dernier(j.contact_id); return { ok: true }; },
     supprimerNote: async (jid) => { const j = journal.find((x) => x.id === jid); journal = journal.filter((x) => x.id !== jid); dernier(j.contact_id); return { ok: true }; },
     actualiserMeta: async () => ({ ok: true, ajoutes: 0 }),

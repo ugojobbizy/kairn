@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { dateHeure } from '../espace/db.js';
 import { ouvrirCompte } from './clients.jsx';
-import { STATUTS, ETAPES_PROSPECT, ETAPES_CLIENT, estClient, etapeDe, demandeEnAttente, ORIGINES, TYPES, METIERS, MOTIFS_PERTE, ECHANGES, CHAMPS_ENTREPRISE, CHAMPS_CONTACT, aRappeler, aRelancer, chercherEntreprise, dansJours, jourFr, jourLocal, lienTel, lienWhatsApp, nomContact, titreContact } from './crm-db.js';
+import { STATUTS, ETAPES_PROSPECT, ETAPES_CLIENT, estClient, etapeDe, demandeEnAttente, ORIGINES, TYPES, METIERS, MOTIFS_PERTE, ECHANGES, CHAMPS_ENTREPRISE, CHAMPS_CONTACT, aRappeler, aRelancer, chercherEntreprise, confirmerSuppressionClient, dansJours, jourFr, jourLocal, lienTel, lienWhatsApp, nomContact, titreContact } from './crm-db.js';
 import { BoutonRappel } from './crm-rappel.jsx';
 import './crm.css';
 
@@ -173,6 +173,13 @@ export function FicheCrm({ crm, reloadAdmin, apercu }) {
     if (client) faire(api.etape(c.id, k)); else if (k === 'perdu') setPerte(true); else changer(k);
   }
   async function supprimer() {
+    if (c.client_id) {
+      const r = await confirmerSuppressionClient(api, c.client_id, titreContact(c));
+      if (!r) return;
+      if (r.error) { setErr(r.error); window.scrollTo(0, 0); return; }
+      await reload(); reloadAdmin(); navigate(liste);
+      return;
+    }
     if (!window.confirm(`Supprimer définitivement la fiche « ${titreContact(c)} », son historique et ses demandes du site ?\n\nC’est irréversible.`)) return;
     const r = await api.supprimer(c.id);
     if (r.error) { setErr(r.error); return; }
@@ -240,7 +247,7 @@ export function FicheCrm({ crm, reloadAdmin, apercu }) {
             {c.client_id ? <Link className="ec-btn" to={`/gestion/clients/${c.client_id}`}>Voir ses commandes</Link> : <button type="button" className="ec-btn-ghost" disabled={busy} onClick={creerClient}>{busy ? 'Ouverture…' : 'Ouvrir son espace client'}</button>}
             {client && !c.client_id && <button type="button" className="ec-btn-ghost" onClick={() => changer('discussion')}>Remettre en prospect</button>}
             <button type="button" className="ec-btn-ghost" onClick={() => faire(api.modifier(c.id, { ne_plus_contacter: !c.ne_plus_contacter, ...(c.ne_plus_contacter ? {} : { relance_le: null, a_rappeler_le: null }) }))}>{c.ne_plus_contacter ? 'Autoriser le contact' : 'Ne plus contacter'}</button>
-            {!c.client_id && <button type="button" className="ec-link-btn cr-suppr" onClick={supprimer}>Supprimer la fiche</button>}
+            <button type="button" className="ec-link-btn cr-suppr" onClick={supprimer}>{client ? 'Supprimer le client' : 'Supprimer la fiche'}</button>
           </section>
         </aside>
       </div>

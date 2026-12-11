@@ -37,11 +37,19 @@ export const demandeEnAttente = (c) => Boolean(c.demande_le) && (!c.traite_le ||
 export const aRappeler = (c) => (demandeEnAttente(c) || Boolean(c.a_rappeler_le)) && !c.ne_plus_contacter;
 export const aRelancer = (c) => Boolean(c.relance_le) && c.relance_le <= jourLocal() && !c.ne_plus_contacter;
 export const rdvDuJour = (c) => Boolean(c.rdv_le) && jourLocal(new Date(c.rdv_le)) === jourLocal();
+// Demande confirmation puis supprime. Rend null si annulé.
+export async function confirmerSuppressionClient(api, uid, nom) {
+  if (!window.confirm(`Supprimer le client « ${nom} » ?\n\nSa fiche, son historique et son espace client disparaissent, et il ne peut plus se connecter à son espace.\nS’il a des bons de commande ou des contacts livrés, ces pièces restent dans Commandes et Leads pour la comptabilité.\n\nC’est irréversible.`)) return null;
+  const r = await api.supprimerClient(uid);
+  if (r.garde) window.alert(`« ${nom} » est supprimé. Ses bons de commande et contacts livrés sont conservés.`);
+  return r;
+}
 export const nbAFaire = (contacts) => (contacts || []).filter((c) => aRappeler(c) || aRelancer(c) || rdvDuJour(c)).length;
 
 function lisible(error) {
   const m = String(error?.message || error || '');
   if (error?.code === '23505') return 'Ce numéro est déjà sur une autre fiche.';
+  if (m.includes('crm_commande_ouverte')) return 'Ce client a une commande en cours de livraison. Terminez-la d’abord, puis supprimez-le.';
   if (m.includes('crm_client')) return 'C’est un client : sa fiche ne se supprime pas, ses commandes doivent rester.';
   if (m.includes('interdit')) return 'Fiche introuvable, ou accès expiré : rechargez la page.';
   return `Pas enregistré. Réessayez dans un instant.${m ? ` (${m.slice(0, 120)})` : ''}`;
@@ -86,6 +94,8 @@ const vraie = {
   // Éteindre le bouton classe aussi la demande entrante comme traitée, sinon la fiche resterait « à rappeler ».
   async rappeler(id, oui) { const le = new Date().toISOString(); return this.modifier(id, oui ? { a_rappeler_le: le } : { a_rappeler_le: null, traite_le: le }); },
   supprimer: async (id) => retour(await db.rpc('crm_supprimer', { p_contact: id })),
+  // Rend aussi garde : true si ses bons de commande et contacts livrés ont été conservés (comptabilité).
+  async supprimerClient(uid) { const { data, error } = await db.rpc('crm_supprimer_client', { p_client: uid }); return error ? { error: lisible(error) } : { ok: true, garde: data === 'pieces_gardees' }; },
   modifierNote: async (id, texte) => retour(await db.from('crm_journal').update({ texte }).eq('id', id).select('id').single()),
   supprimerNote: async (id) => retour(await db.from('crm_journal').delete().eq('id', id).select('id').single()),
   async actualiserMeta() {
