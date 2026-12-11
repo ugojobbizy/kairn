@@ -5,6 +5,11 @@ import { db, appareilHeaders } from '../espace/db.js';
 // Toutes les écritures rendent { error } (texte lisible) ou { ok: true, … }. En aperçu de développement, tout vit en mémoire.
 
 export const STATUTS = { nouveau: 'Nouveau', contacte: 'Contacté', discussion: 'En discussion', rdv: 'RDV', offre: 'Offre envoyée', client: 'Client', perdu: 'Perdu' };
+// Deux catégories séparées (Ugo, 11/12/2026) : un prospect avance dans ETAPES_PROSPECT, un client dans ETAPES_CLIENT.
+export const { client: _client, ...ETAPES_PROSPECT } = STATUTS;
+export const ETAPES_CLIENT = { onboarding: 'Onboarding', preparation: 'Pubs en préparation', en_ligne: 'Campagne en ligne', renouveler: 'À renouveler', arrete: 'Arrêté' };
+export const estClient = (c) => c.statut === 'client';
+export const etapeDe = (c) => (estClient(c) ? c.etape_client || 'onboarding' : c.statut);
 export const ORIGINES = { site: 'Site', meta: 'Pub Meta', appel_froid: 'Appel à froid', whatsapp: 'WhatsApp', linkedin: 'LinkedIn', email: 'E-mail', recommandation: 'Recommandation', reseau: 'Réseau, salon', autre: 'Autre' };
 export const TYPES = ['Artisan', 'PME', 'Réseau ou franchise', 'Régie', 'Agence', 'Courtier', 'Apporteur d’affaires', 'Autre'];
 export const METIERS = { PAC: 'Pompe à chaleur', ITE: 'Isolation extérieure', COMBLES: 'Combles', PPV: 'Solaire', TOITURE: 'Toiture', MENUISERIE: 'Fenêtres', AUTRE: 'Autre' };
@@ -27,7 +32,9 @@ export const lienWhatsApp = (t) => { const n = String(t).replace(/[^\d+]/g, '');
 export const nomContact = (c) => [c.prenom, c.nom].filter(Boolean).join(' ');
 export const titreContact = (c) => c.entreprise || nomContact(c) || c.telephone || c.email || 'Sans nom';
 
-export const aRappeler = (c) => Boolean(c.demande_le) && (!c.traite_le || c.traite_le < c.demande_le) && !c.ne_plus_contacter;
+// À rappeler : demande entrante pas encore traitée, ou bouton « À rappeler » allumé à la main (a_rappeler_le).
+export const demandeEnAttente = (c) => Boolean(c.demande_le) && (!c.traite_le || c.traite_le < c.demande_le);
+export const aRappeler = (c) => (demandeEnAttente(c) || Boolean(c.a_rappeler_le)) && !c.ne_plus_contacter;
 export const aRelancer = (c) => Boolean(c.relance_le) && c.relance_le <= jourLocal() && !c.ne_plus_contacter;
 export const rdvDuJour = (c) => Boolean(c.rdv_le) && jourLocal(new Date(c.rdv_le)) === jourLocal();
 export const nbAFaire = (contacts) => (contacts || []).filter((c) => aRappeler(c) || aRelancer(c) || rdvDuJour(c)).length;
@@ -75,6 +82,9 @@ const vraie = {
   modifier: async (id, f) => retour(await db.from('crm_contacts').update({ ...f, maj_le: new Date().toISOString() }).eq('id', id).select('id').single()),
   noter: async (id, type, texte, relance, rdv) => retour(await db.rpc('crm_noter', { p_contact: id, p_type: type, p_texte: texte || null, p_relance: relance || null, p_rdv: rdv || null })),
   statut: async (id, statut, motif) => retour(await db.rpc('crm_changer_statut', { p_contact: id, p_statut: statut, p_motif: motif || null })),
+  etape: async (id, etape) => retour(await db.rpc('crm_changer_etape', { p_contact: id, p_etape: etape })),
+  // Éteindre le bouton classe aussi la demande entrante comme traitée, sinon la fiche resterait « à rappeler ».
+  async rappeler(id, oui) { const le = new Date().toISOString(); return this.modifier(id, oui ? { a_rappeler_le: le } : { a_rappeler_le: null, traite_le: le }); },
   supprimer: async (id) => retour(await db.rpc('crm_supprimer', { p_contact: id })),
   modifierNote: async (id, texte) => retour(await db.from('crm_journal').update({ texte }).eq('id', id).select('id').single()),
   supprimerNote: async (id) => retour(await db.from('crm_journal').delete().eq('id', id).select('id').single()),

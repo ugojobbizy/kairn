@@ -1,51 +1,67 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { DndContext, DragOverlay, MouseSensor, useDraggable, useDroppable, useSensor, useSensors } from '@dnd-kit/core';
+import { DndContext, DragOverlay, MouseSensor, pointerWithin, useDraggable, useDroppable, useSensor, useSensors } from '@dnd-kit/core';
 import { euro, dateFr, dateHeure } from '../espace/db.js';
 import { statsClient } from './clients.jsx';
-import { STATUTS, ORIGINES, METIERS, MOTIFS_PERTE, aRappeler, aRelancer, rdvDuJour, nbAFaire, jourFr, jourLocal, lienTel, lienWhatsApp, nomContact, titreContact, cleTel } from './crm-db.js';
+import { ETAPES_PROSPECT, ETAPES_CLIENT, estClient, etapeDe, demandeEnAttente, ORIGINES, METIERS, MOTIFS_PERTE, aRappeler, aRelancer, rdvDuJour, nbAFaire, jourFr, jourLocal, lienTel, lienWhatsApp, nomContact, titreContact, cleTel } from './crm-db.js';
 import { FormulaireFiche } from './crm-fiche.jsx';
+import { BoutonRappel, IcoTel } from './crm-rappel.jsx';
 import './crm.css';
 
 // CRM d'Ugo dans Kairn Admin (07/12/2026). Les demandes du site et des pubs Kairn arrivent seules, le démarchage se note dans la fiche.
-// Quatre vues : À faire (demandes à rappeler, relances, RDV du jour), Tous, Pipeline, Campagnes.
+// Deux catégories séparées, Prospects et Clients (Ugo, 11/12/2026), chacune avec ses étapes.
+// Vues : À faire (à rappeler, relances, RDV du jour), tableau par étape, liste, et Campagnes pour les prospects.
 
-const VUES = [['a_faire', 'À faire'], ['tous', 'Tous'], ['pipeline', 'Pipeline'], ['campagnes', 'Campagnes']];
+const VUES = {
+  prospects: [['a_faire', 'À faire'], ['pipeline', 'Pipeline'], ['tous', 'Tous les prospects'], ['campagnes', 'Campagnes']],
+  clients: [['a_faire', 'À faire'], ['pipeline', 'Suivi'], ['tous', 'Tous les clients']],
+};
 const origine = (c) => (c.origine === 'meta' && c.campagne ? c.campagne : ORIGINES[c.origine] || c.origine);
 const sansAccent = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 
 export function Crm({ data, crm }) {
   const [params, setParams] = useSearchParams();
-  const vue = params.get('vue') || 'a_faire';
+  const cat = params.get('cat') === 'clients' ? 'clients' : 'prospects';
+  const vues = VUES[cat];
+  const vue = vues.some(([k]) => k === params.get('vue')) ? params.get('vue') : 'a_faire';
   const navigate = useNavigate();
   const [nouveau, setNouveau] = useState(false);
   const { contacts, error, reload, api, etat, rejets } = crm;
   const aller = (id) => navigate(`/gestion/crm/${id}`);
-  const n = nbAFaire(contacts);
+  const parCat = useMemo(() => ({ clients: (contacts || []).filter(estClient), prospects: (contacts || []).filter((c) => !estClient(c)) }), [contacts]);
+  const liste = parCat[cat];
+  const n = nbAFaire(liste);
+  const client = cat === 'clients';
+  // Changer de catégorie garde la vue (À faire, tableau, liste) et vide les filtres : les étapes ne sont pas les mêmes.
+  const choisir = (k) => { setNouveau(false); setParams((p) => { const q = new URLSearchParams(); if (p.has('apercu')) q.set('apercu', ''); q.set('cat', k); q.set('vue', vue); return q; }, { replace: true }); };
   return (
     <>
       <header className="ec-head ec-head-row">
-        <div><h1>CRM</h1><p>Vos demandes entrantes et les pros que vous démarchez, avec la trace de chaque échange.</p></div>
-        <button type="button" className="ec-btn" onClick={() => setNouveau((x) => !x)}>{nouveau ? 'Fermer' : 'Nouvelle fiche'}</button>
+        <div><h1>CRM</h1><p>{client ? 'Vos clients signés : où en est chaque campagne, et qui rappeler.' : 'Les demandes entrantes et les pros que vous démarchez, jusqu’à la signature.'}</p></div>
+        <button type="button" className="ec-btn" onClick={() => setNouveau((x) => !x)}>{nouveau ? 'Fermer' : client ? 'Nouveau client' : 'Nouveau prospect'}</button>
       </header>
+      <div className="cr-cats" role="group" aria-label="Catégorie">{[['prospects', 'Prospects'], ['clients', 'Clients']].map(([k, t]) => {
+        const r = parCat[k].filter(aRappeler).length;
+        return <button type="button" key={k} aria-pressed={cat === k} className={`is-${k}${cat === k ? ' is-on' : ''}`} onClick={() => choisir(k)}><b>{t}</b><span>{contacts ? parCat[k].length : '·'}</span>{r > 0 && <em>{r} à rappeler</em>}</button>;
+      })}</div>
       {error && <p className="ec-err" role="alert">{error}</p>}
       {etat?.erreur && <p className="cr-alerte" role="alert"><b>Pubs Meta : la dernière lecture a échoué.</b> {etat.erreur}{etat.ok_le && ` Dernière réussite : ${dateHeure(etat.ok_le)}.`}</p>}
       {rejets.length > 0 && <div className="cr-alerte" role="alert"><b>{rejets.length} demande{rejets.length > 1 ? 's' : ''} non rangée{rejets.length > 1 ? 's' : ''}.</b><ul>{rejets.slice(0, 5).map((r) => <li key={r.id}>{dateHeure(r.le)} · {r.source_table} {r.source_id} · {r.motif}</li>)}</ul></div>}
-      {nouveau && <FormulaireFiche creation api={api} onFait={async (id) => { await reload(); aller(id); }} />}
-      <div className="ec-tabs">{VUES.map(([k, t]) => (
+      {nouveau && <FormulaireFiche key={cat} creation client={client} api={api} onFait={async (id) => { await reload(); aller(id); }} />}
+      <div className="ec-tabs">{vues.map(([k, t]) => (
         <button type="button" key={k} className={vue === k ? 'is-on' : ''} onClick={() => setParams((p) => { p.set('vue', k); return p; }, { replace: true })}>{t}{k === 'a_faire' && n > 0 && <b>{n}</b>}</button>
       ))}</div>
       {!contacts ? !error && <p className="ec-note">Chargement…</p>
-        : vue === 'tous' ? <Tous contacts={contacts} aller={aller} params={params} setParams={setParams} />
-          : vue === 'pipeline' ? <Pipeline contacts={contacts} crm={crm} aller={aller} />
+        : vue === 'tous' ? <Tous key={cat} contacts={liste} client={client} crm={crm} aller={aller} params={params} setParams={setParams} />
+          : vue === 'pipeline' ? <Pipeline key={cat} contacts={liste} client={client} crm={crm} aller={aller} />
             : vue === 'campagnes' ? <Campagnes crm={crm} data={data} />
-              : <AFaire contacts={contacts} />}
+              : <AFaire contacts={liste} client={client} crm={crm} />}
     </>
   );
 }
 
 // ─ À faire ─
-function Carte({ c, raison, alerte }) {
+function Carte({ c, crm, raison, alerte }) {
   return (
     <article className="cr-carte">
       <Link to={`/gestion/crm/${c.id}`} className="cr-carte-corps">
@@ -58,55 +74,60 @@ function Carte({ c, raison, alerte }) {
         {c.telephone && <a className="ec-btn" href={lienTel(c.telephone)}>Appeler</a>}
         {c.telephone && <a className="ec-btn-ghost" href={lienWhatsApp(c.telephone)} target="_blank" rel="noopener noreferrer">WhatsApp</a>}
         <Link className="ec-btn-ghost" to={`/gestion/crm/${c.id}`}>Noter</Link>
+        <BoutonRappel c={c} crm={crm} petit fait />
       </div>
     </article>
   );
 }
-function AFaire({ contacts }) {
+function AFaire({ contacts, client, crm }) {
+  const arrivee = (c) => [c.a_rappeler_le, demandeEnAttente(c) && c.demande_le].filter(Boolean).sort().pop();
+  const pourquoi = (c) => (demandeEnAttente(c) ? `${origine(c)} · reçue le ${dateHeure(c.demande_le)}` : `Noté à rappeler le ${dateHeure(c.a_rappeler_le)}`);
   const auj = jourLocal();
-  const demandes = contacts.filter(aRappeler).sort((a, b) => b.demande_le.localeCompare(a.demande_le));
+  const demandes = contacts.filter(aRappeler).sort((a, b) => arrivee(b).localeCompare(arrivee(a)));
   const rdv = contacts.filter((c) => rdvDuJour(c) && !aRappeler(c)).sort((a, b) => a.rdv_le.localeCompare(b.rdv_le));
   const relances = contacts.filter((c) => aRelancer(c) && !aRappeler(c) && !rdvDuJour(c)).sort((a, b) => a.relance_le.localeCompare(b.relance_le));
   const heure = (d) => new Date(d).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-  if (!demandes.length && !rdv.length && !relances.length) return <div className="ec-card ec-empty"><p><b>Rien à faire aujourd’hui.</b></p><p>Les nouvelles demandes et vos relances s’affichent ici.</p></div>;
+  if (!demandes.length && !rdv.length && !relances.length) return <div className="ec-card ec-empty"><p><b>Rien à faire aujourd’hui.</b></p><p>{client ? 'Les clients à rappeler et vos relances s’affichent ici.' : 'Les nouvelles demandes, les « À rappeler » et vos relances s’affichent ici.'}</p></div>;
   return (
     <>
-      {demandes.length > 0 && <><p className="ec-label">Demandes à rappeler ({demandes.length})</p><div className="cr-cartes">{demandes.map((c) => <Carte key={c.id} c={c} raison={`${origine(c)} · reçue le ${dateHeure(c.demande_le)}${c.rdv_le ? ` · RDV le ${dateHeure(c.rdv_le)}` : ''}`} alerte />)}</div></>}
-      {rdv.length > 0 && <><p className="ec-label">Rendez-vous du jour ({rdv.length})</p><div className="cr-cartes">{rdv.map((c) => <Carte key={c.id} c={c} raison={`Aujourd’hui à ${heure(c.rdv_le)}`} />)}</div></>}
-      {relances.length > 0 && <><p className="ec-label">À relancer ({relances.length})</p><div className="cr-cartes">{relances.map((c) => <Carte key={c.id} c={c} raison={c.relance_le < auj ? `En retard, prévu le ${jourFr(c.relance_le)}` : 'Prévu aujourd’hui'} alerte={c.relance_le < auj} />)}</div></>}
+      {demandes.length > 0 && <><p className="ec-label">À rappeler ({demandes.length})</p><div className="cr-cartes">{demandes.map((c) => <Carte key={c.id} c={c} crm={crm} raison={`${pourquoi(c)}${c.rdv_le ? ` · RDV le ${dateHeure(c.rdv_le)}` : ''}`} alerte />)}</div></>}
+      {rdv.length > 0 && <><p className="ec-label">Rendez-vous du jour ({rdv.length})</p><div className="cr-cartes">{rdv.map((c) => <Carte key={c.id} c={c} crm={crm} raison={`Aujourd’hui à ${heure(c.rdv_le)}`} />)}</div></>}
+      {relances.length > 0 && <><p className="ec-label">À relancer ({relances.length})</p><div className="cr-cartes">{relances.map((c) => <Carte key={c.id} c={c} crm={crm} raison={c.relance_le < auj ? `En retard, prévu le ${jourFr(c.relance_le)}` : 'Prévu aujourd’hui'} alerte={c.relance_le < auj} />)}</div></>}
     </>
   );
 }
 
 // ─ Tous ─
-function Tous({ contacts, aller, params, setParams }) {
+function Tous({ contacts, client, crm, aller, params, setParams }) {
+  const etapes = client ? ETAPES_CLIENT : ETAPES_PROSPECT;
   const f = (k) => params.get(k) || '';
   const set = (k) => (e) => { const v = e.target.value; setParams((p) => { if (v) p.set(k, v); else p.delete(k); return p; }, { replace: true }); };
   const q = sansAccent(f('q').trim()); const chiffres = f('q').replace(/\D/g, '');
   const telCherche = cleTel(chiffres) || (chiffres.length >= 4 ? chiffres.replace(/^0/, '') : null);
-  const rows = useMemo(() => contacts.filter((c) => (!f('statut') || c.statut === f('statut')) && (!f('metier') || c.metiers.includes(f('metier'))) && (!f('origine') || c.origine === f('origine'))
+  const rows = useMemo(() => contacts.filter((c) => (!f('statut') || etapeDe(c) === f('statut')) && (!f('metier') || c.metiers.includes(f('metier'))) && (!f('origine') || c.origine === f('origine'))
     && (!q || sansAccent([c.entreprise, c.prenom, c.nom, c.email, c.ville, c.code_postal, c.activite, c.siret].join(' ')).includes(q) || (telCherche && String(c.telephone || '').replace(/\D/g, '').includes(telCherche)))), [contacts, params]); // eslint-disable-line react-hooks/exhaustive-deps
   const choix = (k, t, o) => <label><span>{t}</span><select value={f(k)} onChange={set(k)}><option value="">Tous</option>{Object.entries(o).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>;
   return (
     <>
       <div className="ec-filters cr-filtres">
         <label className="is-wide"><span>Recherche</span><input type="search" value={f('q')} onChange={set('q')} placeholder="Nom, société, téléphone, ville" /></label>
-        {choix('statut', 'Statut', STATUTS)}{choix('metier', 'Métier', METIERS)}{choix('origine', 'Origine', ORIGINES)}
+        {choix('statut', 'Étape', etapes)}{choix('metier', 'Métier', METIERS)}{choix('origine', 'Origine', ORIGINES)}
       </div>
-      {rows.length === 0 ? <div className="ec-card ec-empty"><p>{contacts.length ? 'Aucune fiche ne correspond.' : 'Aucune fiche pour l’instant.'}</p></div> : (
+      {rows.length === 0 ? <div className="ec-card ec-empty"><p>{contacts.length ? 'Aucune fiche ne correspond.' : client ? 'Aucun client pour l’instant.' : 'Aucun prospect pour l’instant.'}</p></div> : (
         <>
           <div className="ec-card ec-table-wrap">
             <table className="ec-table ec-table-click cr-table">
-              <thead><tr><th>Société</th><th>Téléphone</th><th>Métier</th><th>Statut</th><th>Dernier échange</th><th>Relance</th><th>Origine</th></tr></thead>
+              <thead><tr><th>Société</th><th>Téléphone</th><th>Métier</th><th>Étape</th><th>Dernier échange</th><th>Relance</th><th>Origine</th><th>À rappeler</th></tr></thead>
               <tbody>{rows.slice(0, 300).map((c) => (
-                <tr key={c.id} onClick={() => aller(c.id)}>
+                <tr key={c.id} className={aRappeler(c) ? 'cr-ligne-rappel' : ''} onClick={() => aller(c.id)}>
                   <td><Link to={`/gestion/crm/${c.id}`} onClick={(e) => e.stopPropagation()}><b>{titreContact(c)}</b></Link><small className="ec-block">{[c.entreprise && nomContact(c), c.ville].filter(Boolean).join(' · ')}</small></td>
                   <td>{c.telephone ? <a href={lienTel(c.telephone)} onClick={(e) => e.stopPropagation()}>{c.telephone}</a> : '·'}</td>
                   <td>{c.metiers.join(', ') || '·'}</td>
-                  <td><span className={`cr-st is-${c.statut}`}>{STATUTS[c.statut]}</span>{c.ne_plus_contacter && <small className="ec-block cr-stop">Ne plus contacter</small>}</td>
+                  <td><span className={`cr-st is-${etapeDe(c)}`}>{etapes[etapeDe(c)]}</span>{c.ne_plus_contacter && <small className="ec-block cr-stop">Ne plus contacter</small>}</td>
                   <td className="ec-wrap">{c.dernier_contact_le && <small>{dateFr(c.dernier_contact_le)}</small>}<span className="cr-echange">{c.dernier_echange || (c.dernier_contact_le ? '' : '·')}</span></td>
                   <td>{c.relance_le ? <span className={aRelancer(c) ? 'cr-retard' : ''}>{jourFr(c.relance_le)}</span> : '·'}</td>
                   <td className="ec-wrap">{origine(c)}</td>
+                  <td onClick={(e) => e.stopPropagation()}><BoutonRappel c={c} crm={crm} petit /></td>
                 </tr>
               ))}</tbody>
             </table>
@@ -118,45 +139,86 @@ function Tous({ contacts, aller, params, setParams }) {
   );
 }
 
-// ─ Pipeline : glisser une fiche change son statut (souris) ; au doigt, le statut se change dans la fiche. ─
-function FichePipeline({ c, aller, fantome }) {
-  const { attributes, listeners, setNodeRef, isDragging } = useDraggable({ id: c.id });
+// ─ Tableau par étape : glisser une fiche change son étape (souris) ; au doigt, l'étape se change dans la fiche. ─
+const court = (d) => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+function FichePipeline({ c, crm, aller, fantome }) {
+  const { listeners, setNodeRef, isDragging } = useDraggable({ id: c.id, disabled: fantome });
+  const rappel = aRappeler(c);
+  const passe = c.rdv_le && new Date(c.rdv_le) < new Date();
+  const dates = [
+    rdvDuJour(c) ? ['RDV aujourd’hui', 'is-fort'] : c.rdv_le && c.statut === 'rdv' && [`RDV ${passe ? 'passé, ' : ''}${court(c.rdv_le)}`, passe ? 'is-retard' : ''],
+    c.relance_le && [`Relance ${court(`${c.relance_le.slice(0, 10)}T12:00`)}`, aRelancer(c) ? 'is-retard' : ''],
+    c.statut === 'perdu' && c.motif_perte && [c.motif_perte, ''],
+    c.ne_plus_contacter && ['Ne plus contacter', 'is-retard'],
+  ].filter(Boolean);
   return (
-    <button type="button" ref={fantome ? undefined : setNodeRef} {...(fantome ? {} : { ...attributes, ...listeners })} className={`cr-pf${isDragging && !fantome ? ' is-parti' : ''}`} onClick={() => aller?.(c.id)}>
-      <b>{titreContact(c)}</b>
-      <span>{[c.entreprise && nomContact(c), c.metiers.join(', ')].filter(Boolean).join(' · ') || origine(c)}</span>
-      {aRappeler(c) ? <em>À rappeler</em> : c.relance_le && <span className={aRelancer(c) ? 'cr-retard' : ''}>Relance {jourFr(c.relance_le)}</span>}
-    </button>
+    <article ref={fantome ? undefined : setNodeRef} {...(fantome ? {} : listeners)} className={`cr-pf${isDragging && !fantome ? ' is-parti' : ''}${rappel ? ' is-rappel' : ''}${fantome ? ' is-fantome' : ''}`}>
+      <button type="button" className="cr-pf-corps" onClick={() => aller?.(c.id)}>
+        <b>{titreContact(c)}</b>
+        {c.entreprise && nomContact(c) && <span>{nomContact(c)}</span>}
+        {c.dernier_echange && <span className="cr-pf-mot">{c.dernier_echange}</span>}
+        <span className="cr-pf-puces">
+          {c.metiers.map((m) => <i key={m}>{METIERS[m] || m}</i>)}
+          {c.metiers.length === 0 && <i>{origine(c)}</i>}
+          {dates.map(([t, k]) => <i key={t} className={k}>{t}</i>)}
+        </span>
+      </button>
+      <div className="cr-pf-actions">
+        <BoutonRappel c={c} crm={crm} petit />
+        {c.telephone && !c.ne_plus_contacter && <a className="cr-ico" href={lienTel(c.telephone)} draggable={false} aria-label={`Appeler ${titreContact(c)}`} title="Appeler"><IcoTel /></a>}
+      </div>
+    </article>
   );
 }
-function Colonne({ k, titre, fiches, aller }) {
+function Colonne({ k, titre, fiches, crm, aller }) {
   const { setNodeRef, isOver } = useDroppable({ id: k });
-  return <section ref={setNodeRef} className={`cr-col${isOver ? ' is-over' : ''}`} aria-label={titre}><h2>{titre}<span>{fiches.length}</span></h2>{fiches.slice(0, 100).map((c) => <FichePipeline key={c.id} c={c} aller={aller} />)}{fiches.length > 100 && <p className="ec-note">Et {fiches.length - 100} autres, dans Tous.</p>}</section>;
+  return (
+    <section ref={setNodeRef} className={`cr-col is-${k}${isOver ? ' is-over' : ''}`} aria-label={titre}>
+      <h2>{titre}<span>{fiches.length}</span></h2>
+      {fiches.slice(0, 100).map((c) => <FichePipeline key={c.id} c={c} crm={crm} aller={aller} />)}
+      {fiches.length === 0 && <p className="cr-vide">Glissez une fiche ici</p>}
+      {fiches.length > 100 && <p className="ec-note">Et {fiches.length - 100} autres, dans la liste.</p>}
+    </section>
+  );
 }
-function Pipeline({ contacts, crm, aller }) {
+function ZoneClient() {
+  const { setNodeRef, isOver } = useDroppable({ id: 'client' });
+  return <div ref={setNodeRef} className={`cr-zone-client${isOver ? ' is-over' : ''}`}>Signé ? Déposez la fiche ici pour la passer en client</div>;
+}
+function Pipeline({ contacts, client, crm, aller }) {
   const sensors = useSensors(useSensor(MouseSensor, { activationConstraint: { distance: 8 } }));
   const [tenu, setTenu] = useState(null);
   const [perte, setPerte] = useState(null);
+  const [seuls, setSeuls] = useState(false);
   const [err, setErr] = useState('');
-  async function changer(c, statut, motif) {
-    setErr(''); setPerte(null);
-    const r = await crm.api.statut(c.id, statut, motif);
-    if (r.error) setErr(r.error);
+  const [ok, setOk] = useState('');
+  const nRappel = contacts.filter(aRappeler).length;
+  // Les « à rappeler » remontent en haut de leur colonne.
+  const visibles = (seuls ? contacts.filter(aRappeler) : contacts).slice().sort((a, b) => aRappeler(b) - aRappeler(a));
+  async function changer(c, etape, motif) {
+    setErr(''); setOk(''); setPerte(null);
+    const r = client ? await crm.api.etape(c.id, etape) : await crm.api.statut(c.id, etape, motif);
+    if (r.error) setErr(r.error); else if (!client && etape === 'client') setOk(`« ${titreContact(c)} » est passé dans Clients.`);
     crm.reload();
   }
   function poser({ active, over }) {
     setTenu(null);
     const c = contacts.find((x) => x.id === active.id);
-    if (!over || !c || c.statut === over.id) return;
+    if (!over || !c || etapeDe(c) === over.id) return;
     if (over.id === 'perdu') setPerte(c); else changer(c, over.id);
   }
   return (
     <>
-      {err && <p className="ec-err" role="alert">{err}</p>}
+      <div className="cr-outils" role="group" aria-label="Filtrer">
+        <button type="button" aria-pressed={!seuls} className={`cr-puce${!seuls ? ' is-on' : ''}`} onClick={() => setSeuls(false)}>Tout ({contacts.length})</button>
+        <button type="button" aria-pressed={seuls} className={`cr-puce is-rappel${seuls ? ' is-on' : ''}`} onClick={() => setSeuls(true)}><IcoTel />À rappeler ({nRappel})</button>
+      </div>
+      {err && <p className="ec-err" role="alert">{err}</p>}{ok && <p className="ec-ok" role="status">{ok}</p>}
       {perte && <div className="ec-card cr-perte"><b>Pourquoi « {titreContact(perte)} » est perdu ?</b><div className="cr-puces">{MOTIFS_PERTE.map((m) => <button type="button" key={m} className="cr-puce" onClick={() => changer(perte, 'perdu', m)}>{m}</button>)}<button type="button" className="ec-link-btn" onClick={() => setPerte(null)}>Annuler</button></div></div>}
-      <DndContext sensors={sensors} onDragStart={({ active }) => setTenu(contacts.find((c) => c.id === active.id))} onDragEnd={poser} onDragCancel={() => setTenu(null)}>
-        <div className="cr-pipeline">{Object.entries(STATUTS).map(([k, t]) => <Colonne key={k} k={k} titre={t} fiches={contacts.filter((c) => c.statut === k)} aller={aller} />)}</div>
-        <DragOverlay>{tenu && <FichePipeline c={tenu} fantome />}</DragOverlay>
+      <DndContext sensors={sensors} collisionDetection={pointerWithin} onDragStart={({ active }) => setTenu(contacts.find((c) => c.id === active.id))} onDragEnd={poser} onDragCancel={() => setTenu(null)}>
+        <div className="cr-pipeline">{Object.entries(client ? ETAPES_CLIENT : ETAPES_PROSPECT).map(([k, t]) => <Colonne key={k} k={k} titre={t} fiches={visibles.filter((c) => etapeDe(c) === k)} crm={crm} aller={aller} />)}</div>
+        {!client && tenu && <ZoneClient />}
+        <DragOverlay>{tenu && <FichePipeline c={tenu} crm={crm} fantome />}</DragOverlay>
       </DndContext>
     </>
   );

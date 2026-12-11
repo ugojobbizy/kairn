@@ -80,7 +80,7 @@ function Dashboard({ data, tickets, crm }) {
         <Link to="/gestion/campagnes" className={`ec-kpi${aLancer ? ' is-alert' : ''}`}><b>Campagnes à lancer</b><span>Demandes reçues ou en préparation</span><strong>{aLancer}</strong></Link>
         <Link to="/gestion/tickets" className={`ec-kpi${tickets ? ' is-alert' : ''}`}><b>Messages clients</b><span>Tickets non lus</span><strong>{tickets}</strong></Link>
         <Link to="/gestion/litiges" className={`ec-kpi${attente ? ' is-alert' : ''}`}><b>Litiges en attente</b><span>À arbitrer</span><strong>{attente}</strong></Link>
-        <Link to="/gestion/crm" className={`ec-kpi${demandes ? ' is-alert' : ''}`}><b>CRM</b><span>Demandes à rappeler et relances</span><strong>{demandes}</strong></Link>
+        <Link to="/gestion/crm" className={`ec-kpi${demandes ? ' is-alert' : ''}`}><b>CRM</b><span>À rappeler, relances et RDV du jour</span><strong>{demandes}</strong></Link>
       </div>
       <div className="ec-kpis">
         <Link to="/gestion/commandes" className={`ec-kpi${aValider ? ' is-alert' : ''}`}><b>Bons de commande à émettre</b><span>Pré-commandes sans BDC</span><strong>{aValider}</strong></Link>

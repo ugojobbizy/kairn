@@ -2,7 +2,8 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { dateHeure } from '../espace/db.js';
 import { ouvrirCompte } from './clients.jsx';
-import { STATUTS, ORIGINES, TYPES, METIERS, MOTIFS_PERTE, ECHANGES, CHAMPS_ENTREPRISE, CHAMPS_CONTACT, aRappeler, aRelancer, chercherEntreprise, dansJours, jourFr, jourLocal, lienTel, lienWhatsApp, nomContact, titreContact } from './crm-db.js';
+import { STATUTS, ETAPES_PROSPECT, ETAPES_CLIENT, estClient, etapeDe, demandeEnAttente, ORIGINES, TYPES, METIERS, MOTIFS_PERTE, ECHANGES, CHAMPS_ENTREPRISE, CHAMPS_CONTACT, aRappeler, aRelancer, chercherEntreprise, dansJours, jourFr, jourLocal, lienTel, lienWhatsApp, nomContact, titreContact } from './crm-db.js';
+import { BoutonRappel } from './crm-rappel.jsx';
 import './crm.css';
 
 // Fiche d'un contact du CRM : qui il est, ce qu'on s'est dit, quoi faire ensuite (07/12/2026, demande d'Ugo :
@@ -14,7 +15,7 @@ const enBase = (f) => Object.fromEntries(Object.entries(f).map(([k, v]) => [k, k
 const adresseSite = (s) => (/^https?:\/\//i.test(s) ? s : `https://${s}`);
 
 // ─ Création et modification ─
-export function FormulaireFiche({ creation, contact, api, onFait, onAnnuler }) {
+export function FormulaireFiche({ creation, client, contact, api, onFait, onAnnuler }) {
   const [f, setF] = useState(() => enTexte(contact || { origine: 'appel_froid' }));
   const [note, setNote] = useState('');
   const [q, setQ] = useState('');
@@ -38,7 +39,7 @@ export function FormulaireFiche({ creation, contact, api, onFait, onAnnuler }) {
     const b = enBase(f);
     if (!b.entreprise && !b.nom && !b.prenom && !b.telephone) { setErr({ error: 'Il faut au moins un nom, une entreprise ou un téléphone.' }); return; }
     setBusy(true); setErr(null);
-    const r = creation ? await api.creer(b) : await api.modifier(contact.id, b);
+    const r = creation ? await api.creer(client ? { ...b, statut: 'client' } : b) : await api.modifier(contact.id, b);
     if (r.error) { setBusy(false); setErr(r); return; }
     if (creation && note.trim()) {
       const n = await api.noter(r.id, 'note', note.trim());
@@ -106,6 +107,7 @@ function Saisie({ contact, api, apres }) {
 }
 
 // ─ Historique (aussi affiché dans la fiche client) ─
+const LIBELLES = { ...STATUTS, ...ETAPES_CLIENT };
 const TITRES = { demande: 'Demande reçue', note: 'Note', statut: 'Statut', client: 'Client', ...ECHANGES };
 function Evenement({ j, api, apres }) {
   const [edit, setEdit] = useState(null);
@@ -115,7 +117,7 @@ function Evenement({ j, api, apres }) {
   async function faire(p) { const r = await p; if (r.error) setErr(r.error); else { setEdit(null); setErr(''); apres(); } }
   return (
     <li className={`cr-ev is-${j.type}`}>
-      <div className="cr-ev-tete"><b>{j.type === 'statut' ? `${STATUTS[de] || de} → ${STATUTS[vers] || vers}` : TITRES[j.type]}</b><time dateTime={j.le}>{dateHeure(j.le)}</time></div>
+      <div className="cr-ev-tete"><b>{j.type === 'statut' ? `${LIBELLES[de] || de} → ${LIBELLES[vers] || vers}` : TITRES[j.type]}</b><time dateTime={j.le}>{dateHeure(j.le)}</time></div>
       {edit !== null ? (
         <div className="ec-field"><textarea rows={3} aria-label="Modifier la note" value={edit} onChange={(e) => setEdit(e.target.value)} /><div className="cr-form-fin"><button type="button" className="ec-link-btn" onClick={() => faire(api.modifierNote(j.id, edit.trim() || null))}>Enregistrer</button><button type="button" className="ec-link-btn" onClick={() => setEdit(null)}>Annuler</button></div></div>
       ) : j.texte && <p>{j.texte}</p>}
@@ -162,11 +164,19 @@ export function FicheCrm({ crm, reloadAdmin, apercu }) {
 
   async function faire(p, ok = '') { setErr(''); setMsg(''); const r = await p; if (r.error) { setErr(r.error); return false; } setMsg(ok); await reload(); return true; }
   const changer = (s, motif) => { setPerte(false); return faire(api.statut(c.id, s, motif)); };
+  const client = estClient(c);
+  const etapes = client ? ETAPES_CLIENT : ETAPES_PROSPECT;
+  const etape = etapeDe(c);
+  const liste = `/gestion/crm?cat=${client ? 'clients' : 'prospects'}`;
+  function avancer(k) {
+    if (k === etape) return;
+    if (client) faire(api.etape(c.id, k)); else if (k === 'perdu') setPerte(true); else changer(k);
+  }
   async function supprimer() {
     if (!window.confirm(`Supprimer définitivement la fiche « ${titreContact(c)} », son historique et ses demandes du site ?\n\nC’est irréversible.`)) return;
     const r = await api.supprimer(c.id);
     if (r.error) { setErr(r.error); return; }
-    await reload(); reloadAdmin(); navigate('/gestion/crm');
+    await reload(); reloadAdmin(); navigate(liste);
   }
   async function creerClient() {
     setErr(''); setMsg('');
@@ -195,10 +205,11 @@ export function FicheCrm({ crm, reloadAdmin, apercu }) {
   const infos = (champs) => <dl className="cr-infos">{champs.map(([k, t]) => { const v = valeur(k); return <div key={k}><dt>{t}</dt><dd>{v || <span className="ec-muted">À compléter</span>}</dd></div>; })}</dl>;
   return (
     <>
-      <Link to="/gestion/crm" className="ec-back" onClick={(e) => { if (window.history.state?.idx > 0) { e.preventDefault(); navigate(-1); } }}>← Retour</Link>
+      <Link to={liste} className="ec-back" onClick={(e) => { if (window.history.state?.idx > 0) { e.preventDefault(); navigate(-1); } }}>← Retour</Link>
       <header className="ec-head ec-head-row">
-        <div><h1>{titreContact(c)}</h1><p>{[c.entreprise && nomContact(c), c.fonction, c.ville].filter(Boolean).join(' · ')}</p></div>
+        <div><span className={`cr-cat${client ? ' is-client' : ''}`}>{client ? 'Client' : 'Prospect'}</span><h1>{titreContact(c)}</h1><p>{[c.entreprise && nomContact(c), c.fonction, c.ville].filter(Boolean).join(' · ')}</p></div>
         <div className="cr-contact">
+          <BoutonRappel c={c} crm={crm} onErreur={setErr} />
           {c.telephone && <a className="ec-btn" href={lienTel(c.telephone)}>Appeler</a>}
           {c.telephone && <a className="ec-btn-ghost" href={lienWhatsApp(c.telephone)} target="_blank" rel="noopener noreferrer">WhatsApp</a>}
           {c.email && <a className="ec-btn-ghost" href={`mailto:${c.email}`}>E-mail</a>}
@@ -207,10 +218,10 @@ export function FicheCrm({ crm, reloadAdmin, apercu }) {
       {c.ne_plus_contacter && <p className="cr-alerte" role="alert"><b>Ne plus contacter.</b> Cette personne a demandé à ne plus être sollicitée.</p>}
       {err && <p className="ec-err" role="alert">{err}</p>}{msg && <p className="ec-ok" role="status">{msg}</p>}
       {lien && <input className="cr-lien" readOnly value={lien} aria-label="Lien d’accès du client" onFocus={(e) => e.target.select()} />}
-      <div className="cr-etapes" role="group" aria-label="Statut">{Object.entries(STATUTS).map(([k, t]) => <button type="button" key={k} aria-pressed={c.statut === k} className={c.statut === k ? `is-on is-${k}` : ''} onClick={() => (k === c.statut ? null : k === 'perdu' ? setPerte(true) : changer(k))}>{t}</button>)}</div>
+      <div className="cr-etapes" role="group" aria-label={client ? 'Étape du client' : 'Étape du prospect'}>{Object.entries(etapes).map(([k, t]) => <button type="button" key={k} aria-pressed={etape === k} className={etape === k ? `is-on is-${k}` : ''} onClick={() => avancer(k)}>{t}</button>)}</div>
       {perte && <div className="ec-card cr-perte"><b>Pourquoi ?</b><div className="cr-puces">{MOTIFS_PERTE.map((m) => <button type="button" key={m} className="cr-puce" onClick={() => changer('perdu', m)}>{m}</button>)}<button type="button" className="ec-link-btn" onClick={() => setPerte(false)}>Annuler</button></div></div>}
       <p className="cr-suite">
-        {aRappeler(c) && <span className="cr-retard">Demande à rappeler, reçue le {dateHeure(c.demande_le)}</span>}
+        {aRappeler(c) && demandeEnAttente(c) && <span className="cr-retard">Demande à rappeler, reçue le {dateHeure(c.demande_le)}</span>}
         {c.rdv_le && <span>RDV le {dateHeure(c.rdv_le)}</span>}
         {c.relance_le && <span className={aRelancer(c) ? 'cr-retard' : ''}>Relance le {jourFr(c.relance_le)} <button type="button" className="ec-link-btn" onClick={() => faire(api.modifier(c.id, { relance_le: null }))}>Retirer</button></span>}
         {c.statut === 'perdu' && c.motif_perte && <span>Perdu : {c.motif_perte}</span>}
@@ -225,8 +236,10 @@ export function FicheCrm({ crm, reloadAdmin, apercu }) {
             </section>
           )}
           <section className="cr-gestes">
-            {c.client_id ? <Link className="ec-btn" to={`/gestion/clients/${c.client_id}`}>Voir ses commandes</Link> : <button type="button" className="ec-btn" disabled={busy} onClick={creerClient}>{busy ? 'Ouverture…' : 'Créer le client'}</button>}
-            <button type="button" className="ec-btn-ghost" onClick={() => faire(api.modifier(c.id, { ne_plus_contacter: !c.ne_plus_contacter, ...(c.ne_plus_contacter ? {} : { relance_le: null }) }))}>{c.ne_plus_contacter ? 'Autoriser le contact' : 'Ne plus contacter'}</button>
+            {!client && <button type="button" className="ec-btn ec-btn-ok" onClick={() => changer('client')}>Passer en client</button>}
+            {c.client_id ? <Link className="ec-btn" to={`/gestion/clients/${c.client_id}`}>Voir ses commandes</Link> : <button type="button" className="ec-btn-ghost" disabled={busy} onClick={creerClient}>{busy ? 'Ouverture…' : 'Ouvrir son espace client'}</button>}
+            {client && !c.client_id && <button type="button" className="ec-btn-ghost" onClick={() => changer('discussion')}>Remettre en prospect</button>}
+            <button type="button" className="ec-btn-ghost" onClick={() => faire(api.modifier(c.id, { ne_plus_contacter: !c.ne_plus_contacter, ...(c.ne_plus_contacter ? {} : { relance_le: null, a_rappeler_le: null }) }))}>{c.ne_plus_contacter ? 'Autoriser le contact' : 'Ne plus contacter'}</button>
             {!c.client_id && <button type="button" className="ec-link-btn cr-suppr" onClick={supprimer}>Supprimer la fiche</button>}
           </section>
         </aside>
