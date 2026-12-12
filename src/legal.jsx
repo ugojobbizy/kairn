@@ -128,7 +128,7 @@ export function MentionsLegales() {
       <h2>Hébergement</h2>
       <ul>
         <li><strong>Hébergeur du site&nbsp;:</strong> Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis (<a href="mailto:privacy@vercel.com">privacy@vercel.com</a>).</li>
-        <li><strong>Stockage des données des utilisateurs&nbsp;:</strong> Supabase (base PostgreSQL), région Francfort (Union européenne).</li>
+        <li><strong>Stockage des données des utilisateurs&nbsp;:</strong> Supabase (base PostgreSQL), région Paris (Union européenne).</li>
       </ul>
 
       <h2>Propriété intellectuelle</h2>
@@ -178,7 +178,7 @@ export function MentionsLegales() {
 // ═════════════════════════════════════════════════════════════
 export function Confidentialite() {
   return (
-    <LegalLayout title="Politique de confidentialité" lastUpdate="10 décembre 2026">
+    <LegalLayout title="Politique de confidentialité" lastUpdate="12 décembre 2026">
       <p>
         Cette politique décrit comment Kairn collecte, utilise et protège vos données à caractère personnel. Elle s'applique à toute personne qui visite
         le site <strong>kairnagency.com</strong>, remplit un formulaire de contact, prend rendez-vous via Calendly ou échange par email avec nous.
@@ -232,23 +232,24 @@ export function Confidentialite() {
       <h2>Sous-traitants et destinataires</h2>
       <p>Vos données peuvent être partagées avec les prestataires techniques suivants, tous liés à Kairn par un accord de traitement&nbsp;:</p>
       <ul>
-        <li><strong>Vercel Inc.</strong> (hébergement web) — datacenter Frankfurt, Allemagne (UE)</li>
-        <li><strong>Supabase</strong> (base de données PostgreSQL et stockage) — région Frankfurt, Allemagne (UE)</li>
+        <li><strong>Vercel Inc.</strong> (hébergement web), société américaine</li>
+        <li><strong>Supabase</strong> (base de données PostgreSQL et stockage), région Paris, France (UE)</li>
         <li><strong>Meta Platforms Ireland Ltd.</strong> (mesure publicitaire via Meta Pixel et Conversions API) — UE</li>
         <li><strong>Calendly LLC</strong> (prise de rendez-vous) — USA, sous Standard Contractual Clauses (SCC)</li>
-        <li><strong>Google Ireland Ltd.</strong> (analyse d'audience le cas échéant) — UE</li>
+        <li><strong>Google Ireland Ltd.</strong> (agenda des rendez-vous, analyse d'audience le cas échéant), UE</li>
+        <li><strong>Outils de messagerie et de notification</strong> (envoi des emails, alerte à la réception de votre demande)</li>
       </ul>
       <p>Aucune donnée n'est revendue à des tiers à des fins commerciales.</p>
 
       <h2>Transferts hors de l'Union européenne</h2>
       <p>
-        Lorsque des données sont transférées vers des prestataires établis aux États-Unis (notamment Calendly), ces transferts sont encadrés par les{' '}
+        Certains prestataires peuvent traiter des données hors de l'Union européenne, notamment aux États-Unis (Vercel, Calendly). Les transferts vers les États-Unis sont encadrés par les{' '}
         <strong>Clauses Contractuelles Types (SCC) de la Commission européenne</strong> et, le cas échéant, par le <strong>EU-US Data Privacy Framework</strong>.
       </p>
 
       <h2>Durée de conservation</h2>
       <ul>
-        <li>Leads non convertis&nbsp;: <strong>36&nbsp;mois</strong> à compter du dernier contact, puis suppression automatique.</li>
+        <li>Leads non convertis&nbsp;: <strong>36&nbsp;mois</strong> à compter du dernier contact, puis suppression.</li>
         <li>Clients actifs&nbsp;: durée de la relation contractuelle, puis 10&nbsp;ans pour les pièces comptables (article L.123-22 du Code de commerce).</li>
         <li>Cookies techniques&nbsp;: 13 mois maximum.</li>
         <li>Données de mesure publicitaire (Meta Pixel)&nbsp;: 90 jours.</li>
@@ -284,7 +285,7 @@ export function Confidentialite() {
 
       <h2>Sécurité</h2>
       <p>
-        Toutes les communications avec le site sont chiffrées en HTTPS (TLS 1.3). Les données sont stockées dans des bases sécurisées en UE (Frankfurt),
+        Toutes les communications avec le site sont chiffrées en HTTPS (TLS 1.3). Les données sont stockées dans des bases sécurisées en UE (Paris),
         avec accès restreint et journalisé. Aucun traitement automatisé entièrement automatisé produisant un effet juridique n'est mis en œuvre.
       </p>
 

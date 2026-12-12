@@ -1934,7 +1934,7 @@ function LandingFAQ({ isMobile }) {
     },
     {
       q: 'Vous gardez nos données en Suisse ?',
-      a: 'Données utilisateurs hébergées en UE (Frankfurt, Supabase). Conforme nLPD et RGPD. Si vous avez des contraintes spécifiques de souveraineté CH, on adapte le stack à votre charge — c\'est rare mais possible.',
+      a: 'Données utilisateurs hébergées en UE (Paris, Supabase). Conforme nLPD et RGPD. Si vous avez des contraintes spécifiques de souveraineté CH, on adapte le stack à votre charge — c\'est rare mais possible.',
     },
   ];
   const pad = isMobile ? '80px 20px' : '140px 80px';
