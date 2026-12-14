@@ -172,7 +172,7 @@ Des contacts joints mais sans rendez-vous : regardez aussi votre discours et vot
 
 Kairn diffuse des publicités Meta, qu'il paie, auprès de particuliers qui demandent à être rappelés pour un contrat d'assurance. Chaque contact a rempli lui-même sa demande, le formulaire ne pose aucune question de santé, et **la preuve de l'accord est jointe à chaque contact et conservée trois ans**. Chaque contact est envoyé à **un seul professionnel**.
 
-Aujourd'hui, la page [leads assurance](/leads-assurance) de Kairn couvre la mutuelle santé, l'assurance emprunteur et le contrat obsèques. La prévoyance n'a pas encore de page dédiée : si c'est ce que vous cherchez, dites-le dans votre [demande de devis](/commander), avec votre zone et le profil visé (indépendants, familles). Les leads assurance sont **sur devis**, dès 10 contacts, sans abonnement ni engagement. Un contact en doublon ou hors zone que vous signalez est remplacé après vérification.
+Aujourd'hui, la page [leads assurance](/leads-assurance) de Kairn couvre la [mutuelle santé](/leads-mutuelle-sante), l'assurance emprunteur et le contrat obsèques. La prévoyance n'a pas encore de page dédiée : si c'est ce que vous cherchez, dites-le dans votre [demande de devis](/commander), avec votre zone et le profil visé (indépendants, familles). Les leads assurance sont **sur devis**, dès 10 contacts, sans abonnement ni engagement. Un contact en doublon ou hors zone que vous signalez est remplacé après vérification.
 
 Kairn ne garantit pas de contrats signés : ce que vous signez dépend de votre rappel, de vos offres et de votre zone. La grille de test ci-dessus vaut aussi pour nous.
 

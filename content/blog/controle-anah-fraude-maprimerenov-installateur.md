@@ -172,7 +172,7 @@ Kairn ne monte pas de dossiers MaPrimeRénov' et ne vous met pas à l'abri d'un 
 - **Kairn Leads** : Kairn paie la publicité, vous payez au contact. Le [contact pompe à chaleur coûte 28 € HT](/leads-pompe-a-chaleur) (25 € HT dès 100 leads), test possible dès 10 contacts, sans abonnement ni engagement. Chaque contact n'est envoyé qu'à vous. Vous choisissez votre zone à la commande (départements, régions ou zones climatiques), et un contact hors zone ou en doublon signalé est remplacé après vérification.
 - **Kairn Pilotage** : Kairn crée et pilote vos propres campagnes Meta, sur votre budget, si vous préférez garder la main.
 
-Gardez une trace de chaque demande reçue (date, canal) : c'est la première ligne de votre dossier. Kairn ne promet ni chantiers ni ventes : votre taux de signature dépend de votre rappel (voir [notre guide pour rappeler un lead rénovation](/blog/rappeler-un-lead-renovation)), de votre visite et de votre devis. Calculez votre [coût par chantier signé](/calculateur-cout-par-chantier), puis [commandez vos premiers contacts](/commander).
+Gardez une trace de chaque demande reçue (date, canal) : c'est la première ligne de votre dossier. Kairn ne promet ni chantiers ni ventes : votre taux de signature dépend de votre rappel (voir [notre guide pour rappeler un lead rénovation](/blog/rappeler-un-lead-renovation)), de votre visite et de votre devis. Comparez les prix du marché dans notre article sur le [prix d'un lead PAC, ITE et photovoltaïque](/blog/prix-lead-pompe-a-chaleur-isolation-photovoltaique-2026), calculez votre [coût par chantier signé](/calculateur-cout-par-chantier), puis [commandez vos premiers contacts](/commander).
 
 ## À retenir
 
