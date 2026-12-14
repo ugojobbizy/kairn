@@ -400,6 +400,7 @@ function Precommande({ session, client, apercu }) {
         {error && <p className="ec-err" role="alert">{error}</p>}
         {state === 'sent' ? <p className="ec-ok">Demande envoyée. Nous revenons vers vous pour valider la zone.</p>
           : <button type="submit" className="ec-btn" disabled={state === 'sending'}>{state === 'sending' ? 'Envoi…' : 'Envoyer la demande'}</button>}
+        <p className="ec-note">Toute commande est soumise aux <Link to="/cgv" target="_blank">conditions générales de vente</Link>.</p>
       </form>
     </>
   );
@@ -434,7 +435,7 @@ function Shop({ apercu }) {
   const allOn = shown.length > 0 && shown.every((r) => sel.has(r.id));
   async function buy() {
     if (!chosen.length) return;
-    if (!window.confirm(`Acheter ${chosen.length} lead${chosen.length > 1 ? 's' : ''} pour ${euro(total)} HT (${euro(total * (1 + TVA))} TTC) ? Un bon de commande sera créé, à régler par virement.`)) return;
+    if (!window.confirm(`Acheter ${chosen.length} lead${chosen.length > 1 ? 's' : ''} pour ${euro(total)} HT (${euro(total * (1 + TVA))} TTC) ? Un bon de commande sera créé, à régler par virement. En confirmant, vous acceptez les conditions générales de vente (kairnagency.com/cgv).`)) return;
     setBusy(true); setError('');
     if (apercu) { setBusy(false); setSel(new Set()); return; }
     const { data: cmdId, error: err } = await db.rpc('shop_acheter', { p_ids: chosen.map((r) => r.id) });
@@ -649,7 +650,7 @@ function Compta() {
           </table>
         </div>
       )}
-      <p className="ec-note">Les factures et le paiement par carte arrivent bientôt. Une question sur un règlement ? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+      <p className="ec-note">Régler un bon de commande vaut acceptation des <Link to="/cgv" target="_blank">conditions générales de vente</Link>. Les factures et le paiement par carte arrivent bientôt. Une question sur un règlement ? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
     </>
   );
 }

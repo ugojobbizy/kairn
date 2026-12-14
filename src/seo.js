@@ -68,7 +68,7 @@ export const PAGES = {
   },
   '/mentions-legales': { title: 'Mentions légales · Kairn', description: 'Mentions légales du site kairnagency.com, édité par KAIRN MEDIA (Kairn), SASU, RCS Bordeaux 133 955 286.' },
   '/confidentialite': { title: 'Politique de confidentialité · Kairn', description: 'Comment Kairn collecte, utilise et protège vos données personnelles sur kairnagency.com.' },
-  '/cgv': { title: 'Conditions générales de vente · Kairn', description: 'Conditions générales de vente des prestations de Kairn : création web, campagnes publicitaires et CRM sur mesure.' },
+  '/cgv': { title: 'Conditions générales de vente · Kairn', description: 'Conditions de vente des leads Kairn : commande, prix, livraison, exclusivité, remplacement des doublons et hors zone, données personnelles.' },
 
   // Pages « Leads {thématique} » (09/11/2026) : catalogue, puis une page par entrée prête de thematiques.js.
   '/leads': {

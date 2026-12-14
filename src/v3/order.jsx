@@ -139,7 +139,7 @@ export function OrderForm({ initial = {}, onDone, compact = false, send }) {
       <input className="bk-trap" tabIndex={-1} autoComplete="off" value={f.website} onChange={set('website')} aria-hidden="true" />
       {error && <p className="od-err" role="alert">{error}</p>}
       <button type="submit" className="od-submit" disabled={state === 'sending'}>{state === 'sending' ? 'Envoi…' : 'Demander une proposition'}</button>
-      <p className="od-legal">Vos données servent uniquement à traiter votre demande. <Link to="/confidentialite">Politique de confidentialité</Link>.</p>
+      <p className="od-legal">Vos données servent uniquement à traiter votre demande. <Link to="/confidentialite">Politique de confidentialité</Link>. Toute commande de contacts est soumise aux <Link to="/cgv">conditions générales de vente</Link>.</p>
     </form>
   );
 }

@@ -303,124 +303,137 @@ export function Confidentialite() {
 // ═════════════════════════════════════════════════════════════
 export function CGV() {
   return (
-    <LegalLayout title="Conditions générales de vente" lastUpdate="10 décembre 2026">
+    <LegalLayout title="Conditions générales de vente" lastUpdate="14 décembre 2026">
       <p>
-        Les présentes Conditions Générales de Vente (ci-après «&nbsp;CGV&nbsp;») régissent toute prestation fournie par <strong>KAIRN MEDIA</strong>, SASU au capital de 1&nbsp;000&nbsp;€, RCS Bordeaux 133&nbsp;955&nbsp;286, siège 16 Place des Quinconces, 33000 Bordeaux, sous le nom Kairn{' '}
-        (ci-après «&nbsp;le Prestataire&nbsp;») à un client professionnel (ci-après «&nbsp;le Client&nbsp;») dans le cadre de l'offre tout-en-un{' '}
-        <em>création de landing page + lancement et gestion mensuelle des campagnes Meta&nbsp;Ads</em>.
+        Les présentes conditions générales de vente (les «&nbsp;CGV&nbsp;») s'appliquent à toute vente de contacts par <strong>KAIRN MEDIA</strong>, nom d'usage Kairn, SASU au capital de 1&nbsp;000&nbsp;€,
+        RCS Bordeaux 133&nbsp;955&nbsp;286, siège 16 Place des Quinconces, 33000 Bordeaux («&nbsp;Kairn&nbsp;»), à un acheteur professionnel (le «&nbsp;Client&nbsp;»).
       </p>
-      <p>
-        Toute commande passée auprès du Prestataire emporte acceptation pleine et entière des présentes CGV, qui prévalent sur tout autre document du Client,
-        sauf accord écrit contraire.
-      </p>
+      <p>Toute commande emporte acceptation des CGV en vigueur à sa date. Elles prévalent sur les conditions d'achat du Client, sauf accord écrit contraire.</p>
 
-      <h2>1. Objet</h2>
-      <p>Le Prestataire propose une offre standardisée comprenant&nbsp;:</p>
+      <h2>1. Objet et définitions</h2>
       <ul>
-        <li>La <strong>création d'une landing page sur-mesure</strong> (design, développement, hébergement, tracking serveur)</li>
-        <li>Le <strong>lancement complet des campagnes Meta&nbsp;Ads</strong> (et Google&nbsp;Ads le cas échéant)&nbsp;: configuration du Pixel, audiences, créas, calibrage du budget</li>
-        <li>La <strong>gestion mensuelle</strong> des campagnes&nbsp;: optimisation continue, A/B testing, reporting hebdomadaire, point mensuel</li>
-        <li>L'accès à un <strong>dashboard client temps réel</strong> avec CRM intégré offert</li>
-      </ul>
-
-      <h2>2. Tarifs</h2>
-      <p>
-        Les prix sont ceux du devis accepté par le Client. Ils sont exprimés en euros hors taxes&nbsp;; la TVA au taux en vigueur s'y ajoute.
-        Le lancement est facturé à la signature, le pilotage mensuel au début de chaque mois calendaire.
-      </p>
-      <p>
-        Le <strong>budget publicitaire</strong> versé directement aux régies (Meta, Google) est <em>en sus</em> des honoraires du Prestataire.
-        Il est réglé directement par le Client à la régie, qui en garde le contrôle intégral.
-      </p>
-      <p>
-        Le Prestataire se réserve le droit d'ajuster ses tarifs au-delà de cette fourchette pour des prestations sortant du cadre standard, après devis écrit accepté par le Client.
-      </p>
-
-      <h2>3. Modalités de paiement</h2>
-      <ul>
-        <li><strong>Lancement&nbsp;:</strong> 100&nbsp;% à la signature, par virement bancaire sous 7&nbsp;jours.</li>
-        <li><strong>Pilotage mensuel&nbsp;:</strong> facturé en début de mois, payable sous 14&nbsp;jours par virement bancaire ou prélèvement automatique.</li>
-        <li>Toute facture impayée à l'échéance entraîne, sans mise en demeure préalable, l'application d'<strong>pénalités de retard</strong> au taux d'intérêt appliqué par la Banque centrale européenne à son opération de refinancement la plus récente, majoré de 10&nbsp;points, ainsi qu'une <strong>indemnité forfaitaire de 40&nbsp;€</strong> pour frais de recouvrement (articles L.441-10 et D.441-5 du Code de commerce).</li>
-        <li>En cas de défaut de paiement persistant, le Prestataire se réserve le droit de suspendre la prestation après mise en demeure non honorée sous 10&nbsp;jours.</li>
-      </ul>
-
-      <h2>4. Délais d'exécution</h2>
-      <p>
-        Le Prestataire s'engage à mettre en ligne la landing page et à activer les campagnes Meta&nbsp;Ads dans un délai de <strong>7&nbsp;jours ouvrés</strong> à compter de la
-        validation du brief par le Client. Le premier rendez-vous qualifié est typiquement obtenu sous 14&nbsp;jours après la mise en ligne.
-      </p>
-      <p>
-        Ces délais sont indicatifs et conditionnés à la fourniture par le Client des éléments nécessaires (textes, visuels, accès, validations) dans les temps impartis.
-        Tout retard imputable au Client décale le délai de livraison à due concurrence.
-      </p>
-
-      <h2>5. Engagement et résiliation</h2>
-      <ul>
-        <li>Le Pilotage mensuel est conclu pour une durée minimale de <strong>90&nbsp;jours</strong> à compter de la mise en ligne, période nécessaire à l'optimisation des campagnes et à l'atteinte des seuils de performance.</li>
-        <li>Au-delà de cette période, le contrat se reconduit tacitement pour des périodes mensuelles, résiliables à tout moment moyennant un <strong>préavis de 30&nbsp;jours</strong> par email à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</li>
-        <li>En cas de résiliation par le Client avant la fin de la période minimale de 90&nbsp;jours, les mois restants restent dus.</li>
-        <li>Le Prestataire peut résilier la mission avec préavis de 30&nbsp;jours en cas de désaccord stratégique majeur ou d'indisponibilité du Client.</li>
-      </ul>
-
-      <h2>6. Propriété des assets</h2>
-      <p>Sauf accord contraire, le Client devient <strong>propriétaire de l'intégralité des livrables</strong> à l'issue du paiement intégral, à savoir&nbsp;:</p>
-      <ul>
-        <li>Le code source de la landing page (livré dans un dépôt Git accessible au Client)</li>
-        <li>Les comptes <strong>Meta Business Manager</strong> et <strong>Google Ads</strong>, créés au nom du Client</li>
-        <li>Les automatisations, dashboards et données collectées dans le CRM intégré</li>
+        <li><strong>Contact</strong> (ou «&nbsp;lead&nbsp;»)&nbsp;: les coordonnées et les réponses d'une personne qui a demandé, par un formulaire, à être rappelée au sujet d'un projet.</li>
+        <li><strong>Bon de commande</strong>&nbsp;: le document qui fixe la thématique, la zone, le nombre de contacts et le prix.</li>
+        <li><strong>Espace client</strong>&nbsp;: l'outil en ligne où le Client reçoit ses contacts, les suit et signale un doublon ou un hors zone.</li>
       </ul>
       <p>
-        Pendant la durée de la mission, le Prestataire dispose des accès nécessaires à l'exécution. À la fin de la mission, ces accès sont restitués
-        sous 7&nbsp;jours et l'ensemble des assets reste la propriété du Client. Aucune clause de non-concurrence n'est imposée au Client.
+        Kairn conçoit, diffuse et paie les publicités qui génèrent les contacts. Les autres prestations de Kairn (gestion des campagnes du Client, sites, outils sur mesure)
+        ne relèvent pas des présentes CGV&nbsp;: elles font l'objet d'un devis ou d'un contrat séparé.
       </p>
 
-      <h2>7. Obligations du Client</h2>
+      <h2>2. Commande</h2>
       <ul>
-        <li>Fournir, dans les délais convenus, les éléments nécessaires à la mission (informations, accès, validations).</li>
-        <li>Respecter le budget publicitaire convenu et alimenter directement les régies (Meta, Google) selon les modalités convenues.</li>
-        <li>S'assurer du respect des règles publicitaires des plateformes (notamment les Standards de la Communauté Meta, les Politiques Google Ads) pour les contenus qu'il fournit.</li>
-        <li>Disposer des droits sur tous les contenus (textes, images, marques) qu'il transmet au Prestataire.</li>
+        <li>Le Client indique la thématique, la zone et le volume souhaités. Une demande envoyée depuis le site ou l'espace client n'engage pas encore les parties.</li>
+        <li>Kairn vérifie que la zone et le volume sont réalisables, puis émet un bon de commande. La commande est ferme dès que le Client l'accepte par écrit (e-mail compris) ou le règle.</li>
+        <li>L'achat de contacts à l'unité dans le Leads Shop est ferme dès sa confirmation par le Client.</li>
+        <li>La première commande est possible dès 10 contacts. Il n'y a ni abonnement ni reconduction automatique&nbsp;: une commande ferme va à son terme, et le Client reste libre de ne pas en passer d'autre.</li>
       </ul>
 
-      <h2>8. Garanties et limitation de responsabilité</h2>
+      <h2>3. Prix</h2>
       <p>
-        Le Prestataire fournit les prestations dans les règles de l'art et selon une <strong>obligation de moyens</strong>. Aucun résultat chiffré (nombre de leads, CPL, taux de conversion)
-        n'est garanti, ces indicateurs dépendant de facteurs hors du contrôle exclusif du Prestataire (qualité du marché, saisonnalité, concurrence, contenus du Client, budget alloué).
-      </p>
-      <p>
-        Les performances passées présentées dans les études de cas sont communiquées à titre indicatif et ne constituent pas une promesse de résultat.
-      </p>
-      <p>
-        La responsabilité du Prestataire est, en tout état de cause, <strong>limitée au montant des honoraires perçus sur les 3&nbsp;derniers mois</strong> précédant le fait générateur du dommage.
-        Sont exclus tout dommage indirect, perte de clientèle, perte de chiffre d'affaires ou perte de données ne résultant pas directement de la prestation du Prestataire.
+        Le prix est fixé par contact, en euros hors taxes, dans le bon de commande&nbsp;; la TVA en vigueur s'y ajoute. Les tarifs publics et leurs réductions (première commande, volume)
+        sont affichés sur la page <Link to="/leads">Leads</Link>. Pour les thématiques sur devis, le prix est donné avant toute commande. Le budget publicitaire est compris dans le prix.
       </p>
 
-      <h2>9. Confidentialité</h2>
+      <h2>4. Paiement</h2>
+      <ul>
+        <li>Le bon de commande est payable en totalité à la commande, par virement bancaire. La campagne et les livraisons commencent après réception du paiement. Aucun escompte n'est accordé pour paiement anticipé.</li>
+        <li>Les achats faits dans le Leads Shop, livrés immédiatement, sont payables à réception du bon de commande.</li>
+        <li>Toute somme impayée à l'échéance entraîne, sans rappel préalable, des <strong>pénalités de retard</strong> au taux appliqué par la Banque centrale européenne à son opération de refinancement la plus récente, majoré de 10&nbsp;points, et une <strong>indemnité forfaitaire de 40&nbsp;€</strong> pour frais de recouvrement (articles L.441-10 et D.441-5 du Code de commerce).</li>
+        <li>En cas de retard de paiement, Kairn peut suspendre les livraisons et l'accès au Leads Shop jusqu'au règlement.</li>
+      </ul>
+
+      <h2>5. Livraison</h2>
+      <ul>
+        <li>Les contacts sont livrés dans l'espace client, au fil des demandes. Un contact est livré dès qu'il y est visible.</li>
+        <li>Le rythme annoncé avant la commande est une estimation&nbsp;: il dépend de la zone, de la saison et des plateformes publicitaires.</li>
+        <li>Le Client ne paie que les contacts livrés. Si Kairn ne peut pas livrer tout le volume commandé, les contacts non livrés sont remboursés.</li>
+      </ul>
+
+      <h2>6. Exclusivité</h2>
       <p>
-        Le Prestataire s'engage à conserver strictement confidentielles toutes les informations techniques, commerciales et stratégiques portées à sa connaissance dans le cadre de la mission.
-        Cette obligation perdure 5&nbsp;ans après la fin du contrat. Le Prestataire peut toutefois mentionner le nom et le logo du Client à titre de référence, sauf opposition écrite du Client.
+        Un contact livré au Client n'est vendu à aucun autre professionnel. Seule exception&nbsp;: un contact reconnu hors zone et remplacé selon l'article&nbsp;7 est retiré au Client et peut être proposé à un autre professionnel.
+        L'exclusivité porte sur le contact vendu par Kairn&nbsp;: elle n'empêche pas la personne d'avoir contacté d'autres entreprises de son côté.
       </p>
 
-      <h2>10. Données personnelles</h2>
+      <h2>7. Remplacement des contacts</h2>
+      <p>Kairn remplace un contact dans <strong>deux cas seulement</strong>&nbsp;:</p>
+      <ul>
+        <li><strong>Doublon</strong>&nbsp;: Kairn a déjà livré cette personne au Client pour le même type de projet.</li>
+        <li><strong>Hors zone</strong>&nbsp;: le projet se situe en dehors de la zone inscrite au bon de commande.</li>
+      </ul>
       <p>
-        Le traitement des données personnelles est encadré par la <Link to="/confidentialite">Politique de confidentialité</Link>, qui fait partie intégrante des présentes CGV.
-        Lorsque le Prestataire agit en qualité de sous-traitant au sens du RGPD pour le compte du Client, un accord de traitement spécifique peut être annexé sur demande.
+        Le Client le signale depuis son espace client dans les <strong>7&nbsp;jours</strong> qui suivent la livraison. Kairn vérifie et donne sa réponse dans l'espace client. Si le signalement est fondé, le contact est remplacé par un nouveau&nbsp;;
+        si un remplacement est impossible, il est remboursé. Le Client cesse alors d'utiliser le contact remplacé et supprime ses données.
+      </p>
+      <p>
+        <strong>Les autres situations ne donnent lieu ni à remplacement ni à remboursement</strong>, notamment&nbsp;: numéro erroné ou inactif, absence de réponse, changement d'avis, projet reporté ou déjà réalisé,
+        refus d'un devis, d'une aide ou d'un financement.
       </p>
 
-      <h2>11. Modifications</h2>
+      <h2>8. Ce que Kairn garantit</h2>
       <p>
-        Les présentes CGV peuvent être mises à jour à tout moment. La version applicable est celle en vigueur à la date de signature de l'engagement.
-        Les évolutions ultérieures s'appliquent aux nouveaux contrats et, pour les contrats en cours, après notification au Client et délai d'opposition de 30&nbsp;jours.
+        Kairn s'engage à livrer des contacts issus d'une vraie demande de rappel, dans la zone et la thématique commandées. Pour le reste, Kairn est tenu d'une <strong>obligation de moyens</strong>&nbsp;:
+        aucun taux de réponse, de rendez-vous ou de signature, ni aucun chiffre d'affaires, n'est garanti. Ces résultats dépendent notamment du délai de rappel, de l'offre et du travail commercial du Client.
       </p>
 
-      <h2>12. Droit applicable et juridiction</h2>
+      <h2>9. Obligations du Client</h2>
+      <ul>
+        <li>Fournir des informations exactes (société, zone, activité) et disposer des qualifications, assurances et autorisations exigées par son métier.</li>
+        <li>Garder ses accès à l'espace client confidentiels.</li>
+        <li>Utiliser les contacts pour son propre compte et pour le seul projet demandé. Les revendre, les louer ou les transmettre à une autre entreprise est interdit, sauf aux sous-traitants qui agissent pour lui sur ce projet.</li>
+      </ul>
+
+      <h2>10. Données personnelles des contacts</h2>
       <p>
-        Les présentes CGV sont soumises au <strong>droit français</strong>. Tout litige relatif à leur formation, leur exécution
-        ou leur interprétation relèvera de la <strong>compétence exclusive du tribunal de commerce de Bordeaux</strong>,
-        sous réserve des règles impératives contraires.
+        Kairn est responsable du traitement pour la collecte de la demande, la preuve de l'accord de la personne et la vente du contact. Dès la livraison, <strong>le Client est responsable de l'usage qu'il en fait</strong>. Chacun répond de ses propres obligations.
       </p>
+      <ul>
+        <li><strong>Kairn</strong> informe la personne, recueille son accord à être rappelée et à la transmission de ses données, et met à la disposition du Client la preuve de cet accord&nbsp;: date et heure, texte accepté, publicité et formulaire d'origine. Cette preuve est conservée 3&nbsp;ans.</li>
+        <li><strong>Le Client</strong> rappelle la personne dans le délai prévu par la réglementation (5&nbsp;jours ouvrables après sa demande), uniquement sur le projet demandé, en indiquant qui il est et que ses coordonnées viennent de Kairn. Il respecte les règles du démarchage, cesse de contacter la personne dès qu'elle le demande, protège ses données et les supprime lorsqu'elles ne sont plus utiles.</li>
+        <li>Si l'une des parties reçoit une demande ou une plainte qui concerne l'autre, elle la lui transmet sans tarder.</li>
+      </ul>
+      <p>Les données du Client lui-même sont traitées selon la <Link to="/confidentialite">politique de confidentialité</Link>.</p>
+
+      <h2>11. Espace client et sous-traitance des données</h2>
       <p>
-        Les parties s'efforceront, préalablement à toute action judiciaire, de résoudre tout différend à l'amiable.
+        Lorsque le Client ajoute des informations dans l'espace client (notes, rendez-vous, étapes, suivi des appels), Kairn les héberge pour son compte, comme sous-traitant au sens de l'article&nbsp;28 du RGPD. Le présent article vaut contrat de sous-traitance.
+      </p>
+      <ul>
+        <li><strong>Traitement</strong>&nbsp;: hébergement, affichage, export et suppression du suivi commercial, pendant la durée d'ouverture de l'espace client. Personnes concernées&nbsp;: les contacts du Client et les utilisateurs de son espace. Données&nbsp;: identité, coordonnées, projet, suivi commercial. Le Client n'y enregistre aucune donnée sensible (santé, opinions).</li>
+        <li><strong>Instructions</strong>&nbsp;: Kairn n'utilise ces informations que sur instruction écrite du Client, matérialisée par les CGV et l'usage de l'outil, y compris pour un transfert hors de l'Union européenne, sauf obligation légale dont il informe le Client. Il le prévient immédiatement si une instruction lui paraît contraire au RGPD.</li>
+        <li><strong>Confidentialité et sécurité</strong>&nbsp;: l'accès est réservé à des personnes tenues au secret. Les connexions sont chiffrées et chaque client n'accède qu'à ses propres données.</li>
+        <li><strong>Prestataires</strong>&nbsp;: le Client autorise Kairn à recourir à Supabase (base de données, Paris), à Vercel (hébergement, société américaine) et à des outils de messagerie et de notification. La liste complète est fournie sur demande. Tout changement est annoncé 15&nbsp;jours à l'avance et le Client peut s'y opposer. Kairn impose à ces prestataires les mêmes obligations et reste responsable de leur travail envers le Client. Un transfert hors de l'Union européenne n'a lieu que sur la base d'une décision d'adéquation ou de garanties appropriées.</li>
+        <li><strong>Assistance</strong>&nbsp;: Kairn aide le Client à répondre aux personnes qui exercent leurs droits et à respecter ses obligations de sécurité, d'analyse d'impact et de notification. Il le prévient au plus tard 48&nbsp;heures après avoir eu connaissance d'une violation de ces données.</li>
+        <li><strong>Contrôle</strong>&nbsp;: Kairn fournit les informations qui prouvent le respect de cet article et accepte un audit, avec un préavis de 15&nbsp;jours.</li>
+        <li><strong>Fin</strong>&nbsp;: à la fermeture de l'espace, Kairn restitue ces informations ou les supprime, au choix du Client, dans les 30&nbsp;jours suivant ce choix, sauf conservation imposée par la loi.</li>
+      </ul>
+
+      <h2>12. Responsabilité</h2>
+      <p>
+        Sauf faute lourde ou intentionnelle, la responsabilité de Kairn est <strong>limitée au montant hors taxes payé pour la commande concernée</strong>. Les dommages indirects, notamment la perte de clientèle ou de chiffre d'affaires, sont exclus.
+        Aucune partie n'est responsable d'un manquement causé par un cas de force majeure au sens de l'article&nbsp;1218 du Code civil. Le présent article ne limite pas les droits que les personnes tiennent du RGPD.
+      </p>
+
+      <h2>13. Manquement et fermeture de l'espace</h2>
+      <p>
+        Si une partie manque gravement à ses obligations et n'y remédie pas dans les 10&nbsp;jours d'une mise en demeure écrite, l'autre peut mettre fin à la commande. Les contacts livrés restent dus et les contacts payés mais non livrés sont remboursés.
+        En cas de revente des contacts ou de démarchage illicite, Kairn peut suspendre immédiatement les livraisons.
+      </p>
+
+      <h2>14. Confidentialité et référence</h2>
+      <p>
+        Chaque partie garde confidentielles les informations commerciales et techniques de l'autre pendant la relation et 5&nbsp;ans après sa fin.
+        Kairn peut citer le nom et le logo du Client comme référence, sauf opposition écrite de sa part.
+      </p>
+
+      <h2>15. Modification des CGV</h2>
+      <p>Kairn peut modifier les CGV. La version applicable est celle en vigueur à la date de la commande&nbsp;: une modification ne change pas les commandes déjà fermes.</p>
+
+      <h2>16. Droit applicable et litiges</h2>
+      <p>
+        Les CGV sont soumises au <strong>droit français</strong>. Les parties cherchent d'abord une solution amiable, en écrivant à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+        À défaut, <strong>tout litige relève de la compétence exclusive du tribunal de commerce de Bordeaux</strong>, sous réserve des règles impératives contraires.
       </p>
     </LegalLayout>
   );
