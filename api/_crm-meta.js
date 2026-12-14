@@ -18,6 +18,13 @@ import { telegram } from './_telegram.js';
 const VERSION = process.env.META_API_VERSION || 'v23.0';
 const PAGE = '525774440628968';
 const FORMULAIRES_EXCLUS = [];
+// Campagne de chaque formulaire. Le jeton du site n'a pas accès au compte publicitaire : Meta ne lui donne ni la campagne ni la pub.
+// Chaque formulaire ne sert qu'à une campagne (relevé sur les pubs le 14/12/2026) : nouveau formulaire ou nouvelle campagne = une ligne ici.
+const CAMPAGNES = {
+  '1212068377814271': { nom: 'KAIRN - ITE', id: '120249979632270578' },
+  '1059368170513613': { nom: 'KAIRN - ISO 1€', id: '120249979632290578' },
+  '1642408437926814': { nom: 'KAIRN - PAC', id: null },
+};
 const JOUR = 86400000;
 const METIERS = [[/\bPAC\b|pompe/i, 'PAC'], [/\bITE\b|fa[cç]ade/i, 'ITE'], [/combles|\bISO\b/i, 'COMBLES'], [/solaire|\bPPV\b|photovolta/i, 'PPV'], [/toiture/i, 'TOITURE'], [/fen[eê]tre|menuiserie/i, 'MENUISERIE']];
 
@@ -51,6 +58,9 @@ export function versCrm(lead, form) {
     if (q && q.type !== 'CUSTOM') champ[q.type] = v;
     else details[q?.label || f.name.replace(/_/g, ' ')] = v.replace(/_/g, ' ');
   }
+  const secours = CAMPAGNES[form.id];
+  const campagne = lead.campaign_name || secours?.nom || null;
+  const campaignId = lead.campaign_id || (lead.campaign_name ? null : secours?.id) || null;
   const activite = Object.entries(details).find(([k]) => /activité/i.test(k))?.[1];
   return {
     source_table: 'meta', source_id: lead.id, le: lead.created_time, origine: 'meta',
@@ -59,10 +69,10 @@ export function versCrm(lead, form) {
     prenom: champ.FIRST_NAME || null,
     nom: champ.LAST_NAME || champ.FULL_NAME || null,
     entreprise: champ.COMPANY_NAME || null,
-    metier: metierDe(lead.campaign_name, form.name, activite),
-    campagne: lead.campaign_name || null, campaign_id: lead.campaign_id || null, pub: lead.ad_name || null, ad_id: lead.ad_id || null,
+    metier: metierDe(campagne, form.name, activite),
+    campagne, campaign_id: campaignId, pub: lead.ad_name || null, ad_id: lead.ad_id || null,
     texte: `Formulaire Meta « ${form.name} »`,
-    details: { ...(champ.PHONE ? { Téléphone: champ.PHONE } : {}), ...details, ...(lead.campaign_name ? { Campagne: lead.campaign_name } : {}), ...(lead.ad_name ? { Pub: lead.ad_name } : {}) },
+    details: { ...(champ.PHONE ? { Téléphone: champ.PHONE } : {}), ...details, ...(campagne ? { Campagne: campagne } : {}), ...(lead.ad_name ? { Pub: lead.ad_name } : {}) },
   };
 }
 
@@ -96,13 +106,14 @@ export async function envoyerAlertes() {
   for (const a of attente) {
     const ligne = `/rest/v1/crm_etat?cle=eq.${encodeURIComponent(a.cle)}`;
     const retirer = () => base(ligne, { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
-    const [j] = await base(`/rest/v1/crm_journal?select=contact_id,details,crm_contacts(entreprise,prenom,nom,telephone)&source_table=eq.meta&source_id=eq.${a.cle.slice(7)}`);
+    const [j] = await base(`/rest/v1/crm_journal?select=contact_id,texte,details,crm_contacts(entreprise,prenom,nom,telephone)&source_table=eq.meta&source_id=eq.${a.cle.slice(7)}`);
     if (!j) { await retirer(); continue; } // fiche supprimée entre-temps
     const c = j.crm_contacts || {};
     const nom = [c.prenom, c.nom].filter(Boolean).join(' ');
     const titre = `📣 Demande d’une pub Kairn : ${c.entreprise || nom || c.telephone || 'sans nom'}`;
-    const texte = [titre, [nom, c.telephone].filter(Boolean).join(' · '),
-      ...Object.entries(j.details || {}).filter(([k]) => k !== 'Téléphone').map(([k, v]) => `${k} : ${v}`), `https://www.kairnagency.com/gestion/crm/${j.contact_id}`].filter(Boolean).join('\n');
+    const d = j.details || {};
+    const texte = [titre, `🎯 Campagne : ${d.Campagne || `inconnue (${j.texte || 'formulaire non lu'})`}`, d.Pub && `🖼 Pub : ${d.Pub}`, [nom, c.telephone].filter(Boolean).join(' · '),
+      ...Object.entries(d).filter(([k]) => !['Téléphone', 'Campagne', 'Pub'].includes(k)).map(([k, v]) => `${k} : ${v}`), `https://www.kairnagency.com/gestion/crm/${j.contact_id}`].filter(Boolean).join('\n');
     if (!coupe && await telegram(texte)) { await retirer(); continue; }
     coupe = true; // Telegram est coupé : inutile d'insister pour les suivantes pendant ce passage
     if (a.erreur === 'email') continue;
