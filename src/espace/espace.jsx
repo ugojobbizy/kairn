@@ -509,7 +509,7 @@ function Litiges() {
   });
   return (
     <>
-      <PageHead title="Mes litiges" sub="Signalez un lead depuis Mes prospects. Doublon ou hors zone : remplacé après vérification." />
+      <PageHead title="Mes litiges" sub="Signalez un lead depuis Mes prospects, dans les 72 h qui suivent sa livraison. Doublon ou hors zone : remplacé après vérification." />
       <div className="ec-filters">
         <label className="is-wide"><span>Recherche</span><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Lead, message ou réponse" /></label>
         <label><span>Statut</span><select value={statut} onChange={(e) => setStatut(e.target.value)}><option value="">Tous</option>{Object.entries(LITIGE_STATUTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>

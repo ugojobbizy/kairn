@@ -363,7 +363,7 @@ export function CGV() {
         <li><strong>Hors zone</strong>&nbsp;: le projet se situe en dehors de la zone inscrite au bon de commande.</li>
       </ul>
       <p>
-        Le Client le signale depuis son espace client dans les <strong>7&nbsp;jours</strong> qui suivent la livraison. Kairn vérifie et donne sa réponse dans l'espace client. Si le signalement est fondé, le contact est remplacé par un nouveau&nbsp;;
+        Le Client le signale depuis son espace client dans les <strong>72&nbsp;heures</strong> qui suivent la livraison. Passé ce délai, le contact est réputé accepté. Kairn vérifie et donne sa réponse dans l'espace client. Si le signalement est fondé, le contact est remplacé par un nouveau&nbsp;;
         si un remplacement est impossible, il est remboursé. Le Client cesse alors d'utiliser le contact remplacé et supprime ses données.
       </p>
       <p>

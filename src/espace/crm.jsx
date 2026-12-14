@@ -235,7 +235,7 @@ export function LitigeModal({ lead, apercu, onClose, onDone }) {
         <p className="ec-sub">Motif</p>
         <div className="ec-seg ec-seg-sm">{Object.entries(MOTIFS).map(([k, t]) => <button type="button" key={k} className={motif === k ? 'is-on' : ''} onClick={() => setMotif(k)}><b>{t}</b></button>)}</div>
         <label className="ec-field"><span>Précision (facultatif)</span><textarea rows={3} value={message} onChange={(e) => setMessage(e.target.value)} maxLength={1000} placeholder={motif === 'doublon' ? 'Ex. déjà reçu le 12/10 sous un autre nom' : 'Ex. habite dans le 64, hors de ma zone'} /></label>
-        <p className="ec-note">Un doublon ou un contact hors zone est remplacé après vérification.</p>
+        <p className="ec-note">Un doublon ou un contact hors zone, signalé dans les 72 h qui suivent sa livraison, est remplacé après vérification.</p>
         {error && <p className="ec-err" role="alert">{error}</p>}
         <div className="ec-modal-actions"><button type="button" className="ec-btn-ghost" onClick={onClose}>Annuler</button><button type="submit" className="ec-btn" disabled={busy}>{busy ? 'Envoi…' : 'Envoyer'}</button></div>
       </form>
