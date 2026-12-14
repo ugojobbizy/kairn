@@ -10,7 +10,7 @@
 // seules celles dont le nom commence par « KAIRN » comptent.
 import crypto from 'node:crypto';
 import { send } from './_calendar.js';
-import { adminFetch, serviceKey } from './_auth-admin.js';
+import { adminFetch, envoyerEmail, serviceKey } from './_auth-admin.js';
 import { estAdmin } from './_preuve-meta.js';
 import { reglage } from './_trafic.js';
 import { telegram } from './_telegram.js';
@@ -86,6 +86,31 @@ async function connus(ids) {
   return vus;
 }
 
+// Alertes à envoyer : une ligne de crm_etat par demande (clé « alerte:<identifiant Meta> »), retirée une fois Telegram servi.
+// Tant que Telegram échoue, l'alerte repart au passage suivant (5 min) ; un e-mail part une fois, dès le premier échec.
+const noterAlerte = (id) => base('/rest/v1/crm_etat?on_conflict=cle', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify({ cle: `alerte:${id}`, essai_le: new Date().toISOString() }) });
+
+export async function envoyerAlertes() {
+  const attente = await base('/rest/v1/crm_etat?cle=like.alerte:*&select=cle,erreur&order=essai_le');
+  let coupe = false;
+  for (const a of attente) {
+    const ligne = `/rest/v1/crm_etat?cle=eq.${encodeURIComponent(a.cle)}`;
+    const retirer = () => base(ligne, { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
+    const [j] = await base(`/rest/v1/crm_journal?select=contact_id,details,crm_contacts(entreprise,prenom,nom,telephone)&source_table=eq.meta&source_id=eq.${a.cle.slice(7)}`);
+    if (!j) { await retirer(); continue; } // fiche supprimée entre-temps
+    const c = j.crm_contacts || {};
+    const nom = [c.prenom, c.nom].filter(Boolean).join(' ');
+    const titre = `📣 Demande d’une pub Kairn : ${c.entreprise || nom || c.telephone || 'sans nom'}`;
+    const texte = [titre, [nom, c.telephone].filter(Boolean).join(' · '),
+      ...Object.entries(j.details || {}).filter(([k]) => k !== 'Téléphone').map(([k, v]) => `${k} : ${v}`), `https://www.kairnagency.com/gestion/crm/${j.contact_id}`].filter(Boolean).join('\n');
+    if (!coupe && await telegram(texte)) { await retirer(); continue; }
+    coupe = true; // Telegram est coupé : inutile d'insister pour les suivantes pendant ce passage
+    if (a.erreur === 'email') continue;
+    const mail = await envoyerEmail(process.env.LEAD_NOTIFY_TO || process.env.ZOHO_SMTP_USER, titre, texte).catch((e) => { console.error('[crm-meta] e-mail :', e.message); return false; });
+    await base(ligne, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ erreur: mail ? 'email' : 'telegram' }) });
+  }
+}
+
 async function contacts(token, avant) {
   const page = await lire(PAGE, { fields: 'access_token' }, token);
   if (!page.access_token) throw new Error('Le jeton Meta n’a pas accès à la page Kairn');
@@ -107,9 +132,7 @@ async function contacts(token, avant) {
         bilan.ajoutes += 1;
         // Alerte comme pour les demandes du site ; pas à la première lecture ni pour un contact ancien.
         if (avant?.ok_le && Date.now() - new Date(lead.created_time).getTime() < JOUR) {
-          await telegram([`📣 Demande d’une pub Kairn : ${p.entreprise || p.nom || p.telephone || 'sans nom'}`, [p.nom, p.telephone].filter(Boolean).join(' · '),
-            ...Object.entries(p.details).filter(([k]) => k !== 'Téléphone').map(([k, v]) => `${k} : ${v}`), `https://www.kairnagency.com/gestion/crm/${r.id}`].filter(Boolean).join('\n'))
-            .catch((e) => console.error('[crm-meta] Telegram :', e.message));
+          await noterAlerte(lead.id);
         }
       } catch (e) {
         bilan.erreurs += 1;
@@ -148,15 +171,18 @@ export async function crmMeta(req, res) {
 
   const token = process.env.META_LEADS_TOKEN || process.env.META_LEAD_TPKEN;
   const essai = new Date().toISOString();
+  const alertes = () => envoyerAlertes().catch((e) => console.error('[crm-meta] alertes :', e.message));
   try {
     if (!token) throw new Error('Jeton Meta absent de Vercel (META_LEADS_TOKEN)');
     const [avant] = await base('/rest/v1/crm_etat?cle=eq.meta&select=*');
     const bilan = await contacts(token, avant);
     await etat({ ok_le: essai, essai_le: essai, erreur: null });
+    await alertes();
     return send(res, 200, { ok: true, ...bilan });
   } catch (e) {
     console.error('[crm-meta]', e.message);
     await etat({ essai_le: essai, erreur: String(e.message).slice(0, 300) });
+    await alertes();
     return send(res, 502, { error: String(e.message).slice(0, 300) });
   }
 }
