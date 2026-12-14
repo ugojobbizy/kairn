@@ -301,6 +301,7 @@ export function Confidentialite() {
 // ═════════════════════════════════════════════════════════════
 // 3. CONDITIONS GÉNÉRALES DE VENTE (CGV)
 // ═════════════════════════════════════════════════════════════
+// Texte modifié : changer aussi CGV_VERSION dans src/config.js.
 export function CGV() {
   return (
     <LegalLayout title="Conditions générales de vente" lastUpdate="14 décembre 2026">

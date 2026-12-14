@@ -2,7 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { KairnLogo, useV2Favicon } from '../v2/layout.jsx';
 import { PRODUITS, GARANTIES } from '../v3/produits.js';
-import { CONTACT_EMAIL, WHATSAPP_NUMBER, whatsappUrl } from '../config.js';
+import { CGV_VERSION, CONTACT_EMAIL, WHATSAPP_NUMBER, whatsappUrl } from '../config.js';
 import { db, THEMES, MOTIFS, SUIVI, LITIGE_STATUTS, TVA, ETAPES, euro, dateFr, dateHeure, errMsg, downloadCsv, notifier } from './db.js';
 import Bulle from '../support/bulle.jsx';
 import { Data, useData } from './data.js';
@@ -378,7 +378,7 @@ function Precommande({ session, client, apercu }) {
     const { data: created, error: err } = await db.from('commandes').insert({
       user_id: session.user.id, souhait: 'leads', type: 'precommande', thematique: them, volume: String(qte), zone: zone.libelle.slice(0, 1000),
       societe: client?.societe || null, nom: client?.prenom || null, email: session.user.email, telephone: client?.telephone || null, siret: client?.siret || null,
-      page: '/espace/precommande',
+      page: '/espace/precommande', cgv_version: CGV_VERSION,
     }).select('id').single();
     if (err) { setState('idle'); setError(errMsg(err)); return; }
     notifier('commande', created.id);
@@ -400,7 +400,7 @@ function Precommande({ session, client, apercu }) {
         {error && <p className="ec-err" role="alert">{error}</p>}
         {state === 'sent' ? <p className="ec-ok">Demande envoyée. Nous revenons vers vous pour valider la zone.</p>
           : <button type="submit" className="ec-btn" disabled={state === 'sending'}>{state === 'sending' ? 'Envoi…' : 'Envoyer la demande'}</button>}
-        <p className="ec-note">Toute commande est soumise aux <Link to="/cgv" target="_blank">conditions générales de vente</Link>.</p>
+        <p className="ec-note">En envoyant cette demande, vous acceptez les <Link to="/cgv" target="_blank">conditions générales de vente</Link>.</p>
       </form>
     </>
   );
@@ -438,7 +438,7 @@ function Shop({ apercu }) {
     if (!window.confirm(`Acheter ${chosen.length} lead${chosen.length > 1 ? 's' : ''} pour ${euro(total)} HT (${euro(total * (1 + TVA))} TTC) ? Un bon de commande sera créé, à régler par virement. En confirmant, vous acceptez les conditions générales de vente (kairnagency.com/cgv).`)) return;
     setBusy(true); setError('');
     if (apercu) { setBusy(false); setSel(new Set()); return; }
-    const { data: cmdId, error: err } = await db.rpc('shop_acheter', { p_ids: chosen.map((r) => r.id) });
+    const { data: cmdId, error: err } = await db.rpc('shop_acheter', { p_ids: chosen.map((r) => r.id), p_cgv: CGV_VERSION });
     setBusy(false);
     if (err) { setError(errMsg(err)); load(); return; }
     notifier('commande', cmdId);

@@ -222,7 +222,7 @@ function Commandes({ data, apercu }) {
                   <tr key={c.id}>
                     <td>{dateHeure(c.created_at)}</td>
                     <td><b>{cl?.societe || c.societe || '·'}</b>{!c.user_id && <small className="ec-block">{c.nom} · {c.telephone} · {c.email}</small>}</td>
-                    <td>{c.bdc_numero || '·'}</td>
+                    <td>{c.bdc_numero || '·'}{c.cgv_acceptees_le && <small className="ec-block">CGV acceptées le {dateHeure(c.cgv_acceptees_le)}</small>}</td>
                     <td>{THEMES[c.thematique] || c.thematique || (c.souhait === 'accompagnement' ? 'Accompagnement' : '·')}</td>
                     <td className="ec-wrap">{c.zone || '·'}</td>
                     <td>{c.plafond ? `${n} / ${c.plafond}` : `${c.volume || '·'} demandés`}</td>

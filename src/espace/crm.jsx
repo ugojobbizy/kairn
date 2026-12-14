@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { db, THEMES, MOTIFS, LITIGE_STATUTS, SUIVI, MOTIFS_PERTE, TVA, euro, dateFr, dateHeure, errMsg, downloadCsv, notifier } from './db.js';
 import { PRODUITS } from '../v3/produits.js';
+import { CGV_VERSION } from '../config.js';
 import { useData } from './data.js';
 import { MAX_APPELS, planDe, prochaineTentative, etatDelai, dansCreneau, finCreneau, prochainCreneau, duree, remplir, numeroIntl, VARIABLES } from './relance.js';
 import { useModeles, variables, conseille } from './modeles.js';
@@ -482,7 +483,7 @@ function Relance({ session, client, apercu, onClose }) {
     const { data: created, error: err } = await db.from('commandes').insert({
       user_id: session.user.id, souhait: 'leads', type: 'precommande', thematique: derniere.thematique, volume: String(qte), zone: derniere.zone || null,
       societe: client?.societe || null, nom: client?.prenom || null, email: session.user.email, telephone: client?.telephone || null, siret: client?.siret || null,
-      page: '/espace/prospects',
+      page: '/espace/prospects', cgv_version: CGV_VERSION,
     }).select('id').single();
     if (err) { setEtat('idle'); setError(errMsg(err)); return; }
     notifier('commande', created.id);
@@ -519,6 +520,7 @@ function Relance({ session, client, apercu, onClose }) {
               <Link to={`/espace/precommande?${new URLSearchParams({ thematique: derniere.thematique, quantite: String(qte), zone: derniere.zone || '' })}`} className="ec-btn-ghost">Changer la zone</Link>
               <button type="button" className="ec-btn" onClick={relancer} disabled={etat === 'envoi'}>{etat === 'envoi' ? 'Envoi…' : 'Relancer'}</button>
             </div>
+            <p className="ec-note">En relançant, vous acceptez les <Link to="/cgv" target="_blank">conditions générales de vente</Link>.</p>
           </>
         )}
       </div>

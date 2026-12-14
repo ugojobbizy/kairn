@@ -52,7 +52,9 @@ export default async function handler(req, res) {
   const siret = clean(String(body.siret || '').replace(/\s/g, ''), 20);
   if (siret && !/^\d{14}$/.test(siret)) return send(res, 400, { error: 'bad_siret' });
 
-  const row = { souhait, societe, nom, email, telephone, thematique, volume, zone: clean(body.zone, 200), siret, page: clean(body.page, 200), source: clean(body.source, 300) };
+  const row = { souhait, societe, nom, email, telephone, thematique, volume, zone: clean(body.zone, 200), siret, page: clean(body.page, 200), source: clean(body.source, 300),
+    // Version des CGV affichée et acceptée à l'envoi (14/12/2026) ; la date est posée par la base.
+    cgv: souhait === 'leads' && /^\d{4}-\d{2}-\d{2}$/.test(String(body.cgv || '')) ? String(body.cgv) : null };
 
   try {
     const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/site_commande_insert`, {

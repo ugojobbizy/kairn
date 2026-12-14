@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { Nav, Footer, useV2Favicon } from '../v2/layout.jsx';
 import { Reveal } from '../v2/blocks.jsx';
-import { CONTACT_EMAIL, WHATSAPP_NUMBER, whatsappUrl } from '../config.js';
+import { CGV_VERSION, CONTACT_EMAIL, WHATSAPP_NUMBER, whatsappUrl } from '../config.js';
 import { PhoneReveal } from '../lib/phone.jsx';
 import { PRODUITS, CONTENU_CONTACT, prixHT } from './produits.js';
 import { THEMATIQUES_DEVIS } from './leads/codes.js';
@@ -70,7 +70,7 @@ export function OrderForm({ initial = {}, onDone, compact = false, send }) {
       const r = await fetch('/api/commande', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...demande, page: window.location.pathname, source: getSource() }),
+        body: JSON.stringify({ ...demande, page: window.location.pathname, source: getSource(), ...(leads ? { cgv: CGV_VERSION } : {}) }),
       });
       const data = await r.json().catch(() => ({}));
       if (!r.ok) {
@@ -139,7 +139,7 @@ export function OrderForm({ initial = {}, onDone, compact = false, send }) {
       <input className="bk-trap" tabIndex={-1} autoComplete="off" value={f.website} onChange={set('website')} aria-hidden="true" />
       {error && <p className="od-err" role="alert">{error}</p>}
       <button type="submit" className="od-submit" disabled={state === 'sending'}>{state === 'sending' ? 'Envoi…' : 'Demander une proposition'}</button>
-      <p className="od-legal">Vos données servent uniquement à traiter votre demande. <Link to="/confidentialite">Politique de confidentialité</Link>. Toute commande de contacts est soumise aux <Link to="/cgv">conditions générales de vente</Link>.</p>
+      <p className="od-legal">Vos données servent uniquement à traiter votre demande. <Link to="/confidentialite">Politique de confidentialité</Link>. {leads && <>En envoyant cette demande, vous acceptez les <Link to="/cgv" target="_blank">conditions générales de vente</Link>.</>}</p>
     </form>
   );
 }
