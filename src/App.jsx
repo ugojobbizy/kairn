@@ -1,25 +1,13 @@
-import React, { useState, useEffect, lazy, Suspense } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { compterVisite } from './lib/source.js';
+import { lazyPage, RELOAD_KEY } from './lib/lazy-page.js';
 import './styles.js';
 // Accueil gardé dans le fichier principal : chargé à la demande, il s'affichait plus tard (mesuré le 09/11/2026 :
 // LCP mobile 2,3 s → 3,0 s), et c'est la page la plus visitée.
 import KairnHomeV3 from './v3/home.jsx';
 import SeoManager from './seo-manager.jsx';
 import { PRETES } from './v3/leads/thematiques.js';
-
-// Une page chargée à la demande dont le fichier a disparu (onglet ouvert avant une mise en ligne : les noms de fichiers
-// changent à chaque version) recharge le site une fois, au lieu de rester blanche (Ugo, 30/10/2026 : « parfois je clique
-// sur des pages et c'est super long à charger »). Le drapeau évite une boucle si le fichier manque vraiment.
-const RELOAD_KEY = 'kairn-page-reload';
-function lazyPage(load) {
-  return lazy(() => load().catch((err) => {
-    let deja = false;
-    try { deja = sessionStorage.getItem(RELOAD_KEY) === '1'; sessionStorage.setItem(RELOAD_KEY, '1'); } catch { /* stockage bloqué */ }
-    if (!deja) { window.location.reload(); return new Promise(() => {}); }
-    throw err;
-  }));
-}
 
 // Préchargement : le code d'une page part dès que la souris passe sur son lien (ou que le doigt le touche),
 // pour qu'elle s'affiche sans attente au clic. Mêmes fichiers que les lazyPage ci-dessous (Vite ne les charge qu'une fois).

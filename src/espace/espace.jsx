@@ -1,7 +1,6 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { KairnLogo, useV2Favicon } from '../v2/layout.jsx';
-import { PRODUITS, GARANTIES } from '../v3/produits.js';
 import { CGV_VERSION, CONTACT_EMAIL, WHATSAPP_NUMBER, whatsappUrl } from '../config.js';
 import { db, THEMES, MOTIFS, SUIVI, LITIGE_STATUTS, TVA, ETAPES, euro, dateFr, dateHeure, errMsg, downloadCsv, notifier } from './db.js';
 import Bulle from '../support/bulle.jsx';
@@ -10,12 +9,18 @@ import Contacts, { useFilters, ETAPES_CRM, age } from './crm.jsx';
 import { PlanRelance, ModelesMessages } from './reglages.jsx';
 import { listeColonnes, etapeBase, typeDe } from './colonnes.js';
 import { apercuData } from './apercu.js';
-import ZonePicker, { zoneDepuisTexte, MIN_DEPARTEMENTS } from '../v3/zone-picker.jsx';
+import { lazyPage } from '../lib/lazy-page.js';
+import { useMobile, useCadreTelephone } from './mobile.js';
 import '../v2/v2.css';
 import '../v3/v3.css';
 import './espace.css';
 import './crm.css';
 import './pro.css';
+import './mobile.css';
+
+// La carte de France de la commande pèse plus que tout le reste de l'espace : chargée à part, en avance une fois l'écran affiché.
+const chargerCommande = () => import('./precommande.jsx');
+const Precommande = lazyPage(chargerCommande);
 
 // Espace client Kairn (29/10/2026), sur le modèle de Flow d'AKA Médias (captures d'Ugo) avec la DA Kairn :
 // Accueil (tableau de bord, raccourcis, catalogue), Mes prospects, Leads Shop, Mes litiges, Mes commandes, Comptabilité, Mes contrats.
@@ -43,25 +48,50 @@ const Check = () => <Ico size={15}><path d="M20 6 9 17l-5-5" /></Ico>;
 
 // ─ données : base réelle, ou jeu fictif pour l'aperçu de développement ─
 
+async function lireTout(uid) {
+  const [l, c, g, sv, jo, pf, md, co] = await Promise.all([
+    db.from('leads').select('*').eq('client_id', uid).order('livre_le', { ascending: false }),
+    db.from('commandes').select('*').eq('user_id', uid).order('created_at', { ascending: false }),
+    db.from('litiges').select('*').eq('client_id', uid).order('created_at', { ascending: false }),
+    db.from('lead_suivi').select('*').eq('client_id', uid),
+    db.from('lead_suivi_journal').select('*').eq('client_id', uid).order('cree_le', { ascending: true }).limit(10000),
+    db.from('client_prefs').select('*').eq('user_id', uid).maybeSingle(),
+    db.from('sms_modeles').select('*').eq('user_id', uid).order('ordre').order('cree_le'),
+    db.from('crm_colonnes').select('*').eq('user_id', uid).order('ordre'),
+  ]);
+  return { leads: l.data || [], commandes: c.data || [], litiges: g.data || [], suivi: sv.data || [], journal: jo.data || [], prefs: pf.data || {}, modeles: md.data || [], colonnes: co.data || [],
+    error: l.error || c.error || g.error || sv.error || jo.error ? 'Une partie de vos données n’a pas pu être chargée.' : '' };
+}
+// Lecture lancée dès que la session est connue, sans attendre la fiche client : un aller-retour réseau de gagné à l'ouverture.
+let enAvance = null;
+const prendreAvance = (uid) => { if (enAvance?.uid !== uid) enAvance = { uid, promesse: lireTout(uid) }; };
+
 function useClientData(session, apercu) {
   const [state, setState] = useState({ leads: null, commandes: null, litiges: null, suivi: null, journal: null, prefs: null, modeles: null, colonnes: null, error: '' });
-  const load = useCallback(async () => {
+  const ecritures = useRef(0); // monte au début et à la fin de chaque écriture
+  const dernier = useRef(Date.now());
+  const load = useCallback(async (calme) => {
     if (apercu) { setState((st) => ({ ...apercu, suivi: st.suivi || apercu.suivi, journal: st.journal || apercu.journal, prefs: st.prefs || apercu.prefs || {}, modeles: st.modeles || apercu.modeles || [], colonnes: st.colonnes || apercu.colonnes || [], error: '' })); return; }
     const uid = session.user.id;
-    const [l, c, g, sv, jo, pf, md, co] = await Promise.all([
-      db.from('leads').select('*').eq('client_id', uid).order('livre_le', { ascending: false }),
-      db.from('commandes').select('*').eq('user_id', uid).order('created_at', { ascending: false }),
-      db.from('litiges').select('*').eq('client_id', uid).order('created_at', { ascending: false }),
-      db.from('lead_suivi').select('*').eq('client_id', uid),
-      db.from('lead_suivi_journal').select('*').eq('client_id', uid).order('cree_le', { ascending: true }).limit(10000),
-      db.from('client_prefs').select('*').eq('user_id', uid).maybeSingle(),
-      db.from('sms_modeles').select('*').eq('user_id', uid).order('ordre').order('cree_le'),
-      db.from('crm_colonnes').select('*').eq('user_id', uid).order('ordre'),
-    ]);
-    setState({ leads: l.data || [], commandes: c.data || [], litiges: g.data || [], suivi: sv.data || [], journal: jo.data || [], prefs: pf.data || {}, modeles: md.data || [], colonnes: co.data || [],
-      error: l.error || c.error || g.error || sv.error || jo.error ? 'Une partie de vos données n’a pas pu être chargée.' : '' });
+    const avance = !calme && enAvance?.uid === uid ? enAvance.promesse : null;
+    enAvance = null;
+    const vu = ecritures.current;
+    const r = await (avance || lireTout(uid));
+    // Rafraîchissement discret : raté, ou dépassé par une action faite entre-temps, il est ignoré (l'écran garde ce qu'il a).
+    if (calme && (r.error || vu !== ecritures.current)) return;
+    dernier.current = Date.now();
+    // Les réglages (préférences, modèles, colonnes) ne bougent pas au rafraîchissement : le client est peut-être en train de les modifier.
+    setState((st) => (calme ? { ...r, prefs: st.prefs, modeles: st.modeles, colonnes: st.colonnes } : r));
   }, [session.user.id, apercu]);
   useEffect(() => { load(); }, [load]);
+  // Retour sur l'espace (après un appel, une autre appli) : les nouveaux contacts arrivent sans recharger la page.
+  useEffect(() => {
+    if (apercu) return undefined;
+    const revenir = () => { if (document.visibilityState === 'visible' && Date.now() - dernier.current > 45000) load(true); };
+    document.addEventListener('visibilitychange', revenir);
+    return () => document.removeEventListener('visibilitychange', revenir);
+  }, [load, apercu]);
+  const ecrire = useCallback(async (requete) => { ecritures.current += 1; try { return await requete; } finally { ecritures.current += 1; } }, []);
   const suiviPar = useMemo(() => new Map((state.suivi || []).map((x) => [x.lead_id, x])), [state.suivi]);
   const journalPar = useMemo(() => { const m = new Map(); for (const j of state.journal || []) { if (!m.has(j.lead_id)) m.set(j.lead_id, []); m.get(j.lead_id).push(j); } return m; }, [state.journal]);
   // Enregistre l'étape, le rappel, le rendez-vous et le motif de perte d'un contact (fonction suivi_enregistrer).
@@ -75,20 +105,20 @@ function useClientData(session, apercu) {
     setState((st) => ({ ...st, suivi: [...(st.suivi || []).filter((x) => x.lead_id !== leadId), next],
       journal: change ? [...(st.journal || []), { id: `local-${Date.now()}`, lead_id: leadId, type: 'statut', statut: next.statut, cree_le: new Date().toISOString() }] : st.journal }));
     if (apercu) return true;
-    const { error } = await db.rpc('suivi_enregistrer', { p_lead: leadId, p_statut: next.statut, p_rappel: next.rappel_le || null, p_rdv: next.rdv_le || null, p_motif: next.motif_perte || null });
+    const { error } = await ecrire(db.rpc('suivi_enregistrer', { p_lead: leadId, p_statut: next.statut, p_rappel: next.rappel_le || null, p_rdv: next.rdv_le || null, p_motif: next.motif_perte || null }));
     if (error) { setState({ ...avant, error: 'Le suivi n’a pas pu être enregistré. Réessayez.' }); return false; }
     return true;
-  }, [state, apercu]);
+  }, [state, apercu, ecrire]);
   // Ajoute une note datée au fil d'activité (fonction suivi_noter).
   const noter = useCallback(async (leadId, texte) => {
     const entree = { id: `local-${Date.now()}`, lead_id: leadId, type: 'note', texte, cree_le: new Date().toISOString() };
     if (!apercu) {
-      const { error } = await db.rpc('suivi_noter', { p_lead: leadId, p_texte: texte });
+      const { error } = await ecrire(db.rpc('suivi_noter', { p_lead: leadId, p_texte: texte }));
       if (error) { setState((st) => ({ ...st, error: 'La note n’a pas pu être enregistrée. Réessayez.' })); return false; }
     }
     setState((st) => ({ ...st, journal: [...(st.journal || []), entree] }));
     return true;
-  }, [apercu]);
+  }, [apercu, ecrire]);
   // Enregistre un appel (fonction suivi_appel) : « nrp » programme la relance suivante du plan, « repondu » compte l'appel.
   // Renvoie la ligne de suivi à jour, ou null si l'écriture a échoué.
   const appeler = useCallback(async (leadId, resultat, prochaine) => {
@@ -103,11 +133,12 @@ function useClientData(session, apercu) {
     const avant = state;
     setState((st) => ({ ...st, suivi: [...(st.suivi || []).filter((x) => x.lead_id !== leadId), next], journal: [...(st.journal || []), ...journal] }));
     if (apercu) return next;
-    const { data, error } = await db.rpc('suivi_appel', { p_lead: leadId, p_resultat: resultat, p_prochaine: resultat === 'nrp' ? prochaine || null : null });
+    const { data, error } = await ecrire(db.rpc('suivi_appel', { p_lead: leadId, p_resultat: resultat, p_prochaine: resultat === 'nrp' ? prochaine || null : null }));
     if (error) { setState({ ...avant, error: 'L’appel n’a pas pu être enregistré. Réessayez.' }); return null; }
     setState((st) => ({ ...st, suivi: [...(st.suivi || []).filter((x) => x.lead_id !== leadId), data] }));
     return data;
-  }, [state, apercu]);
+  }, [state, apercu, ecrire]);
+  const reload = useCallback(() => load(), [load]);
   const setPrefs = useCallback((prefs) => setState((st) => ({ ...st, prefs })), []);
   const setColonnes = useCallback((colonnes) => setState((st) => ({ ...st, colonnes })), []);
   // Montant du devis HT (fonction suivi_montant) ; null efface. Affichage immédiat, retour arrière si l'écriture échoue.
@@ -116,12 +147,12 @@ function useClientData(session, apercu) {
     const cur = (state.suivi || []).find((x) => x.lead_id === leadId) || { lead_id: leadId, statut: 'a_appeler', tentatives: 0 };
     setState((st) => ({ ...st, suivi: [...(st.suivi || []).filter((x) => x.lead_id !== leadId), { ...cur, montant }] }));
     if (apercu) return true;
-    const { error } = await db.rpc('suivi_montant', { p_lead: leadId, p_montant: montant });
+    const { error } = await ecrire(db.rpc('suivi_montant', { p_lead: leadId, p_montant: montant }));
     if (error) { setState({ ...avant, error: 'Le montant n’a pas pu être enregistré. Réessayez.' }); return false; }
     return true;
-  }, [state, apercu]);
+  }, [state, apercu, ecrire]);
   const setModeles = useCallback((modeles) => setState((st) => ({ ...st, modeles })), []);
-  return { ...state, suiviPar, journalPar, majSuivi, noter, appeler, majMontant, setPrefs, setModeles, setColonnes, reload: load };
+  return { ...state, suiviPar, journalPar, majSuivi, noter, appeler, majMontant, setPrefs, setModeles, setColonnes, reload };
 }
 
 // Chiffres dérivés : livrés par commande (hors leads annulés après litige), montant dû.
@@ -169,6 +200,13 @@ function PageHead({ title, sub, children }) {
       {children}
     </header>
   );
+}
+
+// Filtres repliés derrière un bouton sur téléphone : les résultats d'abord.
+function Filtres({ n, children }) {
+  const mobile = useMobile();
+  if (!mobile) return children;
+  return <details className="ec-replie"><summary>Filtrer{n ? <b>{n}</b> : null}</summary>{children}</details>;
 }
 
 function Empty({ children }) {
@@ -356,56 +394,6 @@ function Home({ client }) {
   );
 }
 
-// ─ Pré-commande ─
-const QUANTITES = [20, 50, 100, 200, 500];
-function Precommande({ session, client, apercu }) {
-  const [params] = useSearchParams();
-  const navigate = useNavigate();
-  const { reload } = useData();
-  const first = PRODUITS.some((p) => p.code === params.get('thematique')) ? params.get('thematique') : 'PAC';
-  const [them, setThem] = useState(first);
-  // Reconduire une commande : thématique, quantité et zone préremplies (lien de CommandeCard).
-  const [qte, setQte] = useState(() => (QUANTITES.includes(Number(params.get('quantite'))) ? Number(params.get('quantite')) : 100));
-  const [zone, setZone] = useState(() => zoneDepuisTexte(params.get('zone')));
-  const [state, setState] = useState('idle');
-  const [error, setError] = useState('');
-  const prod = PRODUITS.find((p) => p.code === them);
-  async function submit(e) {
-    e.preventDefault();
-    if (!zone.valide) { setError(zone.mode === 'departements' ? `Choisissez ${MIN_DEPARTEMENTS} départements au moins.` : 'Choisissez au moins une zone sur la carte.'); return; }
-    setError(''); setState('sending');
-    if (apercu) { setState('sent'); return; }
-    const { data: created, error: err } = await db.from('commandes').insert({
-      user_id: session.user.id, souhait: 'leads', type: 'precommande', thematique: them, volume: String(qte), zone: zone.libelle.slice(0, 1000),
-      societe: client?.societe || null, nom: client?.prenom || null, email: session.user.email, telephone: client?.telephone || null, siret: client?.siret || null,
-      page: '/espace/precommande', cgv_version: CGV_VERSION,
-    }).select('id').single();
-    if (err) { setState('idle'); setError(errMsg(err)); return; }
-    notifier('commande', created.id);
-    setState('sent');
-    reload();
-    setTimeout(() => navigate('/espace/commandes'), 1600);
-  }
-  return (
-    <>
-      <PageHead title="Commander des contacts" sub="Nous validons votre zone et votre volume, puis ouvrons le flux : le bon de commande arrive dans Mes commandes." />
-      <form className="ec-card ec-form ec-form-zone" onSubmit={submit}>
-        <p className="ec-sub">Thématique</p>
-        <div className="ec-seg">{PRODUITS.map((p) => <button type="button" key={p.code} className={them === p.code ? 'is-on' : ''} onClick={() => setThem(p.code)}><b>{p.code}</b><span>{p.nom} · {p.prix} € HT</span></button>)}</div>
-        <p className="ec-sub">Nombre de leads</p>
-        <div className="ec-seg ec-seg-sm">{QUANTITES.map((q) => <button type="button" key={q} className={qte === q ? 'is-on' : ''} onClick={() => setQte(q)}><b>{q}</b></button>)}</div>
-        <p className="ec-sub">Zone</p>
-        <ZonePicker value={zone} onChange={setZone} />
-        <div className="ec-total"><span>Montant estimé</span><b>{euro(qte * prod.prix)} HT</b><em>{euro(qte * prod.prix * (1 + TVA))} TTC</em></div>
-        {error && <p className="ec-err" role="alert">{error}</p>}
-        {state === 'sent' ? <p className="ec-ok">Demande envoyée. Nous revenons vers vous pour valider la zone.</p>
-          : <button type="submit" className="ec-btn" disabled={state === 'sending'}>{state === 'sending' ? 'Envoi…' : 'Envoyer la demande'}</button>}
-        <p className="ec-note">En envoyant cette demande, vous acceptez les <Link to="/cgv" target="_blank">conditions générales de vente</Link>.</p>
-      </form>
-    </>
-  );
-}
-
 // ─ Leads Shop ─
 function Shop({ apercu }) {
   const { reload } = useData();
@@ -449,16 +437,18 @@ function Shop({ apercu }) {
   return (
     <>
       <PageHead title="Leads Shop" sub="Des contacts signalés hors de sa zone par un autre installateur, remis en vente 5 € moins chers. Les coordonnées sont visibles dès l’achat." />
+      <Filtres n={f.actifs + [pmin, pmax, cp].filter(Boolean).length}>
       {f.bar(false, 'Reçu')}
       <div className="ec-filters ec-filters-2">
         <label><span>Prix min (€)</span><input inputMode="decimal" value={pmin} onChange={(e) => setPmin(e.target.value)} placeholder="Min" /></label>
         <label><span>Prix max (€)</span><input inputMode="decimal" value={pmax} onChange={(e) => setPmax(e.target.value)} placeholder="Max" /></label>
         <label><span>Code postal commence par</span><input value={cp} onChange={(e) => setCp(e.target.value)} placeholder="Ex. 3310" maxLength={5} /></label>
       </div>
+      </Filtres>
       {error && <p className="ec-err" role="alert">{error}</p>}
       {stock && rows.length === 0 ? <Empty><p><b>Aucun lead disponible pour ces filtres.</b></p><p>Le stock se remplit chaque jour : revenez bientôt, ou passez une pré-commande depuis l’accueil.</p></Empty> : (
         <div className="ec-card ec-table-wrap">
-          <table className="ec-table">
+          <table className="ec-table is-cartes">
             <thead><tr>
               <th className="ec-cb"><input type="checkbox" aria-label="Tout sélectionner sur la page" checked={allOn} onChange={() => setSel((s) => { const n = new Set(s); shown.forEach((r) => (allOn ? n.delete(r.id) : n.add(r.id))); return n; })} /></th>
               <th>Consentement valable jusqu’au</th><th>Reçu le</th><th>Thématique</th><th className="ec-num">Prix HT</th><th>Code postal</th><th>Statut d’occupation</th><th>Type de logement</th><th>Chauffage</th><th>Surface</th>
@@ -467,8 +457,8 @@ function Shop({ apercu }) {
               {shown.map((r) => (
                 <tr key={r.id} className={sel.has(r.id) ? 'is-sel' : ''} onClick={() => toggle(r.id)}>
                   <td className="ec-cb"><input type="checkbox" aria-label="Sélectionner ce lead" checked={sel.has(r.id)} onChange={() => toggle(r.id)} onClick={(e) => e.stopPropagation()} /></td>
-                  <td>{dateFr(r.consentement_jusqu)}</td><td>{dateHeure(r.recu_le)}</td><td>{THEMES[r.thematique]}</td><td className="ec-num">{/* Réduction affichée sur chaque ligne (Ugo, 30/10/2026) ; plus d’étiquette « déjà transmis ». */}<s className="ec-prix-avant">{euro(r.prix_origine ?? Number(r.prix_ht) + 5)}</s><b>{euro(r.prix_ht)}</b><small className="ec-remise">−{euro((r.prix_origine ?? Number(r.prix_ht) + 5) - r.prix_ht)}</small></td>
-                  <td>{r.code_postal || '·'}</td><td>{r.statut_occupation || '·'}</td><td>{r.type_logement || '·'}</td><td>{r.chauffage || '·'}</td><td>{r.surface || '·'}</td>
+                  <td data-l="Consentement valable jusqu’au">{dateFr(r.consentement_jusqu)}</td><td data-l="Reçu le">{dateHeure(r.recu_le)}</td><td className="is-titre">{THEMES[r.thematique]}</td><td className="ec-num" data-l="Prix HT">{/* Réduction affichée sur chaque ligne (Ugo, 30/10/2026) ; plus d’étiquette « déjà transmis ». */}<s className="ec-prix-avant">{euro(r.prix_origine ?? Number(r.prix_ht) + 5)}</s><b>{euro(r.prix_ht)}</b><small className="ec-remise">−{euro((r.prix_origine ?? Number(r.prix_ht) + 5) - r.prix_ht)}</small></td>
+                  <td data-l="Code postal">{r.code_postal || '·'}</td><td data-l="Occupation">{r.statut_occupation || '·'}</td><td data-l="Logement">{r.type_logement || '·'}</td><td data-l="Chauffage">{r.chauffage || '·'}</td><td data-l="Surface">{r.surface || '·'}</td>
                 </tr>
               ))}
             </tbody>
@@ -517,19 +507,19 @@ function Litiges() {
       </div>
       {litiges && rows.length === 0 ? <Empty><p>Aucun litige.</p></Empty> : (
         <div className="ec-card ec-table-wrap">
-          <table className="ec-table">
+          <table className="ec-table is-cartes">
             <thead><tr><th>Lead</th><th>Motif</th><th>Message</th><th>Statut</th><th>Levé le</th><th>Réponse</th></tr></thead>
             <tbody>
               {rows.map((g) => {
                 const l = byId.get(g.lead_id);
                 return (
                   <tr key={g.id}>
-                    <td><b>{l ? [l.prenom, l.nom].filter(Boolean).join(' ') : '·'}</b></td>
-                    <td>{MOTIFS[g.motif]}</td>
-                    <td className="ec-wrap">{g.message || '·'}</td>
-                    <td><span className={`ec-status is-${g.statut}`}>{LITIGE_STATUTS[g.statut]}</span></td>
-                    <td>{dateHeure(g.created_at)}</td>
-                    <td className="ec-wrap">{g.reponse || (g.statut === 'accepte' ? (g.remplacement_id ? 'Remplacé' : 'Remplacement à venir') : '·')}</td>
+                    <td className="is-titre"><b>{l ? [l.prenom, l.nom].filter(Boolean).join(' ') : '·'}</b></td>
+                    <td data-l="Motif">{MOTIFS[g.motif]}</td>
+                    <td className="ec-wrap is-large" data-l="Message">{g.message || '·'}</td>
+                    <td data-l="Statut"><span className={`ec-status is-${g.statut}`}>{LITIGE_STATUTS[g.statut]}</span></td>
+                    <td data-l="Levé le">{dateHeure(g.created_at)}</td>
+                    <td className="ec-wrap is-large" data-l="Réponse">{g.reponse || (g.statut === 'accepte' ? (g.remplacement_id ? 'Remplacé' : 'Remplacement à venir') : '·')}</td>
                   </tr>
                 );
               })}
@@ -594,21 +584,21 @@ function Commandes() {
       )}
       {commandes && rows.length === 0 ? <Empty><p>{tab === 'pre' ? 'Aucune pré-commande en attente de validation.' : 'Aucune commande ici pour l’instant.'}</p><Link to="/espace/precommande" className="ec-btn">Pré-commander</Link></Empty> : (
         <div className="ec-card ec-table-wrap">
-          <table className="ec-table">
+          <table className="ec-table is-cartes">
             <thead><tr><th>Date</th><th>N° du BDC</th><th>Thématique</th><th>Quantité</th><th>Avancement</th><th className="ec-num">Montant HT</th><th>Étape</th><th>Statut</th></tr></thead>
             <tbody>
               {rows.map((c) => {
                 const n = s?.livresPar[c.id] || 0;
                 return (
                   <tr key={c.id}>
-                    <td>{dateHeure(c.created_at)}</td>
-                    <td>{c.bdc_numero || <span className="ec-muted">En validation</span>}</td>
-                    <td>{THEMES[c.thematique] || c.thematique || '·'}</td>
-                    <td>{c.plafond || c.volume || '·'} leads</td>
-                    <td>{c.plafond ? <span className="ec-mini-bar"><i><em style={{ width: `${Math.min(100, (n / c.plafond) * 100)}%` }} /></i>{n} / {c.plafond}</span> : '·'}</td>
-                    <td className="ec-num">{c.montant_ht != null ? <><b>{euro(c.montant_ht)}</b><small>{euro(c.montant_ht * (1 + TVA))} TTC</small></> : '·'}</td>
-                    <td>{c.type === 'shop' ? '·' : (ETAPES.find(([e]) => e === c.etape) || ETAPES[0])[1]}</td>
-                    <td><span className={`ec-status is-${c.statut}`}>{CMD_STATUTS[c.statut] || c.statut}</span></td>
+                    <td data-l="Date">{dateHeure(c.created_at)}</td>
+                    <td data-l="N° du BDC">{c.bdc_numero || <span className="ec-muted">En validation</span>}</td>
+                    <td className="is-titre">{THEMES[c.thematique] || c.thematique || '·'}</td>
+                    <td data-l="Quantité">{c.plafond || c.volume || '·'} leads</td>
+                    <td data-l="Avancement">{c.plafond ? <span className="ec-mini-bar"><i><em style={{ width: `${Math.min(100, (n / c.plafond) * 100)}%` }} /></i>{n} / {c.plafond}</span> : '·'}</td>
+                    <td className="ec-num" data-l="Montant HT">{c.montant_ht != null ? <><b>{euro(c.montant_ht)}</b><small>{euro(c.montant_ht * (1 + TVA))} TTC</small></> : '·'}</td>
+                    <td data-l="Étape">{c.type === 'shop' ? '·' : (ETAPES.find(([e]) => e === c.etape) || ETAPES[0])[1]}</td>
+                    <td data-l="Statut"><span className={`ec-status is-${c.statut}`}>{CMD_STATUTS[c.statut] || c.statut}</span></td>
                   </tr>
                 );
               })}
@@ -635,15 +625,15 @@ function Compta() {
       </div>
       {bdc.length === 0 ? <Empty><p>Aucun bon de commande pour l’instant.</p></Empty> : (
         <div className="ec-card ec-table-wrap">
-          <table className="ec-table">
+          <table className="ec-table is-cartes">
             <thead><tr><th>N° du BDC</th><th>Date</th><th>Objet</th><th className="ec-num">Montant HT</th><th className="ec-num">TTC</th><th>Règlement</th></tr></thead>
             <tbody>
               {bdc.map((c) => (
                 <tr key={c.id}>
-                  <td><b>{c.bdc_numero}</b></td><td>{dateFr(c.approuve_le || c.created_at)}</td>
-                  <td>{c.plafond} leads {THEMES[c.thematique] ? THEMES[c.thematique].toLowerCase() : c.thematique}{c.type === 'shop' ? ' (Shop)' : ''}</td>
-                  <td className="ec-num">{euro(c.montant_ht)}</td><td className="ec-num">{euro(c.montant_ht * (1 + TVA))}</td>
-                  <td>{c.regle_le ? <span className="ec-status is-ouverte">Réglé le {dateFr(c.regle_le)}</span> : <span className="ec-status is-en_attente">À régler</span>}</td>
+                  <td className="is-titre"><b>{c.bdc_numero}</b></td><td data-l="Date">{dateFr(c.approuve_le || c.created_at)}</td>
+                  <td data-l="Objet">{c.plafond} leads {THEMES[c.thematique] ? THEMES[c.thematique].toLowerCase() : c.thematique}{c.type === 'shop' ? ' (Shop)' : ''}</td>
+                  <td className="ec-num" data-l="Montant HT">{euro(c.montant_ht)}</td><td className="ec-num" data-l="TTC">{euro(c.montant_ht * (1 + TVA))}</td>
+                  <td data-l="Règlement">{c.regle_le ? <span className="ec-status is-ouverte">Réglé le {dateFr(c.regle_le)}</span> : <span className="ec-status is-en_attente">À régler</span>}</td>
                 </tr>
               ))}
             </tbody>
@@ -802,12 +792,13 @@ function Account({ session, client, apercu }) {
 function Shell({ session, client, apercu, onQuitDemo, apporteur }) {
   const [open, setOpen] = useState(false);
   const data = useClientData(session, apercu);
+  useEffect(() => { const t = setTimeout(() => chargerCommande().catch(() => {}), 2500); return () => clearTimeout(t); }, []);
   const initials = (client?.societe || session.user.email).split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
   return (
     <Data.Provider value={data}>
-      <div className={`ec has-tabbar${open ? ' is-open' : ''}`}>
+      <div className={`ec ec-client has-tabbar${open ? ' is-open' : ''}`}>
         <header className="ec-top">
-          <Link to="/" className="brand"><KairnLogo /><span className="brand-word">Kairn</span></Link>
+          <Link to="/espace" className="brand" aria-label="Kairn, tableau de bord"><KairnLogo /><span className="brand-word">Kairn</span></Link>
           <span className="ec-company">{client?.societe || session.user.email}</span>
           <Link to="/espace/compte" className="ec-avatar" aria-label="Mon compte">{initials}</Link>
           <button type="button" className="ec-burger" aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={open} onClick={() => setOpen((o) => !o)}><span /><span /></button>
@@ -841,6 +832,7 @@ function Shell({ session, client, apercu, onQuitDemo, apporteur }) {
         <main className="ec-main">
           {onQuitDemo && <div className="ec-demo"><span><b>Démo</b> Données fictives : rien n’est enregistré.</span><button type="button" onClick={onQuitDemo}>Quitter la démo</button></div>}
           {data.error && <p className="ec-err">{data.error}</p>}
+          <Suspense fallback={<div className="ec-card ec-attente" aria-busy="true" />}>
           <Routes>
             <Route index element={<Home client={client} />} />
             <Route path="prospects" element={<Contacts apercu={apercu} client={client} session={session} />} />
@@ -853,6 +845,7 @@ function Shell({ session, client, apercu, onQuitDemo, apporteur }) {
             <Route path="compte" element={<Account session={session} client={client} apercu={apercu} />} />
             <Route path="*" element={<Home client={client} />} />
           </Routes>
+          </Suspense>
         </main>
       </div>
     </Data.Provider>
@@ -914,6 +907,7 @@ const DEMO_KEY = 'kairn-espace-demo';
 
 export default function ClientSpace() {
   useV2Favicon();
+  useCadreTelephone();
   // Manifeste propre à l'espace : installé sur l'écran d'accueil, il s'ouvre sur /espace (notifications sur iPhone).
   useEffect(() => {
     const link = document.querySelector('link[rel="manifest"]');
@@ -932,14 +926,16 @@ export default function ClientSpace() {
     return () => data.subscription.unsubscribe();
   }, []);
   useEffect(() => {
-    if (!session) { setClient(undefined); setApporteur(undefined); return; }
+    if (!session) { enAvance = null; setClient(undefined); setApporteur(undefined); return; }
+    if (!client) prendreAvance(session.user.id);
     db.from('clients').select('societe, prenom, telephone, siret').eq('user_id', session.user.id).maybeSingle()
-      .then(({ data }) => setClient(data || null));
+      // Réseau coupé au retour sur l'appli : on garde la fiche déjà lue, l'espace ne se referme pas.
+      .then(({ data, error }) => setClient((c) => (error && c ? c : data || null)));
     // Compte admin, même avant son code de double authentification (compte_admin) ; repli sur is_admin sans la migration.
     db.rpc('compte_admin').then(({ data, error }) => (error ? db.rpc('is_admin') : { data })).then(({ data }) => setAdmin(Boolean(data)));
     // Apporteur d'affaires actif (13/11/2026) : il a son propre espace, /apporteur.
     db.rpc('est_apporteur').then(({ data }) => setApporteur(Boolean(data)));
-  }, [session]);
+  }, [session]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Aperçu : faux client et fausses données, rien n'est lu ni écrit en base. En développement par /espace?apercu ;
   // en ligne par /espace/demo (Ugo, 31/10/2026 : « un accès client pour visualiser tous les changements »).

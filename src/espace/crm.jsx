@@ -1,9 +1,10 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import React, { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { db, THEMES, MOTIFS, LITIGE_STATUTS, SUIVI, MOTIFS_PERTE, TVA, euro, dateFr, dateHeure, errMsg, downloadCsv, notifier } from './db.js';
 import { PRODUITS } from '../v3/produits.js';
 import { CGV_VERSION } from '../config.js';
 import { useData } from './data.js';
+import { useMobile, useProgressif } from './mobile.js';
 import { MAX_APPELS, planDe, prochaineTentative, etatDelai, dansCreneau, finCreneau, prochainCreneau, duree, remplir, numeroIntl, VARIABLES } from './relance.js';
 import { useModeles, variables, conseille } from './modeles.js';
 import { useColonnes, listeColonnes, etapeBase, typeDe, nomDe, couleurDe, TYPES, COULEURS } from './colonnes.js';
@@ -161,18 +162,19 @@ export function useFilters(rows, dateKey) {
     setFrom(d.toISOString().slice(0, 10));
     const e = new Date(); if (days === 1) { e.setDate(e.getDate() - 1); } setTo(e.toISOString().slice(0, 10));
   };
+  const cherche = useDeferredValue(q); // la frappe reste fluide, la liste suit
   const out = useMemo(() => (rows || []).filter((r) => {
     const d = r[dateKey] ? r[dateKey].slice(0, 10) : '';
     if (from && d < from) return false;
     if (to && d > to) return false;
     if (them && r.thematique !== them) return false;
     if (dep && !(r.departement || '').startsWith(dep.trim())) return false;
-    if (q) {
+    if (cherche) {
       const s = `${r.prenom || ''} ${r.nom || ''} ${r.telephone || ''} ${(r.telephone || '').replace(/\s/g, '')} ${r.email || ''} ${r.code_postal || ''} ${r.ville || ''}`.toLowerCase();
-      if (!s.includes(q.toLowerCase().trim())) return false;
+      if (!s.includes(cherche.toLowerCase().trim())) return false;
     }
     return true;
-  }), [rows, dateKey, q, from, to, them, dep]);
+  }), [rows, dateKey, cherche, from, to, them, dep]);
   const bar = (search, dateLabel) => (
     <div className="ec-filters">
       {search && <label className="is-wide"><span>Recherche</span><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nom, téléphone ou e-mail" /></label>}
@@ -186,29 +188,31 @@ export function useFilters(rows, dateKey) {
       </div>
     </div>
   );
-  return { rows: out, bar, q, setQ, them, setThem, dep, setDep };
+  return { rows: out, bar, actifs: [from, to, them, dep].filter(Boolean).length, q, setQ, them, setThem, dep, setDep };
 }
 
 // ─ export : Excel (point-virgule), CSV standard (Google Sheets, CRM), ou copie à coller ─
 const COLS = [['livre_le', 'Reçu le'], ['thematique', 'Thématique'], ['prenom', 'Prénom'], ['nom', 'Nom'], ['telephone', 'Téléphone'], ['email', 'E-mail'],
   ['code_postal', 'Code postal'], ['ville', 'Ville'], ['statut_occupation', 'Statut d’occupation'], ['type_logement', 'Type de logement'], ['chauffage', 'Chauffage'],
   ['surface', 'Surface'], ['_etape', 'Étape'], ['_montant', 'Montant devis HT'], ['_rdv', 'Rendez-vous'], ['_rappel', 'Rappel'], ['_motif', 'Motif de perte'], ['_note', 'Dernière note']];
-function ExportMenu({ rows, onExported }) {
+// « lignes » se calcule au clic seulement : préparer l'export à chaque affichage ralentissait toute la page.
+function ExportMenu({ n, lignes, onExported }) {
   const [copied, setCopied] = useState(false);
   const cols = COLS.map(([k, t]) => [k === 'livre_le' ? (r) => dateHeure(r.livre_le) : k, t]);
   const name = () => `kairn-contacts-${new Date().toISOString().slice(0, 10)}.csv`;
   async function copier() {
+    const rows = lignes();
     const val = (c, r) => String((typeof c[0] === 'function' ? c[0](r) : r[c[0]]) ?? '').replace(/[\t\n]/g, ' ');
     const tsv = [cols.map((c) => c[1]).join('\t'), ...rows.map((r) => cols.map((c) => val(c, r)).join('\t'))].join('\n');
     try { await navigator.clipboard.writeText(tsv); setCopied(true); setTimeout(() => setCopied(false), 2500); onExported(); } catch { /* presse-papiers refusé */ }
   }
   return (
     <details className="ec-export">
-      <summary className="ec-btn-ghost"><Ico d={<path d="M12 3v12M7 10l5 5 5-5M4 21h16" />} />Exporter ({rows.length})</summary>
+      <summary className="ec-btn-ghost"><Ico d={<path d="M12 3v12M7 10l5 5 5-5M4 21h16" />} />Exporter ({n})</summary>
       <div className="ec-export-menu">
-        <button type="button" disabled={!rows.length} onClick={() => { downloadCsv(name(), cols, rows); onExported(); }}><b>Excel</b><span>Fichier CSV pour Excel</span></button>
-        <button type="button" disabled={!rows.length} onClick={() => { downloadCsv(name(), cols, rows, ','); onExported(); }}><b>CRM ou Google Sheets</b><span>Fichier CSV standard, à importer</span></button>
-        <button type="button" disabled={!rows.length} onClick={copier}><b>{copied ? 'Copié' : 'Copier le tableau'}</b><span>À coller dans Google Sheets ou Excel</span></button>
+        <button type="button" disabled={!n} onClick={() => { downloadCsv(name(), cols, lignes()); onExported(); }}><b>Excel</b><span>Fichier CSV pour Excel</span></button>
+        <button type="button" disabled={!n} onClick={() => { downloadCsv(name(), cols, lignes(), ','); onExported(); }}><b>CRM ou Google Sheets</b><span>Fichier CSV standard, à importer</span></button>
+        <button type="button" disabled={!n} onClick={copier}><b>{copied ? 'Copié' : 'Copier le tableau'}</b><span>À coller dans Google Sheets ou Excel</span></button>
       </div>
     </details>
   );
@@ -258,7 +262,7 @@ function Carte({ lead: l, sv, litige, onOpen, onDrag, dragging, selected, select
     : rappel && relancable ? <p className={`crm-next ${enRetard ? 'is-late' : 'is-rappel'}`}><Ico d={I.bell} size={13} />{enRetard ? 'En retard · ' : 'Rappel '}{quand(rappel)}</p>
       : sv?.motif_perte ? <p className="crm-next">{MOTIFS_PERTE[sv.motif_perte] || sv.motif_perte}</p> : null;
   return (
-    <div role="button" tabIndex={0} draggable className={`crm-card${dragging ? ' is-drag' : ''}${selected ? ' is-sel' : ''}${selecting ? ' is-selecting' : ''}${!sv && Date.now() - new Date(l.livre_le).getTime() < 3600000 ? ' is-fresh' : ''}`}
+    <div role="button" tabIndex={0} draggable={Boolean(onDrag)} className={`crm-card${dragging ? ' is-drag' : ''}${selected ? ' is-sel' : ''}${selecting ? ' is-selecting' : ''}${!sv && Date.now() - new Date(l.livre_le).getTime() < 3600000 ? ' is-fresh' : ''}`}
       onClick={() => onOpen(l.id)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(l.id); } }}
       onDragStart={(e) => { e.dataTransfer.setData('text/plain', l.id); e.dataTransfer.effectAllowed = 'move'; onDrag(l.id); }} onDragEnd={() => onDrag(null)}>
       <div className="crm-card-top">
@@ -558,10 +562,17 @@ export function planJournee(rows, suiviPar, prefs, now = new Date(), cols = list
   return out;
 }
 
-function Journee({ rows, onOpen, onToast, now, cols }) {
-  const { suiviPar, prefs, majSuivi } = useData();
+// Sur téléphone, une ligne tient en deux étages avec « Appeler » sous le pouce ; « Pas de réponse » et « Répondu » s'ouvrent
+// une fois l'appel lancé (retenu pour la visite : le téléphone peut recharger la page pendant l'appel).
+const APPELES = 'kairn-appeles';
+const lireAppeles = () => { try { return new Set(JSON.parse(sessionStorage.getItem(APPELES) || '[]')); } catch { return new Set(); } };
+const Journee = memo(function Journee({ j, onOpen, onToast, now }) {
+  const { suiviPar, majSuivi } = useData();
+  const [appeles, setAppeles] = useState(lireAppeles);
+  const noterAppele = (id, oui) => setAppeles((x) => { const n = new Set(x); if (oui) n.add(id); else n.delete(id); try { sessionStorage.setItem(APPELES, JSON.stringify([...n])); } catch { /* stockage bloqué */ } return n; });
+  const [maintenant, suiteMaintenant] = useProgressif(j.maintenant);
+  const [depasses, suiteDepasses] = useProgressif(j.depasses);
   const appel = useAppel(onToast);
-  const j = useMemo(() => planJournee(rows, suiviPar, prefs, now, cols), [rows, suiviPar, prefs, now, cols]);
   const ok = dansCreneau(now);
   const fin = finCreneau(now);
   const reprise = ok ? null : prochainCreneau(now);
@@ -569,7 +580,7 @@ function Journee({ rows, onOpen, onToast, now, cols }) {
     const sv = suiviPar.get(l.id);
     const when = tard === 'jour' ? jourHeure(quand) : tard ? heure(quand) : '';
     return (
-      <li key={l.id} className="crm-jl">
+      <li key={l.id} className={`crm-jl${appeles.has(l.id) ? ' is-appele' : ''}`}>
         <button type="button" className="crm-jl-who" onClick={() => onOpen(l.id)}>
           <span className="crm-av">{initiales(l)}</span>
           <span className="crm-line-who"><b>{nomComplet(l)}</b><small>{[THEMES[l.thematique], [l.code_postal, l.ville].filter(Boolean).join(' ')].filter(Boolean).join(' · ')}</small></span>
@@ -580,9 +591,11 @@ function Journee({ rows, onOpen, onToast, now, cols }) {
           <Delai lead={l} sv={sv} now={now} />
         </span>
         <span className="crm-jl-act">
-          <a className="crm-jl-call" href={`tel:${tel(l)}`}><Ico d={I.tel} size={16} />Appeler</a>
-          <button type="button" className="crm-jl-btn" onClick={() => appel(l, 'nrp')}>Pas de réponse</button>
-          <button type="button" className="crm-jl-btn" onClick={() => { appel(l, 'repondu'); onOpen(l.id); }}>Répondu</button>
+          <a className="crm-jl-call" href={`tel:${tel(l)}`} onClick={() => noterAppele(l.id, true)}><Ico d={I.tel} size={16} />Appeler</a>
+          <span className="crm-jl-res">
+            <button type="button" className="crm-jl-btn" onClick={() => { noterAppele(l.id, false); appel(l, 'nrp'); }}>Pas de réponse</button>
+            <button type="button" className="crm-jl-btn" onClick={() => { noterAppele(l.id, false); appel(l, 'repondu'); onOpen(l.id); }}>Répondu</button>
+          </span>
         </span>
       </li>
     );
@@ -597,7 +610,7 @@ function Journee({ rows, onOpen, onToast, now, cols }) {
 
       <section className="crm-jsec is-now">
         <h2>À appeler maintenant<b>{j.maintenant.length}</b></h2>
-        {j.maintenant.length ? <ul>{j.maintenant.map((x) => ligne(x, false))}</ul> : <p className="crm-jvide">Personne à appeler pour l’instant. Les nouveaux contacts et les relances arrivent ici.</p>}
+        {j.maintenant.length ? <ul>{maintenant.map((x) => ligne(x, false))}{suiteMaintenant && <li ref={suiteMaintenant} className="crm-suite" aria-hidden="true" />}</ul> : <p className="crm-jvide">Personne à appeler pour l’instant. Les nouveaux contacts et les relances arrivent ici.</p>}
       </section>
       {j.plusTard.length > 0 && <section className="crm-jsec"><h2>Plus tard aujourd’hui<b>{j.plusTard.length}</b></h2><ul>{j.plusTard.map((x) => ligne(x, true))}</ul></section>}
       {j.ensuite.length > 0 && (
@@ -617,15 +630,15 @@ function Journee({ rows, onOpen, onToast, now, cols }) {
         <section className="crm-jsec is-out"><h2>Délai légal dépassé<b>{j.depasses.length}</b></h2>
           <p className="crm-jvide">Ces contacts n’ont pas été joints dans les 5 jours ouvrables qui suivent leur demande : la loi ne permet plus de les appeler. Classez-les pour vider la liste.</p>
           {j.depasses.length > 1 && <p className="crm-jvide"><button type="button" className="crm-jl-btn" onClick={async () => { for (const { l } of j.depasses) await majSuivi(l.id, { statut: 'perdu', motif_perte: 'injoignable', rappel_le: null }); }}>Tout classer perdu (injoignable)</button></p>}
-          <ul>{j.depasses.map(({ l }) => (
+          <ul>{depasses.map(({ l }) => (
             <li key={l.id} className="crm-jl"><button type="button" className="crm-jl-who" onClick={() => onOpen(l.id)}><span className="crm-av">{initiales(l)}</span><span className="crm-line-who"><b>{nomComplet(l)}</b><small>Demande du {dateFr(demandeDe(l))}</small></span></button>
               <span className="crm-jl-act"><button type="button" className="crm-jl-btn" onClick={() => majSuivi(l.id, { statut: 'perdu', motif_perte: 'injoignable', rappel_le: null })}>Classer perdu (injoignable)</button></span></li>
-          ))}</ul>
+          ))}{suiteDepasses && <li ref={suiteDepasses} className="crm-suite" aria-hidden="true" />}</ul>
         </section>
       )}
     </div>
   );
-}
+});
 
 // ─ Pipeline : colonnes du client (renommer, couleur, type, ordre, masquer, supprimer), total des devis, tri par
 // colonne, sélection multiple (Ugo, 13/11/2026). Réglage des colonnes : src/espace/colonnes.js.
@@ -706,7 +719,8 @@ function PanneauColonnes({ gestion, onToast, onClose }) {
   );
 }
 
-function Pipeline({ rows, cols, gestion, suiviPar, enLitige, majSuivi, onOpen, sel, setSel, onToast, boardRef }) {
+const Pipeline = memo(function Pipeline({ rows, cols, gestion, suiviPar, enLitige, majSuivi, onOpen, sel, setSel, onToast, boardRef }) {
+  const mobile = useMobile();
   const [drag, setDrag] = useState(null);
   const [over, setOver] = useState(null);
   const [menu, setMenu] = useState(null);
@@ -748,10 +762,10 @@ function Pipeline({ rows, cols, gestion, suiviPar, enLitige, majSuivi, onOpen, s
                 onSelectAll={() => setSel((s) => new Set([...s, ...liste.map((l) => l.id)]))} onClose={() => setMenu(null)} gestion={gestion} onToast={onToast} />}
             </header>
             <div className="crm-col-body">
-              {liste.slice(0, 80).map((l) => <Carte key={l.id} lead={l} sv={suiviPar.get(l.id)} litige={enLitige.get(l.id)} onOpen={onOpen} onDrag={setDrag} dragging={drag === l.id}
+              {liste.slice(0, 80).map((l) => <Carte key={l.id} lead={l} sv={suiviPar.get(l.id)} litige={enLitige.get(l.id)} onOpen={onOpen} onDrag={mobile ? null : setDrag} dragging={drag === l.id}
                 selected={sel.has(l.id)} selecting={sel.size > 0} onSelect={() => basculer(l.id)} />)}
               {liste.length > 80 && <p className="crm-more">+ {liste.length - 80} autres : utilisez la recherche ou la liste</p>}
-              {liste.length === 0 && <p className="crm-empty">{c.statut === 'a_appeler' ? 'Les nouveaux contacts arrivent ici.' : 'Glissez une carte ici'}</p>}
+              {liste.length === 0 && <p className="crm-empty">{c.statut === 'a_appeler' ? 'Les nouveaux contacts arrivent ici.' : mobile ? 'Aucun contact ici. L’étape se change dans la fiche d’un contact.' : 'Glissez une carte ici'}</p>}
             </div>
           </section>
         );
@@ -760,17 +774,17 @@ function Pipeline({ rows, cols, gestion, suiviPar, enLitige, majSuivi, onOpen, s
         : <button type="button" className="crm-col-add" onClick={() => setNouvelle(true)}>+ Ajouter une colonne</button>}
     </div>
   );
-}
+});
 
 // Barre d'actions de la sélection multiple.
-function BarreSelection({ sel, setSel, cols, majSuivi, exportRows, onToast }) {
+function BarreSelection({ sel, setSel, cols, majSuivi, lignes, onToast }) {
   const [cible, setCible] = useState('');
   if (!sel.size) return null;
   const ids = [...sel];
   const deplacer = (statut, patch = {}) => { for (const id of ids) majSuivi(id, { statut, ...patch }); onToast(`${ids.length} contact${ids.length > 1 ? 's' : ''} déplacé${ids.length > 1 ? 's' : ''} vers « ${nomDe(statut, cols)} ».`); setSel(new Set()); setCible(''); };
   const exporter = () => {
     const cs = COLS.map(([k, t]) => [k === 'livre_le' ? (r) => dateHeure(r.livre_le) : k, t]);
-    downloadCsv(`kairn-selection-${new Date().toISOString().slice(0, 10)}.csv`, cs, exportRows.filter((r) => sel.has(r.id)));
+    downloadCsv(`kairn-selection-${new Date().toISOString().slice(0, 10)}.csv`, cs, lignes().filter((r) => sel.has(r.id)));
   };
   return (
     <div className="crm-bulk" role="toolbar" aria-label="Actions sur la sélection">
@@ -796,8 +810,22 @@ export default function Contacts({ apercu, client, session }) {
   useEffect(() => { const t = setInterval(() => setNow(new Date()), 30000); return () => clearInterval(t); }, []);
   const [toast, setToast] = useState('');
   useEffect(() => { if (!toast) return undefined; const t = setTimeout(() => setToast(''), 6000); return () => clearTimeout(t); }, [toast]);
-  const setVue = (v) => { const p = new URLSearchParams(params); p.set('vue', v); setParams(p, { replace: true }); };
-  const [ouvert, setOuvert] = useState(null);
+  const setVue = (v) => { if (mobile) window.scrollTo(0, 0); const p = new URLSearchParams(params); p.set('vue', v); setParams(p, { replace: true }); };
+  const mobile = useMobile();
+  // Fiche ouverte dans l'adresse (?fiche=) : le bouton Retour du téléphone la ferme au lieu de quitter la page.
+  const ouvert = params.get('fiche');
+  const nav = useRef(null); nav.current = useNavigate();
+  const setOuvert = useCallback((id) => {
+    const p = new URLSearchParams(window.location.search); const deja = p.has('fiche');
+    if (id) { p.set('fiche', id); nav.current(`/espace/prospects?${p}`, { replace: deja, state: deja ? window.history.state?.usr : { fiche: true } }); return; }
+    if (!deja) return;
+    if (window.history.state?.usr?.fiche) { nav.current(-1); return; }
+    p.delete('fiche'); nav.current(`/espace/prospects?${p}`, { replace: true });
+  }, []);
+  const fermer = useCallback(() => setOuvert(null), [setOuvert]);
+  const [outils, setOutils] = useState(false); // filtres et export, repliés sur téléphone
+  const onglets = useRef(null);
+  useEffect(() => { const b = onglets.current?.querySelector('.is-on'); if (b) onglets.current.scrollTo({ left: b.offsetLeft - (onglets.current.clientWidth - b.offsetWidth) / 2 }); }, [vue]);
   const [litigeFor, setLitigeFor] = useState(null);
   const [relance, setRelance] = useState(false);
   const [panneau, setPanneau] = useState(false);
@@ -818,7 +846,7 @@ export default function Contacts({ apercu, client, session }) {
   const nouveaux = f.rows.filter((l) => statutDe(l) === 'a_appeler').length;
   const signes = f.rows.filter((l) => st(l) === 'signe');
   const caSigne = signes.reduce((t, l) => t + (Number(suiviPar.get(l.id)?.montant) || 0), 0);
-  const exportRows = f.rows.map((l) => {
+  const lignesExport = () => f.rows.map((l) => {
     const s = suiviPar.get(l.id) || {}; const j = (journalPar.get(l.id) || []).filter((x) => x.type === 'note').sort((a, b) => String(b.cree_le).localeCompare(String(a.cree_le)))[0];
     return { ...l, _etape: nomDe(statutDe(l), cols), _montant: s.montant ?? '', _rdv: s.rdv_le ? dateHeure(s.rdv_le) : '', _rappel: s.rappel_le ? dateHeure(s.rappel_le) : '', _motif: s.motif_perte ? MOTIFS_PERTE[s.motif_perte] || s.motif_perte : '', _note: j?.texte || '' };
   });
@@ -844,13 +872,14 @@ export default function Contacts({ apercu, client, session }) {
   };
   const basculer = (id) => setSel((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   const listeRows = f.rows.slice(0, 500);
+  const [listeTel, suiteTel] = useProgressif(f.rows);
 
   return (
     <div className="crm">
       <header className="crm-head">
         <div className="crm-head-top">
-          <div className="crm-title"><h1>Mes contacts</h1><button type="button" className="ec-btn crm-relancer" onClick={() => setRelance(true)}><Ico d={<path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5" />} />Relancer une campagne</button></div>
-          <div className="crm-stats">
+          <div className="crm-title"><h1>Mes contacts</h1><button type="button" className="ec-btn crm-relancer" onClick={() => setRelance(true)}><Ico d={<path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5" />} /><span>Relancer<i> une campagne</i></span></button></div>
+          <div className={`crm-stats is-${vue}`}>
             <span className={journee.maintenant.length ? 'is-hot' : ''}><b>{journee.maintenant.length}</b>à appeler maintenant</span>
             <span><b>{nouveaux}</b>nouveaux</span>
             <span className={rappelsDus ? 'is-warn' : ''}><b>{rappelsDus}</b>rappels aujourd’hui</span>
@@ -859,19 +888,26 @@ export default function Contacts({ apercu, client, session }) {
           </div>
         </div>
         <div className="crm-toolbar">
-          <input className="crm-search" value={f.q} onChange={(e) => f.setQ(e.target.value)} placeholder="Nom, téléphone, code postal…" aria-label="Rechercher un contact" />
+          <div className="crm-cherche">
+          <input type="search" enterKeyHint="search" className="crm-search" value={f.q} onChange={(e) => f.setQ(e.target.value)} placeholder="Nom, téléphone, code postal…" aria-label="Rechercher un contact" />
+          <button type="button" className="crm-outils-btn" aria-expanded={outils} onClick={() => setOutils((x) => !x)}>Filtres{f.actifs ? <b>{f.actifs}</b> : null}</button>
+          </div>
+          <div className={`crm-outils${outils ? ' is-open' : ''}`}>
           <select className="crm-select" value={f.them} onChange={(e) => f.setThem(e.target.value)} aria-label="Thématique"><option value="">Toutes les thématiques</option>{Object.entries(THEMES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
           <input className="crm-search crm-dep" value={f.dep} onChange={(e) => f.setDep(e.target.value)} placeholder="Département" maxLength={3} aria-label="Filtrer par département" inputMode="numeric" />
-          <div className="crm-views" role="tablist" aria-label="Affichage">
+          </div>
+          <div className="crm-views" ref={onglets} role="tablist" aria-label="Affichage">
             {[['journee', `Ma journée${journee.maintenant.length ? ` (${journee.maintenant.length})` : ''}`], ['pipeline', 'Pipeline'], ['liste', 'Liste'], ['rappels', `Rappels${rappelsDus ? ` (${rappelsDus})` : ''}`], ['agenda', 'Agenda']].map(([k, t]) => <button type="button" role="tab" aria-selected={vue === k} key={k} className={vue === k ? 'is-on' : ''} onClick={() => setVue(k)}>{t}</button>)}
           </div>
+          <div className={`crm-outils${outils ? ' is-open' : ''}`}>
           {vue === 'pipeline' && (
             <div className="crm-cols-btn">
               <button type="button" className="ec-btn-ghost" onClick={() => setPanneau((x) => !x)}>Colonnes{cols.some((c) => c.masquee) ? ` (${cols.filter((c) => c.masquee).length} masquée${cols.filter((c) => c.masquee).length > 1 ? 's' : ''})` : ''}</button>
               {panneau && <PanneauColonnes gestion={gestion} onToast={setToast} onClose={() => setPanneau(false)} />}
             </div>
           )}
-          <ExportMenu rows={exportRows} onExported={marquer} />
+          <ExportMenu n={f.rows.length} lignes={lignesExport} onExported={marquer} />
+          </div>
         </div>
         {vue === 'pipeline' && (
           <select className="crm-jump" onChange={(e) => allerA(e.target.value)} aria-label="Aller à l’étape">
@@ -882,11 +918,15 @@ export default function Contacts({ apercu, client, session }) {
 
       {leads && actifs.length === 0 && <div className="ec-card ec-empty"><p><b>Aucun contact pour l’instant.</b></p><p>Ils arrivent ici dès qu’ils vous sont livrés.</p></div>}
 
-      {vue === 'journee' && actifs.length > 0 && <Journee rows={f.rows} onOpen={setOuvert} onToast={setToast} now={now} cols={cols} />}
+      {vue === 'journee' && actifs.length > 0 && <Journee j={journee} onOpen={setOuvert} onToast={setToast} now={now} />}
 
       {vue === 'pipeline' && actifs.length > 0 && <Pipeline rows={f.rows} cols={cols} gestion={gestion} suiviPar={suiviPar} enLitige={enLitige} majSuivi={majSuivi} onOpen={setOuvert} sel={sel} setSel={setSel} onToast={setToast} boardRef={board} />}
 
-      {vue === 'liste' && actifs.length > 0 && (
+      {vue === 'liste' && mobile && actifs.length > 0 && (
+        <div className="crm-agenda crm-liste-tel"><ul>{listeTel.map((l) => ligne(l))}{suiteTel && <li ref={suiteTel} className="crm-suite" aria-hidden="true" />}</ul></div>
+      )}
+
+      {vue === 'liste' && !mobile && actifs.length > 0 && (
         <>
           {f.bar(false, 'Reçu')}
           <div className="ec-card ec-table-wrap">
@@ -926,8 +966,8 @@ export default function Contacts({ apercu, client, session }) {
         </div>
       ))}
 
-      {['pipeline', 'liste'].includes(vue) && <BarreSelection sel={sel} setSel={setSel} cols={cols} majSuivi={majSuivi} exportRows={exportRows} onToast={setToast} />}
-      {lead && <Fiche lead={lead} client={client} litige={enLitige.get(lead.id)} apercu={apercu} onClose={() => setOuvert(null)} onSignal={setLitigeFor} onToast={setToast} />}
+      {['pipeline', 'liste'].includes(vue) && <BarreSelection sel={sel} setSel={setSel} cols={cols} majSuivi={majSuivi} lignes={lignesExport} onToast={setToast} />}
+      {lead && <Fiche lead={lead} client={client} litige={enLitige.get(lead.id)} apercu={apercu} onClose={fermer} onSignal={setLitigeFor} onToast={setToast} />}
       {toast && <p className="crm-toast" role="status" onClick={() => setToast('')}>{toast}</p>}
       {relance && <Relance session={session} client={client} apercu={apercu} onClose={() => setRelance(false)} />}
       {litigeFor && <LitigeModal lead={litigeFor} apercu={apercu} onClose={() => setLitigeFor(null)} onDone={() => { setLitigeFor(null); reload(); }} />}

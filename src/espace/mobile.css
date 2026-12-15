@@ -1,0 +1,186 @@
+/* Espace client sur téléphone (15/12/2026, Ugo : « ultra fluide sur téléphone [...] pensée pour être utilisée dessus »).
+   Chargé en dernier. Principes : l'action avant les réglages, tout sous le pouce (44 px au moins), rien qui déborde,
+   champs à 16 px (en dessous, l'iPhone zoome à chaque saisie), aucun flou ni ombre animée pendant le défilement. */
+
+/* Ordinateur : les regroupements ajoutés pour le téléphone ne changent rien à la mise en page. */
+.v2 .crm-cherche, .v2 .crm-outils, .v2 .crm-jl-res { display: contents; }
+.v2 .crm-outils-btn { display: none; }
+.v2 .crm-relancer i { font-style: normal; }
+.v2 .crm-suite { height: 1px; border: 0 !important; padding: 0 !important; }
+.v2 .ec-attente { min-height: 320px; }
+.v2 input[type=search]::-webkit-search-cancel-button { -webkit-appearance: none; }
+
+@media (max-width: 860px) {
+  /* ─ toucher ─ */
+  .v2 .ec-client { -webkit-tap-highlight-color: transparent; }
+  .v2 .ec-client a, .v2 .ec-client button, .v2 .ec-client summary, .v2 .ec-client label, .v2 .ec-client [role=button] { touch-action: manipulation; }
+  .v2 .ec-client button:active, .v2 .ec-client a:active, .v2 .ec-client summary:active { opacity: .65; }
+  .v2 .ec-client input:not([type=checkbox]), .v2 .ec-client select, .v2 .ec-client textarea { font-size: 16px !important; }
+  .v2 .ec-client input[type=date], .v2 .ec-client input[type=datetime-local] { min-width: 0; -webkit-appearance: none; appearance: none; }
+  .v2 .ec-client .ec-btn, .v2 .ec-client .ec-btn-ghost { min-height: 46px; }
+  html:has(.crm-drawer), html:has(.ec-client .ec-modal), html:has(.ec-client.is-open) { overflow: hidden; }
+
+  /* ─ cadre ─ */
+  .v2 .ec-client .ec-top { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+  .v2 .ec-client .ec-avatar { width: 36px; height: 36px; }
+  .v2 .ec-client .ec-tabbar { background: #fff; backdrop-filter: none; }
+  .v2 .ec-client .ec-tabbar .is-active { background: none; }
+  .v2 .ec-client .ec-side { height: auto; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 14px; will-change: transform; }
+  .v2 .ec-client .ec-link { min-height: 48px; font-size: 15.5px; }
+  .v2 .ec-client .ec-logout { min-height: 44px; }
+  .v2 .ec-client .ec-main { padding: 16px 16px calc(88px + env(safe-area-inset-bottom)); }
+  .v2 .ec-client .ec-head h1, .v2 .ec-client .db-head h1 { font-size: 25px; }
+  .v2 .ec-client .ec-demo { flex-wrap: nowrap; margin-bottom: 12px; padding: 8px 12px; font-size: 12.5px; }
+  .v2 .ec-client .ec-demo button { font-size: 12.5px; white-space: nowrap; }
+  /* Messages et aide : dans la barre du haut, pour ne plus couvrir les boutons « Appeler ». */
+  .v2 .ec.ec-client .bl-fab { top: 6px; bottom: auto; right: calc(54px + env(safe-area-inset-right)); z-index: 51; width: 44px; height: 44px; background: none; color: var(--pro-ink-2); box-shadow: none; }
+  .v2 .ec.ec-client .bl-fab b { top: 1px; right: 0; }
+
+  /* ─ accueil ─ */
+  .v2 .ec-client .db-head { gap: 12px; }
+  .v2 .ec-client .db-head h1 { margin-top: 4px; }
+  .v2 .ec-client .db-period button { min-height: 40px; padding: 0 6px; white-space: nowrap; }
+  .v2 .ec-client .db-todo { gap: 8px; }
+  .v2 .ec-client .db-todo a { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; padding: 13px 16px; border-radius: 14px; transition: none; }
+  .v2 .ec-client .db-todo a:hover { transform: none; box-shadow: none; }
+  .v2 .ec-client .db-todo span { font-size: 15px; }
+  .v2 .ec-client .db-todo b { grid-column: 2; grid-row: 1 / span 2; font-size: 32px; }
+  .v2 .ec-client .db-todo small { grid-column: 1; }
+  .v2 .ec-client .db-kpis { gap: 8px; }
+  .v2 .ec-client .db-kpis > div { min-width: 0; padding: 12px 14px; }
+
+  /* ─ Mes contacts : titre, recherche, onglets collés en haut, puis tout de suite les gens à appeler ─ */
+  .v2 .ec-client .crm { width: 100%; max-width: none; margin: 0; padding: 0; display: flex; flex-direction: column; min-width: 0; }
+  .v2 .ec-client .crm > * { min-width: 0; }
+  .v2 .ec-client .crm-head, .v2 .ec-client .crm-head-top, .v2 .ec-client .crm-toolbar { display: contents; }
+  .v2 .ec-client .crm-title { order: -9; flex-wrap: nowrap; justify-content: space-between; width: auto; }
+  .v2 .ec-client .crm-head h1 { font-size: 25px; }
+  .v2 .ec-client .crm-relancer { width: auto; min-height: 40px; padding: 0 14px; font-size: 14px; border-radius: 10px; }
+  .v2 .ec-client .crm-relancer i { display: none; }
+  .v2 .ec-client .crm-stats { order: -8; flex-wrap: nowrap; width: auto; margin-top: 12px; overflow-x: auto; scrollbar-width: none; }
+  .v2 .ec-client .crm-stats::-webkit-scrollbar { display: none; }
+  .v2 .ec-client .crm-stats span { flex: 0 0 auto; white-space: nowrap; }
+  .v2 .ec-client .crm-stats.is-journee { display: none; }
+  .v2 .ec-client .crm-cherche { order: -7; display: flex; gap: 8px; margin-top: 12px; }
+  .v2 .ec-client .crm-cherche .crm-search { flex: 1; min-width: 0; min-height: 44px; border-radius: 10px; -webkit-appearance: none; }
+  .v2 .ec-client .crm-outils-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid var(--pro-line); border-radius: 10px; background: #fff; font: 600 14px var(--font); color: var(--pro-ink); }
+  .v2 .ec-client .crm-outils-btn[aria-expanded=true] { background: var(--pro-soft); }
+  .v2 .ec-client .crm-outils-btn b, .v2 .ec-client .ec-replie summary b { min-width: 20px; padding: 0 5px; border-radius: 10px; background: var(--violet); color: #fff; font: 700 11.5px/20px var(--font); text-align: center; }
+  .v2 .ec-client .crm-outils { order: -6; display: none; gap: 8px; margin-top: 8px; }
+  .v2 .ec-client .crm-outils.is-open { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  .v2 .ec-client .crm-outils > * { width: 100%; min-width: 0; }
+  .v2 .ec-client .crm-outils .crm-search, .v2 .ec-client .crm-outils .crm-select { min-height: 44px; }
+  .v2 .ec-client .crm-outils .ec-btn-ghost { width: 100%; min-height: 44px; justify-content: center; }
+  .v2 .ec-client .crm-outils .ec-export:first-child { grid-column: 1 / -1; }
+  .v2 .ec-client .crm-views { order: -5; position: sticky; top: 56px; z-index: 30; flex: none; display: flex; width: auto; margin: 12px -16px 0; padding: 0 10px; gap: 2px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; border: 0; border-bottom: 1px solid var(--pro-line); border-radius: 0; background: #fff; }
+  .v2 .ec-client .crm-views::-webkit-scrollbar { display: none; }
+  .v2 .ec-client .crm-views button { flex: 0 0 auto; min-height: 46px; padding: 0 11px; border-radius: 0; font-size: 14.5px; }
+  .v2 .ec-client .crm-views button.is-on { color: var(--violet); background: none; box-shadow: inset 0 -2px 0 var(--violet); }
+  .v2 .ec-client .crm-jump { order: -4; min-height: 44px; }
+
+  .v2 .ec-client .crm-journee { gap: 12px; margin-top: 12px; }
+  .v2 .ec-client .crm-creneau { padding: 9px 12px; font-size: 13.5px; }
+  .v2 .ec-client .crm-creneau.is-ok small { display: none; }
+  .v2 .ec-client .crm-jsec { margin: 0 -16px; border-left: 0; border-right: 0; border-radius: 0; }
+  .v2 .ec-client .crm-jsec h2 { padding: 12px 16px; font-size: 13.5px; }
+  .v2 .ec-client .crm-jl { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 16px; content-visibility: auto; contain-intrinsic-size: auto 99px; }
+  .v2 .ec-client .crm-jl-who { grid-column: 1; min-height: 38px; }
+  .v2 .ec-client .crm-jl-who .crm-av { display: none; }
+  .v2 .ec-client .crm-line-who b { font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .v2 .ec-client .crm-line-who small { display: block; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .v2 .ec-client .crm-jl-meta { grid-column: 1 / -1; grid-row: 2; }
+  .v2 .ec-client .crm-jl-act { display: contents; }
+  .v2 .ec-client .crm-jl-act .crm-jl-call { grid-column: 2; grid-row: 1; min-height: 48px; padding: 0 16px; border-radius: 12px; font-size: 15px; }
+  .v2 .ec-client .crm-jl-act > .crm-jl-btn { grid-column: 1 / -1; min-height: 44px; margin-top: 6px; }
+  .v2 .ec-client .crm-jl-res { display: none; }
+  .v2 .ec-client .crm-jl.is-appele { background: #F5F8FF; }
+  .v2 .ec-client .crm-jl.is-appele .crm-jl-res { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .v2 .ec-client .crm-jl.is-appele .crm-jl-btn { min-height: 48px; border-radius: 12px; border-color: rgba(47,91,234,.35); font-size: 15px; font-weight: 600; color: var(--pro-ink); }
+  .v2 .ec-client .crm-jvide .crm-jl-btn { width: 100%; min-height: 44px; }
+
+  .v2 .ec-client .crm-agenda { margin-top: 12px; }
+  .v2 .ec-client .crm-agenda li button { min-height: 60px; gap: 10px; padding: 10px 12px; }
+  .v2 .ec-client .crm-liste-tel li { content-visibility: auto; contain-intrinsic-size: auto 60px; }
+  .v2 .ec-client .crm-when-txt { white-space: normal; text-align: right; max-width: 92px; font-size: 12.5px; }
+
+  /* Pipeline : une colonne par écran, on passe à la suivante d'un glissement du doigt. */
+  .v2 .ec-client .crm-board { overscroll-behavior-x: contain; scroll-padding-left: 16px; scrollbar-width: none; }
+  .v2 .ec-client .crm-board::-webkit-scrollbar { display: none; }
+  .v2 .ec-client .crm-col { flex: 0 0 calc(100vw - 48px); max-width: 420px; }
+  .v2 .ec-client .crm-col-body { overflow: visible; }
+  .v2 .ec-client .crm-col h2 { font-size: 14px; }
+  .v2 .ec-client .crm-col-more { width: 44px; height: 40px; }
+  .v2 .ec-client .crm-card { padding: 13px 14px; content-visibility: auto; contain-intrinsic-size: auto 96px; }
+  .v2 .ec-client .crm-card-name { font-size: 15.5px; }
+  .v2 .ec-client .crm-card-check { width: 20px; height: 20px; opacity: 1; }
+  .v2 .ec-client .crm-menu-item, .v2 .ec-client .crm-menu-check { min-height: 42px; }
+  .v2 .ec-client .crm-menu-colors button { width: 30px; height: 30px; }
+  .v2 .ec-client .crm-menu-tri button { min-height: 38px; }
+  .v2 .ec-client .crm-bulk { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .v2 .ec-client .crm-bulk select, .v2 .ec-client .crm-bulk button { min-height: 42px; }
+
+  /* ─ fiche : plein écran, Appeler, SMS et E-mail toujours sous le pouce ─ */
+  .v2 .ec-client .crm-drawer-bg { display: none; }
+  .v2 .ec-client .crm-drawer-panel { width: 100%; height: 100dvh; border: 0; box-shadow: none; animation: ec-glisse .2s cubic-bezier(.2,.7,.2,1); }
+  .v2 .ec-client .crm-drawer-head { padding: 8px 8px 8px 16px; min-height: 60px; }
+  .v2 .ec-client .crm-drawer-head .crm-av { display: none; }
+  .v2 .ec-client .crm-x { display: grid; place-items: center; width: 46px; height: 46px; }
+  .v2 .ec-client .crm-drawer-body { padding: 2px 16px calc(92px + env(safe-area-inset-bottom)); overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .v2 .ec-client .crm-actions { position: fixed; z-index: 2; left: 0; right: 0; bottom: 0; grid-template-columns: 1.5fr 1fr 1fr; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--pro-line); }
+  .v2 .ec-client .crm-actions .crm-call { grid-column: auto; }
+  .v2 .ec-client .crm-actions > * { min-height: 50px; padding: 0 8px; border-radius: 12px; font-size: 15px; }
+  .v2 .ec-client .crm-appel-btns .ec-btn-ghost { min-height: 48px; font-weight: 600; }
+  .v2 .ec-client .crm-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .v2 .ec-client .crm-steps button { min-height: 44px; border-radius: 10px; font-size: 14.5px; }
+  .v2 .ec-client .crm-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .v2 .ec-client .crm-quick button { min-height: 44px; border-radius: 10px; font-size: 14.5px; }
+  .v2 .ec-client .crm-field select, .v2 .ec-client .crm-when input { min-height: 46px; }
+  .v2 .ec-client .crm-dl div { padding: 12px; font-size: 14.5px; }
+  .v2 .ec-client .crm-gcal, .v2 .ec-client .ec-link-btn { min-height: 40px; }
+  .v2 .ec-client .crm-note .ec-btn { justify-self: stretch; }
+  .v2 .ec-client .crm-toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
+
+  /* ─ fenêtres : feuilles qui montent du bas ─ */
+  .v2 .ec-client .ec-modal { place-items: end stretch; padding: 0; }
+  .v2 .ec-client .ec-modal-card { width: 100%; max-width: none; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain; padding: 20px 16px calc(16px + env(safe-area-inset-bottom)); border-radius: 18px 18px 0 0; animation: ec-feuille .2s ease-out; }
+  .v2 .ec-client .ec-modal-actions > * { flex: 1; justify-content: center; }
+  /* Le message s'ouvre tout prêt dans le téléphone : c'est le bouton principal, la copie passe après. */
+  .v2 .ec-client .crm-sms-actions a:first-of-type { order: -1; background: var(--violet); border-color: var(--violet); color: #fff; }
+  .v2 .ec-client .crm-sms-actions .ec-btn { background: #fff; border: 1px solid var(--pro-line); color: var(--pro-ink); box-shadow: none; }
+  .v2 .ec-client .crm-sms-modeles { flex-wrap: nowrap; margin: 14px -16px 0; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+  .v2 .ec-client .crm-sms-modeles::-webkit-scrollbar { display: none; }
+  .v2 .ec-client .crm-sms-modeles button { flex: none; min-height: 40px; }
+
+  /* ─ filtres repliés, tableaux en cartes ─ */
+  .v2 .ec-client .ec-replie { margin-top: 14px; }
+  .v2 .ec-client .ec-replie summary { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border: 1px solid var(--pro-line); border-radius: 10px; background: #fff; font: 600 14.5px var(--font); list-style: none; cursor: pointer; }
+  .v2 .ec-client .ec-replie summary::-webkit-details-marker { display: none; }
+  .v2 .ec-client .ec-filters label { min-width: 0; }
+  .v2 .ec-client .ec-filters input, .v2 .ec-client .ec-filters select { min-height: 44px; }
+  .v2 .ec-client .ec-quick button { min-height: 40px; }
+  .v2 .ec-client .ec-tabs { margin-left: -16px; margin-right: -16px; padding: 0 8px; overflow-x: auto; scrollbar-width: none; }
+  .v2 .ec-client .ec-tabs::-webkit-scrollbar { display: none; }
+  .v2 .ec-client .ec-tabs button { flex: none; min-height: 46px; }
+  .v2 .ec-client .ec-table-wrap:has(.is-cartes) { padding: 0; border: 0; background: none; box-shadow: none; overflow: visible; }
+  .v2 .ec-client .is-cartes, .v2 .ec-client .is-cartes tbody { display: grid; gap: 10px; width: 100%; min-width: 0; }
+  .v2 .ec-client .is-cartes thead { display: none; }
+  .v2 .ec-client .is-cartes tr { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 14px; padding: 14px; border: 1px solid var(--pro-line); border-radius: 12px; background: #fff; content-visibility: auto; contain-intrinsic-size: auto 230px; }
+  .v2 .ec-client .is-cartes tr.is-sel { border-color: var(--violet); }
+  .v2 .ec-client .is-cartes td { display: block; min-width: 0; max-width: none; padding: 0; border: 0; text-align: left; white-space: normal; font-size: 14.5px; }
+  .v2 .ec-client .is-cartes td::before { content: attr(data-l); display: block; margin-bottom: 2px; font: 500 12px var(--font); color: var(--pro-muted); }
+  .v2 .ec-client .is-cartes td.is-titre { grid-column: 1 / -1; order: -1; padding-right: 34px; font-size: 16px; font-weight: 600; }
+  .v2 .ec-client .is-cartes td.is-titre::before, .v2 .ec-client .is-cartes td.ec-cb::before { display: none; }
+  .v2 .ec-client .is-cartes td.is-large { grid-column: 1 / -1; }
+  .v2 .ec-client .is-cartes td.ec-cb { position: absolute; top: 12px; right: 14px; width: auto; }
+  .v2 .ec-client .is-cartes td.ec-cb input { width: 22px; height: 22px; }
+  .v2 .ec-client .is-cartes .ec-prix-avant { display: inline; margin-right: 6px; }
+  .v2 .ec-client .is-cartes .ec-remise { display: inline-block; width: auto; margin: 0 0 0 6px; }
+  .v2 .ec-client .is-cartes tr.is-sel td { background: none; }
+  .v2 .ec-client .ec-pager button { min-height: 44px; }
+  .v2 .ec-client .ec-cart { bottom: calc(72px + env(safe-area-inset-bottom)); gap: 8px; padding: 10px 10px 10px 14px; font-size: 13.5px; }
+  .v2 .ec-client .ec-cart > span { flex: 1; }
+}
+/* Glissement seul, sans fondu : la liste ne transparaît pas à travers la fiche. */
+@keyframes ec-feuille { from { transform: translateY(60px); } }
+@keyframes ec-glisse { from { transform: translateX(40%); } }
+@media (prefers-reduced-motion: reduce) { .v2 .ec-client .ec-modal-card, .v2 .ec-client .crm-drawer-panel { animation: none; } }

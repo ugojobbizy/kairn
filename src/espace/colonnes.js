@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { db } from './db.js';
 import { useData } from './data.js';
 
@@ -54,7 +54,7 @@ const uuid = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID() : 'xxxxx
 // Enregistrement du réglage : toute la liste est réécrite (ordre compris) ; une colonne créée a un id dès sa création.
 export function useColonnes(apercu) {
   const { colonnes: rows, setColonnes } = useData();
-  const liste = listeColonnes(rows);
+  const liste = useMemo(() => listeColonnes(rows), [rows]);
   const ecrire = useCallback(async (next) => {
     const lignes = next.map((c, i) => ({ id: c.id || uuid(), cle: c.cle, nom: c.nom.trim().slice(0, 40), type: c.type, ordre: i * 10, masquee: Boolean(c.masquee), couleur: c.couleur || null }));
     const avant = rows;
@@ -88,5 +88,6 @@ export function useColonnes(apercu) {
     setColonnes((rows || []).filter((x) => x.id !== c.id));
     return true;
   };
-  return { liste, renommer, masquer, deplacer, changerType, changerCouleur, ajouter, supprimer };
+  // Objet stable tant que les colonnes ne changent pas : le pipeline ne se redessine pas pour rien.
+  return useMemo(() => ({ liste, renommer, masquer, deplacer, changerType, changerCouleur, ajouter, supprimer }), [liste, ecrire]); // eslint-disable-line react-hooks/exhaustive-deps
 }
