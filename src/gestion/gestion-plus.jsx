@@ -48,7 +48,7 @@ function EnvoiAuto({ c, lien, apercu, recharger }) {
 // ─ Commande créée par Ugo pour un client (15/12/2026) : le bon de commande est émis tout de suite ─
 function NouvelleCommande({ clients, apercu, reload }) {
   const prixDe = (t) => { const p = PRODUITS.find((x) => x.code === t); return p?.premiere ?? p?.prix ?? 30; };
-  const vide = { client: '', them: 'COMBLES', n: 20, prix: prixDe('COMBLES'), zone: '' };
+  const vide = { client: '', them: 'COMBLES', n: 20, prix: prixDe('COMBLES'), zone: '', paye: false };
   const [ouvert, setOuvert] = useState(false);
   const [f, setF] = useState(vide);
   const [etat, setEtat] = useState('');
@@ -64,8 +64,9 @@ function NouvelleCommande({ clients, apercu, reload }) {
       societe: k.societe, nom: k.prenom || null, telephone: k.telephone || null, siret: k.siret || null, page: '/gestion/campagnes' }).select('id').single();
     if (error) { setBusy(false); setEtat(errMsg(error)); return; }
     const b = await db.rpc('admin_approuver_commande', { p_commande: c.id, p_plafond: +f.n, p_prix: +f.prix });
+    const reg = !b.error && f.paye ? await db.from('commandes').update({ regle_le: new Date().toISOString() }).eq('id', c.id) : {};
     setBusy(false);
-    setEtat(b.error ? `Commande créée, mais bon de commande non émis : ${errMsg(b.error)}` : `Bon de commande ${b.data} émis. Collez maintenant le numéro du formulaire Meta sur cette commande.`);
+    setEtat(b.error ? `Commande créée, mais bon de commande non émis : ${errMsg(b.error)}` : `Bon de commande ${b.data} émis${reg.error ? ' (paiement non enregistré : à marquer réglé dans Commandes)' : f.paye ? ', réglé' : ''}. Collez maintenant le numéro du formulaire Meta sur cette commande.`);
     if (!b.error) { setF(vide); setOuvert(false); }
     reload();
   }
@@ -78,6 +79,7 @@ function NouvelleCommande({ clients, apercu, reload }) {
           <label>Leads<input type="number" min="1" value={f.n} onChange={set('n')} required /></label>
           <label>€ HT<input type="number" min="0" step="0.5" value={f.prix} onChange={set('prix')} required /></label>
           <label>Zone (facultatif)<input value={f.zone} onChange={set('zone')} maxLength={1000} style={{ width: 190 }} /></label>
+          <label style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 6 }}><input type="checkbox" style={{ width: 'auto' }} checked={f.paye} onChange={(e) => setF((x) => ({ ...x, paye: e.target.checked }))} />Déjà payée</label>
           <button type="submit" className="ec-btn" disabled={busy}>Créer la commande</button>
           <button type="button" className="ec-link-btn" onClick={() => setOuvert(false)}>Annuler</button>
         </form>
