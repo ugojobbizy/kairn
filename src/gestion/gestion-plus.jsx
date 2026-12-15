@@ -45,6 +45,48 @@ function EnvoiAuto({ c, lien, apercu, recharger }) {
   );
 }
 
+// ─ Commande créée par Ugo pour un client (15/12/2026) : le bon de commande est émis tout de suite ─
+function NouvelleCommande({ clients, apercu, reload }) {
+  const prixDe = (t) => { const p = PRODUITS.find((x) => x.code === t); return p?.premiere ?? p?.prix ?? 30; };
+  const vide = { client: '', them: 'COMBLES', n: 20, prix: prixDe('COMBLES'), zone: '' };
+  const [ouvert, setOuvert] = useState(false);
+  const [f, setF] = useState(vide);
+  const [etat, setEtat] = useState('');
+  const [busy, setBusy] = useState(false);
+  const set = (k) => (e) => setF((x) => ({ ...x, [k]: e.target.value, ...(k === 'them' ? { prix: prixDe(e.target.value) } : {}) }));
+  async function creer(e) {
+    e.preventDefault();
+    if (apercu) { setEtat('Aperçu : rien n’est créé.'); return; }
+    const k = (clients || []).find((c) => c.user_id === f.client);
+    if (!k) { setEtat('Choisissez un client.'); return; }
+    setBusy(true); setEtat('');
+    const { data: c, error } = await db.from('commandes').insert({ user_id: k.user_id, souhait: 'leads', type: 'precommande', thematique: f.them, volume: String(f.n), zone: f.zone.trim() || null,
+      societe: k.societe, nom: k.prenom || null, telephone: k.telephone || null, siret: k.siret || null, page: '/gestion/campagnes' }).select('id').single();
+    if (error) { setBusy(false); setEtat(errMsg(error)); return; }
+    const b = await db.rpc('admin_approuver_commande', { p_commande: c.id, p_plafond: +f.n, p_prix: +f.prix });
+    setBusy(false);
+    setEtat(b.error ? `Commande créée, mais bon de commande non émis : ${errMsg(b.error)}` : `Bon de commande ${b.data} émis. Collez maintenant le numéro du formulaire Meta sur cette commande.`);
+    if (!b.error) { setF(vide); setOuvert(false); }
+    reload();
+  }
+  return (
+    <section className="ec-card gp-client">
+      {!ouvert ? <button type="button" className="ec-btn" onClick={() => { setOuvert(true); setEtat(''); }}>Nouvelle commande</button> : (
+        <form className="ec-actions gp-acts" onSubmit={creer}>
+          <label>Client<select value={f.client} onChange={set('client')} required><option value="">Choisir…</option>{(clients || []).map((c) => <option key={c.user_id} value={c.user_id}>{c.societe}</option>)}</select></label>
+          <label>Métier<select value={f.them} onChange={set('them')}>{PRODUITS.map((p) => <option key={p.code} value={p.code}>{p.nom}</option>)}</select></label>
+          <label>Leads<input type="number" min="1" value={f.n} onChange={set('n')} required /></label>
+          <label>€ HT<input type="number" min="0" step="0.5" value={f.prix} onChange={set('prix')} required /></label>
+          <label>Zone (facultatif)<input value={f.zone} onChange={set('zone')} maxLength={1000} style={{ width: 190 }} /></label>
+          <button type="submit" className="ec-btn" disabled={busy}>Créer la commande</button>
+          <button type="button" className="ec-link-btn" onClick={() => setOuvert(false)}>Annuler</button>
+        </form>
+      )}
+      {etat && <p className="ec-sub" role="status">{etat}</p>}
+    </section>
+  );
+}
+
 // ─ Campagnes : suivi par client ─
 export function Campagnes({ data, apercu }) {
   const { commandes, clients, leads, reload } = data;
@@ -87,6 +129,7 @@ export function Campagnes({ data, apercu }) {
     <>
       <header className="ec-head ec-head-row"><div><h1>Campagnes</h1><p>Chaque commande d’un client est une campagne à lancer. Faites-la avancer : le client voit l’étape dans son espace.</p></div></header>
       {msg && <p className="ec-ok">{msg}</p>}
+      <NouvelleCommande clients={clients} apercu={apercu} reload={reload} />
       {commandes && parClient.length === 0 && <div className="ec-card ec-empty"><p>Aucune commande client pour l’instant.</p></div>}
       <div className="gp-clients">
         {parClient.map(({ uid, client, list }) => (
