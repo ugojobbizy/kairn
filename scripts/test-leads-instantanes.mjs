@@ -10,7 +10,7 @@ const CMD = '00000000-0000-0000-0000-0000000000c1';
 const form = { id: '11111', name: 'Combles 76', questions: [{ key: 'tel', type: 'PHONE' }, { key: 'nom', type: 'FULL_NAME' }, { key: 'cp', type: 'POST_CODE' }, { key: 'q1', type: 'CUSTOM', label: 'Êtes-vous propriétaire ?' }, { key: 'q2', type: 'CUSTOM', label: 'Vos combles sont-ils perdus ?' }],
   legal_content: { custom_disclaimer: { checkboxes: [{ key: 'ok', text: 'J’accepte d’être rappelé' }] } } };
 const lead = (id, extra = {}) => ({ id, created_time: new Date().toISOString(), custom_disclaimer_responses: [{ checkbox_key: 'ok', is_checked: '1' }], field_data: [{ name: 'tel', values: ['+33600000000'] }, { name: 'nom', values: ['Jean Essai'] }, { name: 'cp', values: ['76000'] }, { name: 'q1', values: ['oui,_propriétaire'] }, { name: 'q2', values: ['perdus'] }], ...extra });
-const etat = { meta: [], panne: null, leads: [], liens: [{ form_id: '11111', commande_id: CMD, nom: 'Combles 76', formulaire: form, actif: true, erreur_alertee: false }], tg: [], webhook: [], webhookOk: true };
+const etat = { plafond: 4, meta: [], panne: null, leads: [], liens: [{ form_id: '11111', commande_id: CMD, nom: 'Combles 76', formulaire: form, actif: true, erreur_alertee: false }], tg: [], webhook: [], webhookOk: true };
 const rep = (b, status = 200) => new Response(b === null ? null : JSON.stringify(b), { status });
 
 globalThis.fetch = async (u, init = {}) => {
@@ -19,7 +19,7 @@ globalThis.fetch = async (u, init = {}) => {
   if (url.host === 'api.telegram.org') { etat.tg.push(body.text); return rep({ result: { message_id: 1 } }); }
   if (url.host === 'client.test') { etat.webhook.push(body); return rep({}, etat.webhookOk ? 200 : 500); }
   if (p.endsWith('/reglages_serveur')) return rep([{ valeur: crypto.createHash('sha256').update('cron').digest('hex') }]);
-  if (p.endsWith('/rpc/lead_instantane')) { const l = { ...body.p, id: `id-${body.p.meta_lead_id}`, commande_id: CMD, thematique: 'COMBLES', alerte_essais: 0, alerte_le: null, alerte_essai_le: null, livre_le: new Date().toISOString() }; etat.leads.push(l); return rep({ etat: 'livre', n: etat.leads.length, plafond: 20, societe: 'Essai' }); }
+  if (p.endsWith('/rpc/lead_instantane')) { const l = { ...body.p, id: `id-${body.p.meta_lead_id}`, commande_id: CMD, thematique: 'COMBLES', alerte_essais: 0, alerte_le: null, alerte_essai_le: null, livre_le: new Date().toISOString() }; etat.leads.push(l); return rep({ etat: 'livre', n: etat.leads.length, plafond: etat.plafond, societe: 'Essai' }); }
   if (p.endsWith('/campagne_liens')) { if (init.method === 'PATCH') { Object.assign(etat.liens[0], body); return rep(null, 204); } return rep(etat.liens); }
   if (p.endsWith('/commandes')) return rep([{ user_id: 'u1', email: 'a@b.fr' }]);
   if (p.endsWith('/client_prefs')) return rep([{ alerte_email: false, alerte_push: false, webhook_url: 'https://client.test/' }]);
@@ -46,7 +46,7 @@ assert.deepEqual([b.livres, b.alertes, b.erreurs], [1, 1, 0]);
 const l = etat.leads[0];
 assert.equal(l.telephone, '+33600000000'); assert.equal(l.code_postal, '76000'); assert.equal(l.nom, 'Jean Essai');
 assert.equal(l.statut_occupation, 'Oui, propriétaire'); assert.deepEqual(l.reponses, { 'Vos combles sont-ils perdus ?': 'Perdus' });
-assert.match(l.consentement_texte, /cochée/); assert.equal(etat.webhook[0].leads[0].topic_label, 'Isolation des combles'); assert.match(etat.tg[0], /1\/20/); ok('lead livré, client prévenu, Ugo prévenu');
+assert.match(l.consentement_texte, /cochée/); assert.equal(etat.webhook[0].leads[0].topic_label, 'Isolation des combles'); assert.equal(etat.tg.length, 0); ok('lead livré, client prévenu, pas de Telegram à Ugo');
 b = await passage(); assert.deepEqual([b.livres, b.alertes], [0, 0]); assert.equal(etat.webhook.length, 1); ok('pas de doublon au passage suivant');
 etat.webhookOk = false; etat.meta.push(lead('2')); b = await passage(); assert.deepEqual([b.livres, b.alertes], [1, 0]);
 etat.webhookOk = true; assert.equal((await passage()).alertes, 0);
@@ -56,4 +56,6 @@ etat.panne = { message: 'jeton expiré', code: 190 }; await passage(); assert.eq
 etat.liens[0].erreur_depuis = new Date(Date.now() - 400000).toISOString(); await passage(); await passage(); assert.equal(etat.tg.length, avant + 1); ok('panne : Ugo prévenu une seule fois');
 etat.panne = { message: 'trop', code: 80005 }; await passage(); assert.ok(etat.liens[0].pause_jusqu); etat.liens[0].pause_jusqu = null;
 etat.panne = null; etat.meta.push(lead('3')); b = await passage(); assert.equal(b.livres, 1); assert.equal(etat.liens[0].erreur, null); ok('reprise après panne, aucun lead perdu');
+const tg = etat.tg.length; etat.meta.push(lead('4')); await passage(); await passage();
+assert.equal(etat.tg.length, tg + 1); assert.match(etat.tg.at(-1), /COUPE LA CAMPAGNE de Essai.*4\/4/); ok('dernier lead de la commande : un seul Telegram, coupe la campagne');
 console.log(`${n} tests passés`);
