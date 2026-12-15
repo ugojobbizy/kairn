@@ -2,25 +2,25 @@
    fond blanc, gris neutres, une seule couleur d'accent (boutons principaux), texte plus dense, bordures plutôt qu'ombres. */
 .v2.ec-root { --pro-bg: #FFFFFF; --pro-soft: #F7F7F8; --pro-line: #E6E6EA; --pro-line-2: #D9D9DF; --pro-ink: #18181B; --pro-ink-2: #3F3F46; --pro-muted: #71717A; --pro-faint: #A1A1AA; --pro-accent: #2F5BEA; background: var(--pro-bg); }
 
-/* Cadre : barre du haut et menu clairs */
+/* Cadre : barre du haut claire, menu de gauche bleu nuit (Ugo, 15/12/2026 : le menu clair manquait de contraste) */
 .v2 .ec { grid-template-columns: 232px minmax(0, 1fr); grid-template-rows: 56px 1fr; }
 .v2 .ec-top { background: var(--pro-bg); color: var(--pro-ink); border-bottom: 1px solid var(--pro-line); padding: 0 16px; }
 .v2 .ec-top .brand { color: var(--pro-ink); font-size: 22px; }
 .v2 .ec-top .brand .kairn-logo { filter: none; width: 22px; height: 22px; }
 .v2 .ec-company { background: var(--pro-soft); border: 1px solid var(--pro-line); color: var(--pro-ink-2); font-size: 12px; letter-spacing: .01em; text-transform: none; padding: 4px 10px; }
 .v2 .ec-avatar { width: 30px; height: 30px; font-size: 11.5px; background: var(--pro-ink); }
-.v2 .ec-side { top: 56px; height: calc(100vh - 56px); background: var(--pro-soft); border-top: 0; border-right: 1px solid var(--pro-line); color: var(--pro-ink); padding: 14px 10px; }
-.v2 .ec-side-label { color: var(--pro-faint); font: 500 11px/1 var(--font); letter-spacing: .02em; text-transform: none; }
+.v2 .ec-side { top: 56px; height: calc(100vh - 56px); background: var(--night); border-top: 0; color: #fff; padding: 14px 10px; }
+.v2 .ec-side-label { color: rgba(255,255,255,.55); font: 500 11px/1 var(--font); letter-spacing: .02em; text-transform: none; }
 .v2 .ec-side nav { margin-top: 10px; gap: 1px; }
-.v2 .ec-link { min-height: 34px; gap: 10px; padding: 0 10px; border-radius: 7px; font-size: 13.5px; color: var(--pro-ink-2); }
-.v2 .ec-link svg { width: 17px; height: 17px; color: var(--pro-muted); }
-.v2 .ec-link:hover { background: #EDEDF0; color: var(--pro-ink); }
-.v2 .ec-link.is-active { background: var(--pro-bg); color: var(--pro-ink); font-weight: 600; box-shadow: 0 0 0 1px var(--pro-line); }
-.v2 .ec-link.is-active svg { color: var(--pro-ink); }
-.v2 .ec-help { background: var(--pro-bg); border: 1px solid var(--pro-line); color: var(--pro-muted); font-size: 12.5px; padding: 12px; border-radius: 10px; }
-.v2 .ec-help b { color: var(--pro-ink); }
-.v2 .ec-logout { border-color: var(--pro-line); color: var(--pro-ink-2); font-size: 13px; min-height: 34px; }
-.v2 .ec-logout:hover { color: var(--pro-ink); border-color: var(--pro-line-2); }
+.v2 .ec-link { min-height: 34px; gap: 10px; padding: 0 10px; border-radius: 7px; font-size: 13.5px; color: rgba(255,255,255,.75); }
+.v2 .ec-link svg { width: 17px; height: 17px; color: rgba(255,255,255,.55); }
+.v2 .ec-link:hover { background: rgba(255,255,255,.07); color: #fff; }
+.v2 .ec-link.is-active { background: rgba(255,255,255,.13); color: #fff; font-weight: 600; box-shadow: none; }
+.v2 .ec-link.is-active svg { color: #67E8F9; }
+.v2 .ec-help { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.7); font-size: 12.5px; padding: 12px; border-radius: 10px; }
+.v2 .ec-help b { color: #fff; }
+.v2 .ec-logout { border-color: rgba(255,255,255,.16); color: rgba(255,255,255,.75); font-size: 13px; min-height: 34px; }
+.v2 .ec-logout:hover { color: #fff; border-color: rgba(255,255,255,.32); }
 .v2 .ec-main { padding-top: 22px; }
 .v2 .ec-demo { border-radius: 10px; }
 
