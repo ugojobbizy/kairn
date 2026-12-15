@@ -23,6 +23,9 @@ const FORMULAIRES_EXCLUS = [];
 const CAMPAGNES = {
   '1212068377814271': { nom: 'KAIRN - ITE', id: '120249979632270578' },
   '1059368170513613': { nom: 'KAIRN - ISO 1€', id: '120249979632290578' },
+  // Formulaires recréés le 14/12/2026, reliés aux pubs actives (relu sur Meta le 15/12) ; les anciens restent pour les demandes déjà reçues.
+  '1502162501988774': { nom: 'KAIRN - ITE', id: '120249979632270578' },
+  '1223444227032854': { nom: 'KAIRN - ISO 1€', id: '120249979632290578' },
   '1642408437926814': { nom: 'KAIRN - PAC', id: null },
 };
 const JOUR = 86400000;
