@@ -357,7 +357,7 @@ function Home({ client }) {
 }
 
 // ─ Pré-commande ─
-const QUANTITES = [50, 100, 200, 500];
+const QUANTITES = [20, 50, 100, 200, 500];
 function Precommande({ session, client, apercu }) {
   const [params] = useSearchParams();
   const navigate = useNavigate();
