@@ -3,7 +3,7 @@
 //   { leadsInstantanes: true }                        tâche pg_cron, toutes les 20 secondes s'il existe un lien actif
 //   { lierFormulaire: { form_id, commande, confirme } } Kairn Admin : sans confirme, lit seulement le formulaire chez Meta
 // Un formulaire est relié à une commande (table campagne_liens). Chaque nouveau lead entre par lead_instantane(), qui le livre
-// et s'arrête au volume commandé ; le client est ensuite alerté. Un lead non livré est gardé au stock et signalé à Ugo.
+// et continue au-delà du volume commandé jusqu'à « Terminer » (Ugo, 15/12/2026) ; le client est ensuite alerté. Un lead non livré est gardé au stock et signalé à Ugo.
 import crypto from 'node:crypto';
 import { send } from './_calendar.js';
 import { adminFetch, serviceKey } from './_auth-admin.js';
@@ -94,10 +94,10 @@ async function lireLien(lien, bilan) {
         bilan.livres += 1;
         // Ugo, 15/12/2026 : pas de Telegram à chaque lead, seulement à l'avant-dernier (19/20) et au dernier (20/20) de la commande.
         if (r.n === r.plafond - 1) bilan.messages.push(`⏳ Plus qu'un lead pour ${r.societe || 'ton client'} : ${r.n}/${r.plafond} livrés. Prépare-toi à couper la campagne dans Meta.\nFormulaire : ${lien.nom || lien.form_id}`);
-        if (r.n >= r.plafond) bilan.messages.push(`🏁 COUPE LA CAMPAGNE de ${r.societe || 'ton client'} dans Meta : ${r.n}/${r.plafond} leads livrés.\nFormulaire : ${lien.nom || lien.form_id}`);
+        if (r.n >= r.plafond) bilan.messages.push(`🏁 COUPE LA CAMPAGNE de ${r.societe || 'ton client'} dans Meta : ${r.n}/${r.plafond} leads livrés. Les suivants partent quand même chez lui.\nUn hors zone ? Kairn Admin > Leads > Livrés > « Hors zone », et laisse tourner.\nFormulaire : ${lien.nom || lien.form_id}`);
       } else if (r.etat === 'garde') {
         bilan.gardes += 1;
-        const motif = { commande_pleine: 'sa commande est déjà complète : coupe la campagne dans Meta', sans_telephone: 'il n’a pas de téléphone', commande_fermee: 'sa commande n’est pas ouverte' }[r.motif];
+        const motif = { commande_pleine: 'sa commande est terminée : coupe la campagne dans Meta', sans_telephone: 'il n’a pas de téléphone', commande_fermee: 'sa commande n’est pas ouverte' }[r.motif];
         bilan.messages.push(`⚠️ Lead NON envoyé à ${r.societe || 'un client'} : ${motif}. Il est gardé dans ton stock.`);
       }
     }

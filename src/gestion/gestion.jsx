@@ -369,6 +369,15 @@ function Leads({ data, apercu }) {
   const [msg, setMsg] = useState('');
   const parsed = useMemo(() => (text.trim() ? parseCsv(text) : null), [text]);
   const rows = (leads || []).filter((l) => (tab === 'stock' ? !l.client_id && !l.annule : tab === 'livres' ? l.client_id && !l.annule : l.annule)).slice(0, 300);
+  // Ugo, 15/12/2026 : écarter un hors zone en un clic. Il quitte l'espace du client et ne compte plus dans sa commande.
+  async function horsZone(l) {
+    const qui = [l.prenom, l.nom].filter(Boolean).join(' ') || 'ce lead';
+    if (!window.confirm(`Écarter ${qui} (${l.code_postal || 'sans code postal'}) comme hors zone ?\nIl disparaît de l’espace du client et ne compte plus : laissez la campagne tourner pour le remplacer.`)) return;
+    if (apercu) return;
+    const { error } = await db.rpc('admin_hors_zone', { p_lead: l.id });
+    setMsg(error ? errMsg(error) : `${qui} écarté : il ne compte plus dans la commande.`);
+    reload();
+  }
   async function importer() {
     if (!parsed?.rows.length) return;
     setMsg('');
@@ -402,12 +411,13 @@ function Leads({ data, apercu }) {
       ) : leads && rows.length === 0 ? <div className="ec-card ec-empty"><p>Aucun lead ici.</p></div> : (
         <div className="ec-card ec-table-wrap">
           <table className="ec-table">
-            <thead><tr><th>Reçu le</th><th>Thématique</th><th className="ec-num">Prix HT</th><th>Prospect</th><th>Téléphone</th><th>Code postal</th><th>Consentement</th><th>Client</th></tr></thead>
+            <thead><tr><th>Reçu le</th><th>Thématique</th><th className="ec-num">Prix HT</th><th>Prospect</th><th>Téléphone</th><th>Code postal</th><th>Consentement</th><th>Client</th>{tab === 'livres' && <th />}</tr></thead>
             <tbody>{rows.map((l) => (
               <tr key={l.id}>
                 <td>{dateHeure(l.recu_le)}</td><td>{THEMES[l.thematique]}</td><td className="ec-num">{euro(l.prix_ht)}</td>
                 <td>{[l.prenom, l.nom].filter(Boolean).join(' ') || '·'}</td><td>{l.telephone || '·'}</td><td>{l.code_postal || '·'}</td>
                 <td>{l.consentement_jusqu ? dateFr(l.consentement_jusqu) : '·'}</td><td>{l.client_id ? clientOf.get(l.client_id)?.societe || 'client' : <span className="ec-muted">Stock</span>}</td>
+                {tab === 'livres' && <td><button type="button" className="ec-link-btn" onClick={() => horsZone(l)}>Hors zone</button></td>}
               </tr>
             ))}</tbody>
           </table>
