@@ -5,7 +5,7 @@ import { Nav, Footer, useV2Favicon } from '../v2/layout.jsx';
 import { Reveal } from '../v2/blocks.jsx';
 import { CGV_VERSION, CONTACT_EMAIL, WHATSAPP_NUMBER, whatsappUrl } from '../config.js';
 import { PhoneReveal } from '../lib/phone.jsx';
-import { PRODUITS, CONTENU_CONTACT, prixHT } from './produits.js';
+import { PRODUITS, CONTENU_CONTACT } from './produits.js';
 import { THEMATIQUES_DEVIS } from './leads/codes.js';
 import ZonePicker, { zoneDepuisTexte, MIN_DEPARTEMENTS } from './zone-picker.jsx';
 import '../v2/v2.css';
@@ -16,9 +16,10 @@ import { getSource } from '../lib/source.js';
 // Une seule demande : acheter des leads (Kairn Leads) ou être accompagné (Kairn Pilotage).
 
 const SOUHAITS = [['leads', 'Acheter des leads'], ['accompagnement', 'Être accompagné']];
+// Sans les prix : inutiles pour une demande (Ugo, 15/12/2026).
 const THEMATIQUES = [
-  ...PRODUITS.map((p) => [p.code, `${p.nom} (${prixHT(p.prix)} le contact)`]),
-  ...THEMATIQUES_DEVIS.map((t) => [t.code, `${t.nom} (sur devis)`]),
+  ...PRODUITS.map((p) => [p.code, p.nom]),
+  ...THEMATIQUES_DEVIS.map((t) => [t.code, t.nom]),
   ['Autre', 'Autre métier'],
 ];
 const VOLUMES = ['10', '50', '100', '200', '+ de 200']; // test dès 10 (Ugo, 04/12/2026)
