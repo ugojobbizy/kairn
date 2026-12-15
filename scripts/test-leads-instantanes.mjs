@@ -55,7 +55,7 @@ const avant = etat.tg.length;
 etat.panne = { message: 'jeton expiré', code: 190 }; await passage(); assert.equal(etat.tg.length, avant);
 etat.liens[0].erreur_depuis = new Date(Date.now() - 400000).toISOString(); await passage(); await passage(); assert.equal(etat.tg.length, avant + 1); ok('panne : Ugo prévenu une seule fois');
 etat.panne = { message: 'trop', code: 80005 }; await passage(); assert.ok(etat.liens[0].pause_jusqu); etat.liens[0].pause_jusqu = null;
-etat.panne = null; etat.meta.push(lead('3')); b = await passage(); assert.equal(b.livres, 1); assert.equal(etat.liens[0].erreur, null); ok('reprise après panne, aucun lead perdu');
+etat.panne = null; etat.meta.push(lead('3')); b = await passage(); assert.equal(b.livres, 1); assert.equal(etat.liens[0].erreur, null); assert.match(etat.tg.at(-1), /Plus qu'un lead pour Essai : 3\/4/); assert.equal(etat.tg.filter((m) => /Plus qu'un lead/.test(m)).length, 1); ok('avant-dernier lead : un Telegram'); ok('reprise après panne, aucun lead perdu');
 const tg = etat.tg.length; etat.meta.push(lead('4')); await passage(); await passage();
 assert.equal(etat.tg.length, tg + 1); assert.match(etat.tg.at(-1), /COUPE LA CAMPAGNE de Essai.*4\/4/); ok('dernier lead de la commande : un seul Telegram, coupe la campagne');
 console.log(`${n} tests passés`);

@@ -92,7 +92,8 @@ async function lireLien(lien, bilan) {
       const r = await base('/rest/v1/rpc/lead_instantane', { method: 'POST', body: JSON.stringify({ p: versLead(l, lien.formulaire) }) });
       if (r.etat === 'livre') {
         bilan.livres += 1;
-        // Ugo, 15/12/2026 : pas de Telegram à chaque lead, seulement au dernier de la commande.
+        // Ugo, 15/12/2026 : pas de Telegram à chaque lead, seulement à l'avant-dernier (19/20) et au dernier (20/20) de la commande.
+        if (r.n === r.plafond - 1) bilan.messages.push(`⏳ Plus qu'un lead pour ${r.societe || 'ton client'} : ${r.n}/${r.plafond} livrés. Prépare-toi à couper la campagne dans Meta.\nFormulaire : ${lien.nom || lien.form_id}`);
         if (r.n >= r.plafond) bilan.messages.push(`🏁 COUPE LA CAMPAGNE de ${r.societe || 'ton client'} dans Meta : ${r.n}/${r.plafond} leads livrés.\nFormulaire : ${lien.nom || lien.form_id}`);
       } else if (r.etat === 'garde') {
         bilan.gardes += 1;
