@@ -1,17 +1,58 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { db, THEMES, ETAPES, euro, dateFr, dateHeure, errMsg, appareilHeaders } from '../espace/db.js';
+import { db, THEMES, ETAPES, euro, dateFr, dateHeure, errMsg, appareilHeaders, lierFormulaire } from '../espace/db.js';
+import { PRODUITS } from '../v3/produits.js';
 import { CATEGORIES } from '../support/categories.js';
 
 // Kairn Admin, suite (29/10/2026, demandes d'Ugo) : suivi des campagnes par client (4 étapes, « campagne lancée » au clic),
 // tickets des clients avec réponse, gestion du Leads Shop (hors zone remis en vente, prix, retrait).
 
-const PRIX = { PAC: 28, ITE: 27, PPV: 35 };
+const PRIX = Object.fromEntries(PRODUITS.map((p) => [p.code, p.prix]));
+
+// ─ Envoi automatique : le formulaire Meta d'une commande, ses leads partent seuls chez le client (15/12/2026) ─
+function EnvoiAuto({ c, lien, apercu, recharger }) {
+  const [form, setForm] = useState('');
+  const [etat, setEtat] = useState('');
+  const [busy, setBusy] = useState(false);
+  async function relier(e) {
+    e.preventDefault();
+    if (apercu) { setEtat('Aperçu : rien n’est relié.'); return; }
+    setBusy(true); setEtat('Lecture du formulaire chez Meta…');
+    const vu = await lierFormulaire(form, c.id, false);
+    if (vu.error) { setBusy(false); setEtat(vu.error); return; }
+    if (!window.confirm(`Relier « ${vu.nom} » ?\n${vu.deja ? `${vu.deja} lead(s) déjà reçu(s) sur ce formulaire partiront tout de suite chez ce client.` : 'Aucun lead reçu pour l’instant : les prochains partiront seuls chez ce client.'}`)) { setBusy(false); setEtat(''); return; }
+    const r = await lierFormulaire(form, c.id, true);
+    setBusy(false); setEtat(r.error || 'Relié : les leads partent seuls.'); setForm(''); recharger();
+  }
+  async function couper() {
+    if (!window.confirm('Arrêter l’envoi automatique de ce formulaire ?')) return;
+    const { error } = await db.from('campagne_liens').update({ actif: false }).eq('form_id', lien.form_id);
+    setEtat(error ? errMsg(error) : 'Envoi arrêté.'); recharger();
+  }
+  if (lien) {
+    return (
+      <div className="ec-actions gp-acts">
+        <span className={lien.erreur ? 'ec-err' : 'ec-ok'}>{lien.erreur ? `Envoi automatique en panne : ${lien.erreur}` : `Envoi automatique actif · ${lien.nom || lien.form_id} · ${lien.ok_le ? `dernière lecture ${dateHeure(lien.ok_le)}` : 'première lecture dans quelques secondes'}`}</span>
+        <button type="button" className="ec-link-btn" onClick={couper}>Arrêter</button>
+      </div>
+    );
+  }
+  return (
+    <form className="ec-actions gp-acts" onSubmit={relier}>
+      <label>Formulaire Meta (numéro)<input value={form} onChange={(e) => setForm(e.target.value)} inputMode="numeric" style={{ width: 190 }} required /></label>
+      <button type="submit" className="ec-btn-ghost" disabled={busy}>Envoyer les leads automatiquement</button>
+      {etat && <small role="status">{etat}</small>}
+    </form>
+  );
+}
 
 // ─ Campagnes : suivi par client ─
 export function Campagnes({ data, apercu }) {
   const { commandes, clients, leads, reload } = data;
   const [msg, setMsg] = useState('');
   const [f, setF] = useState({});
+  const [liens, setLiens] = useState([]);
+  const chargerLiens = useCallback(() => { if (!apercu) db.from('campagne_liens').select('form_id, commande_id, nom, ok_le, erreur').eq('actif', true).then(({ data: l }) => setLiens(l || [])); }, [apercu]);
+  useEffect(() => { chargerLiens(); const t = setInterval(chargerLiens, 60000); return () => clearInterval(t); }, [chargerLiens]);
   const livresPar = useMemo(() => {
     const m = {};
     for (const l of leads || []) if (l.commande_id && !l.annule) m[l.commande_id] = (m[l.commande_id] || 0) + 1;
@@ -75,6 +116,7 @@ export function Campagnes({ data, apercu }) {
                     {c.etape === 'lancee' && <button type="button" className="ec-btn-ghost" onClick={() => etape(c, 'terminee')}>Terminer</button>}
                     {c.etape !== 'recue' && <button type="button" className="ec-link-btn" onClick={() => etape(c, ETAPES[k - 1][0])}>Étape précédente</button>}
                   </div>
+                  {(c.statut === 'ouverte' || liens.some((l) => l.commande_id === c.id)) && <EnvoiAuto c={c} lien={liens.find((l) => l.commande_id === c.id)} apercu={apercu} recharger={chargerLiens} />}
                 </div>
               );
             })}

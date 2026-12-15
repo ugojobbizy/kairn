@@ -353,7 +353,7 @@ function Fiche({ lead: l, client, litige, apercu, onClose, onSignal, onToast }) 
     setBusy(false);
     if (ok) setNote('');
   }
-  const reponses = [['Projet', THEMES[l.thematique] || l.thematique], ['Statut', l.statut_occupation], ['Logement', l.type_logement], ['Chauffage', l.chauffage], ['Surface', l.surface]].filter(([, v]) => v);
+  const reponses = [['Projet', THEMES[l.thematique] || l.thematique], ['Statut', l.statut_occupation], ['Logement', l.type_logement], ['Chauffage', l.chauffage], ['Surface', l.surface], ...Object.entries(l.reponses || {})].filter(([, v]) => v);
   const g = gcalUrl(l, sv.rdv_le, client);
   return (
     <div className="crm-drawer" role="dialog" aria-modal="true" aria-label={`Fiche de ${nomComplet(l)}`}>

@@ -3,7 +3,7 @@
 // Chaque contact porte son téléphone cliquable et l'heure limite de rappel (5 jours ouvrables, src/espace/relance.js).
 import { dernierAppel } from '../src/espace/relance.js';
 
-const THEMES = { PAC: 'Pompe à chaleur', ITE: 'Isolation extérieure', PPV: 'Photovoltaïque' };
+const THEMES = { PAC: 'Pompe à chaleur', ITE: 'Isolation extérieure', PPV: 'Photovoltaïque', COMBLES: 'Isolation des combles', TOITURE: 'Toiture', MENUISERIE: 'Fenêtres et menuiserie' };
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
 

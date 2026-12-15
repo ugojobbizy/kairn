@@ -18,7 +18,7 @@ function fetchAvecAppareil(input, init = {}) {
 }
 export const db = createClient(URL, KEY, { auth: { storageKey: 'kairn-espace-auth' }, global: { fetch: fetchAvecAppareil } });
 
-export const THEMES = { PAC: 'Pompe à chaleur', ITE: 'Isolation extérieure', PPV: 'Photovoltaïque' };
+export const THEMES = { PAC: 'Pompe à chaleur', ITE: 'Isolation extérieure', PPV: 'Photovoltaïque', COMBLES: 'Isolation des combles', TOITURE: 'Toiture', MENUISERIE: 'Fenêtres et menuiserie' };
 export const MOTIFS = { doublon: 'Doublon', hors_zone: 'Hors zone' };
 // Étapes du CRM client (table lead_suivi), sur le modèle des CRM ETXE et Isolation d'Aquitaine (30/10/2026).
 // Pas de ligne = « nouveau ». L'ordre est celui des colonnes du pipeline.
@@ -51,6 +51,15 @@ export async function preuvesMeta(ids) {
     const token = data.session?.access_token;
     if (!token) return { error: 'session' };
     const r = await fetch('/api/livraison', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`, ...appareilHeaders() }, body: JSON.stringify({ preuvesMeta: true, ...(ids ? { ids } : {}) }) });
+    return await r.json().catch(() => ({ error: `http_${r.status}` }));
+  } catch (e) { return { error: String(e.message || e) }; }
+}
+
+// Kairn Admin : relie un formulaire Meta à une commande (api/_leads-instantanes.js). Sans « confirme », lit seulement le formulaire.
+export async function lierFormulaire(form_id, commande, confirme) {
+  try {
+    const { data } = await db.auth.getSession();
+    const r = await fetch('/api/livraison', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${data.session?.access_token}`, ...appareilHeaders() }, body: JSON.stringify({ lierFormulaire: { form_id, commande, confirme } }) });
     return await r.json().catch(() => ({ error: `http_${r.status}` }));
   } catch (e) { return { error: String(e.message || e) }; }
 }

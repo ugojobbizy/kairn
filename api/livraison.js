@@ -4,6 +4,8 @@
 //   { preuvesMeta: true, ids? } Kairn Admin : preuves de consentement lues chez Meta (_preuve-meta.js).
 //   { crmMeta: true }      CRM de Kairn Admin, ou sa tâche pg_cron : contacts des pubs Kairn (_crm-meta.js).
 //   { crmPubs: [...] }     Mac d'Ugo : dépense de chaque pub Kairn (_crm-meta.js).
+//   { leadsInstantanes: true } pg_cron, toutes les 20 s : leads Meta livrés seuls (_leads-instantanes.js).
+//   { lierFormulaire: {…} }    Kairn Admin : relie un formulaire Meta à une commande.
 //   { test: true }         Le client lui-même, depuis Mon compte : un faux contact envoyé sur ses propres canaux.
 // Canaux (lot 3 de la refonte de l'espace, 30/10/2026) : e-mail (Zoho), notification mobile (Web Push), webhook du client.
 // Tout est relu avec le jeton de l'appelant : l'admin lit tout, un client ne lit que ses propres préférences (RLS).
@@ -15,17 +17,21 @@ import { send, readJson } from './_calendar.js';
 import { emailLeads } from './_email-leads.js';
 import { preuvesMeta } from './_preuve-meta.js';
 import { crmMeta, crmPubs } from './_crm-meta.js';
+import { leadsInstantanes, lierFormulaire } from './_leads-instantanes.js';
+import { adminFetch } from './_auth-admin.js';
 import { LOGO_EMAIL_PNG } from './_logo-email.js';
 
 const SUPABASE_URL = 'https://bmqvlwdbwfnafuovzzhi.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_xyIez0a8masZaN3RM_GQIw_e4KyILCV';
 const SITE = 'https://www.kairnagency.com';
-const THEMES = { PAC: 'Pompe à chaleur', ITE: 'Isolation extérieure', PPV: 'Photovoltaïque' };
+const THEMES = { PAC: 'Pompe à chaleur', ITE: 'Isolation extérieure', PPV: 'Photovoltaïque', COMBLES: 'Isolation des combles', TOITURE: 'Toiture', MENUISERIE: 'Fenêtres et menuiserie' };
 const UUID = /^[0-9a-f-]{36}$/i;
 
 // auth = { jwt, appareil } : jeton de l'appelant et clé d'appareil admin (api/admin-code.js), relayée telle quelle
 // (sans elle, is_admin() est faux). Rien de propre à une requête n'est gardé hors de la requête.
 async function rest(path, auth, init = {}) {
+  // auth.service : appel du serveur lui-même (envoi automatique), sans session.
+  if (auth.service) { const s = await adminFetch(`/rest/v1/${path}`, init); if (!s.ok) throw new Error(`supabase_${s.status}`); return s.body; }
   const r = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, { ...init, headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${auth.jwt}`, 'Content-Type': 'application/json', ...(auth.appareil ? { 'x-kairn-appareil': auth.appareil } : {}), ...(init.headers || {}) } });
   if (!r.ok) throw new Error(`supabase_${r.status}`);
   return r.status === 204 ? null : r.json();
@@ -100,6 +106,33 @@ async function viaWebhook(prefs, leads, r) {
   } finally { clearTimeout(t); }
 }
 
+// Prévient le client sur ses canaux. Rend l'état de chacun.
+async function alerter({ clientId, leads, auth, r, secours }) {
+  let [prefs] = await rest(`client_prefs?select=*&user_id=eq.${clientId}`, auth);
+  const out = { leads: leads.length, email: 'desactive', push: 'desactive', webhook: 'aucun' };
+  // Sans réglage enregistré, l'alerte part quand même par e-mail (12/11/2026) : à l'adresse de connexion pour un test,
+  // à l'adresse de la commande pour une livraison. Avant, un client qui n'avait jamais ouvert Mon compte n'était pas prévenu.
+  if (!prefs) {
+    const email = await secours();
+    if (!email) return { ...out, prefs: 'aucune' };
+    prefs = { alerte_email: true, email, emails_sup: [], alerte_push: false, webhook_url: null };
+  }
+  const subs = prefs.alerte_push ? await rest(`push_abonnements?select=id,endpoint,p256dh,auth&user_id=eq.${clientId}`, auth) : [];
+  const canal = (k, run) => run().then((v) => { out[k] = v; }, (err) => { out[k] = 'echec'; console.error(`[livraison] ${k} :`, err.message); });
+  await Promise.all([
+    prefs.alerte_email && prefs.email && canal('email', () => viaEmail(prefs, leads, r)),
+    prefs.alerte_push && canal('push', () => viaPush(subs, leads, auth, r)),
+    prefs.webhook_url && canal('webhook', () => viaWebhook(prefs, leads, r)),
+  ]);
+  return out;
+}
+async function alerterCommande(commande, leads) {
+  const auth = { service: true };
+  const [c] = await rest(`commandes?select=user_id,email&id=eq.${commande}`, auth);
+  if (!c?.user_id) throw new Error('commande_sans_client');
+  return alerter({ clientId: c.user_id, leads, auth, r: { test: false }, secours: async () => c.email });
+}
+
 export default async function handler(req, res) {
   // GET : clé publique VAPID, lue par l'espace client pour abonner un appareil aux notifications.
   if (req.method === 'GET') return send(res, 200, { vapid: process.env.VAPID_PUBLIC_KEY || null });
@@ -114,6 +147,8 @@ export default async function handler(req, res) {
   // Contacts et dépense des pubs Kairn pour le CRM (07/12/2026) : voir _crm-meta.js.
   if (body?.crmMeta) return crmMeta(req, res);
   if (body?.crmPubs) return crmPubs(req, res, body);
+  if (body?.leadsInstantanes) return leadsInstantanes(req, res, alerterCommande);
+  if (body?.lierFormulaire) return lierFormulaire(req, res, body.lierFormulaire);
 
   try {
     const u = await fetch(`${SUPABASE_URL}/auth/v1/user`, { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${token}` } });
@@ -137,23 +172,11 @@ export default async function handler(req, res) {
       if (!leads.length) return send(res, 200, { ok: true, leads: 0 });
     }
 
-    let [prefs] = await rest(`client_prefs?select=*&user_id=eq.${clientId}`, auth);
-    const out = { leads: leads.length, email: 'desactive', push: 'desactive', webhook: 'aucun' };
-    // Sans réglage enregistré, l'alerte part quand même par e-mail (12/11/2026) : à l'adresse de connexion pour un test,
-    // à l'adresse de la commande pour une livraison. Avant, un client qui n'avait jamais ouvert Mon compte n'était pas prévenu.
-    if (!prefs) {
-      let email = r.test ? me.email : null;
-      if (!email && body.commande) { const [c] = await rest(`commandes?select=email&id=eq.${body.commande}`, auth); email = c?.email || null; }
-      if (!email) return send(res, 200, { ok: true, ...out, prefs: 'aucune' });
-      prefs = { alerte_email: true, email, emails_sup: [], alerte_push: false, webhook_url: null };
-    }
-    const subs = prefs.alerte_push ? await rest(`push_abonnements?select=id,endpoint,p256dh,auth&user_id=eq.${clientId}`, auth) : [];
-    const canal = (k, run) => run().then((v) => { out[k] = v; }, (err) => { out[k] = 'echec'; console.error(`[livraison] ${k} :`, err.message); });
-    await Promise.all([
-      prefs.alerte_email && prefs.email && canal('email', () => viaEmail(prefs, leads, r)),
-      prefs.alerte_push && canal('push', () => viaPush(subs, leads, auth, r)),
-      prefs.webhook_url && canal('webhook', () => viaWebhook(prefs, leads, r)),
-    ]);
+    const out = await alerter({ clientId, leads, auth, r, secours: async () => {
+      if (r.test) return me.email;
+      const [c] = await rest(`commandes?select=email&id=eq.${body.commande}`, auth);
+      return c?.email || null;
+    } });
     return send(res, 200, { ok: true, ...out });
   } catch (err) {
     console.error('[livraison]', err.message);

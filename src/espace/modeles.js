@@ -36,7 +36,7 @@ export const DEFAUTS = {
 };
 export const LIBELLES = { sms: { un: 'SMS', titre: 'Mes modèles de SMS' }, email: { un: 'e-mail', titre: 'Mes modèles d’e-mail' } };
 
-const PROJET = { PAC: 'pompe à chaleur', ITE: 'isolation extérieure', PPV: 'panneaux solaires' };
+const PROJET = { PAC: 'pompe à chaleur', ITE: 'isolation extérieure', PPV: 'panneaux solaires', COMBLES: 'isolation des combles', TOITURE: 'toiture', MENUISERIE: 'fenêtres' };
 const dateRdv = (d) => (d ? new Date(d).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).replace(':', ' h ').replace(/ h 00$/, ' h') : '');
 export function variables(l, client, sv) {
   return { prenom: l.prenom || '', nom: l.nom || '', projet: PROJET[l.thematique] || (THEMES[l.thematique] || '').toLowerCase(), ville: l.ville || '',

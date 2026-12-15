@@ -125,8 +125,10 @@ export async function envoyerAlertes() {
 async function contacts(token, avant) {
   const page = await lire(PAGE, { fields: 'access_token' }, token);
   if (!page.access_token) throw new Error('Le jeton Meta n’a pas accès à la page Kairn');
+  // Formulaires reliés à un client (leads de particuliers, _leads-instantanes.js) : jamais rangés comme des pros.
+  const exclus = new Set([...FORMULAIRES_EXCLUS, ...(await base('/rest/v1/campagne_liens?select=form_id')).map((l) => l.form_id)]);
   const forms = (await lire(`${PAGE}/leadgen_forms`, { fields: 'id,name,leads_count,questions{key,label,type}', limit: 100 }, page.access_token))
-    .filter((f) => f.leads_count > 0 && !FORMULAIRES_EXCLUS.includes(f.id));
+    .filter((f) => f.leads_count > 0 && !exclus.has(f.id));
   // Deux jours de marge sur la dernière lecture réussie ; tout ce que Meta garde (90 jours) à la première.
   const depuis = Math.floor((avant?.ok_le ? new Date(avant.ok_le).getTime() - 2 * JOUR : Date.now() - 90 * JOUR) / 1000);
   const bilan = { lus: 0, ajoutes: 0, tests: 0, erreurs: 0 };

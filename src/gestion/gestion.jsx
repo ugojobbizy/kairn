@@ -351,7 +351,7 @@ function parseCsv(text) {
     const v = split(l); const r = {};
     head.forEach((h, k) => { const c = ALIAS[h] || h; if (CHAMPS.includes(c) && v[k] && !r[c]) r[c] = ['meta_lead_id', 'form_id'].includes(c) ? SANS_PREFIXE(v[k]) : v[k]; });
     r.thematique = (r.thematique || '').toUpperCase();
-    if (!THEMES[r.thematique]) { errors.push(`Ligne ${i + 2} : thématique « ${r.thematique || 'vide'} » inconnue (PAC, ITE ou PPV).`); return; }
+    if (!THEMES[r.thematique]) { errors.push(`Ligne ${i + 2} : thématique « ${r.thematique || 'vide'} » inconnue (${Object.keys(THEMES).join(', ')}).`); return; }
     if (!r.telephone) { errors.push(`Ligne ${i + 2} : téléphone manquant.`); return; }
     r.prix_ht = r.prix_ht ? Number(String(r.prix_ht).replace(',', '.')) : PRIX[r.thematique];
     if (r.recu_le) { const d = new Date(r.recu_le.includes('/') ? r.recu_le.split(' ')[0].split('/').reverse().join('-') + (r.recu_le.split(' ')[1] ? `T${r.recu_le.split(' ')[1]}` : '') : r.recu_le); if (Number.isNaN(+d)) delete r.recu_le; else r.recu_le = d.toISOString(); }
