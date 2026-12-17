@@ -68,9 +68,11 @@ export default async function handler(req, res) {
     return send(res, 502, { error: 'store_failed' });
   }
 
+  // Origine et détail du lot (17/12/2026) : les commandes du site LeadsPAC portent « LeadsPAC · lot … » dans `page`.
+  const origine = /^LeadsPAC\b/.test(row.page || '') ? 'LeadsPAC' : 'le site (/commander)';
   let mailed = false;
   try {
-    mailed = await notify(`Commande site : ${SOUHAITS[souhait]}${thematique ? ` ${thematique}` : ''} (${societe})`, [
+    mailed = await notify(`Commande ${origine === 'LeadsPAC' ? 'LeadsPAC' : 'site'} : ${SOUHAITS[souhait]}${thematique ? ` ${thematique}` : ''} (${societe})`, [
       `${SOUHAITS[souhait]}`,
       '',
       `Société : ${societe}`,
@@ -81,6 +83,7 @@ export default async function handler(req, res) {
       volume && `Volume par semaine : ${volume}`,
       row.zone && `Zone : ${row.zone}`,
       siret && `SIRET : ${siret}`,
+      row.page && `Détail : ${row.page}`,
       row.source && `Arrivé par : ${row.source}`,
     ]);
   } catch (err) {
@@ -88,7 +91,7 @@ export default async function handler(req, res) {
   }
   // Alerte Telegram (29/10/2026), en plus de l'e-mail.
   try {
-    await telegram(`📝 Demande depuis le site (/commander)\n${SOUHAITS[souhait]}${thematique ? ` · ${thematique}` : ''}${volume ? ` · ${volume} leads` : ''}\n${societe} · ${nom} · ${telephone}\n${email}${row.zone ? `\nZone : ${row.zone}` : ''}${row.source ? `\nArrivé par : ${row.source}` : ''}`);
+    await telegram(`📝 Demande depuis ${origine}\n${SOUHAITS[souhait]}${thematique ? ` · ${thematique}` : ''}${volume ? ` · ${volume} leads` : ''}\n${societe} · ${nom} · ${telephone}\n${email}${row.page ? `\n${row.page}` : ''}${row.zone ? `\nZone : ${row.zone}` : ''}${row.source ? `\nArrivé par : ${row.source}` : ''}`);
   } catch (err) {
     console.error('[commande] Telegram en échec :', err.message);
   }
