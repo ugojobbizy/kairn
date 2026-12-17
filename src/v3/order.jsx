@@ -10,6 +10,7 @@ import { THEMATIQUES_DEVIS } from './leads/codes.js';
 import ZonePicker, { zoneDepuisTexte, MIN_DEPARTEMENTS } from './zone-picker.jsx';
 import '../v2/v2.css';
 import './v3.css';
+import { suivre } from '../lib/track.js';
 import { getSource } from '../lib/source.js';
 
 // Page « Commander », d'après la page contact d'AKA Médias (capture d'Ugo, 28/10/2026), sur fond blanc.
@@ -83,6 +84,7 @@ export function OrderForm({ initial = {}, onDone, compact = false, send }) {
         }[data.error];
         throw new Error(msg || 'L’envoi n’a pas abouti.');
       }
+      suivre('Commande envoyée', { type: leads ? (f.thematique || 'leads') : 'campagne' });
       setState('sent');
       onDone?.();
     } catch (err) {

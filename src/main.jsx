@@ -4,8 +4,10 @@ import App from './App.jsx';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { captureSource } from './lib/source.js';
+import { suivreClicsContact } from './lib/track.js';
 
 captureSource();
+suivreClicsContact();
 
 const root = document.getElementById('root');
 

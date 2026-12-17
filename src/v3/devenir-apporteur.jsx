@@ -5,6 +5,7 @@ import { Nav, Footer, useV2Favicon } from '../v2/layout.jsx';
 import { Reveal } from '../v2/blocks.jsx';
 import { CONTACT_EMAIL } from '../config.js';
 import '../v2/v2.css';
+import { suivre } from '../lib/track.js';
 import './v3.css';
 
 // Page « Devenir apporteur d'affaires » (Ugo, 13/11/2026) : candidature, validée par Ugo dans Kairn Admin
@@ -40,6 +41,7 @@ function CandidatureForm() {
       setError({ bad_phone: 'Ce numéro de téléphone ne semble pas valide.', bad_email: 'Cette adresse e-mail ne semble pas valide.', bad_siret: 'Le SIRET compte 14 chiffres.', missing_fields: 'Indiquez votre prénom et votre nom.' }[data.error] || `L’envoi n’a pas abouti. Écrivez-nous à ${CONTACT_EMAIL}.`);
       return;
     }
+    suivre('Candidature apporteur');
     setState('sent');
   }
   if (state === 'sent') {

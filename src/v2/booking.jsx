@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BOOKING_URL, CONTACT_EMAIL } from '../config.js';
+import { suivre } from '../lib/track.js';
 import { getSource } from '../lib/source.js';
 
 // Réservation en trois temps, à la manière d'iClosed :
@@ -138,6 +139,7 @@ export default function Booking({ idp = 'bk', title = 'Audit découverte Kairn',
     }
     setSaving(true);
     const ok = await saveLead({});
+    if (ok) suivre('Lead téléphone');
     if (ok && typeof window.fbq === 'function') { try { window.fbq('track', 'Lead'); } catch { /* pixel absent */ } }
     setSaving(false);
     setStep(2);
@@ -155,6 +157,7 @@ export default function Booking({ idp = 'bk', title = 'Audit découverte Kairn',
     setSaving(true);
     await saveLead({ first_name: form.firstName.trim(), company: form.company.trim(), email: form.email.trim() });
     setSaving(false);
+    suivre('Lead coordonnées');
     setStep(3);
   };
 
@@ -177,6 +180,7 @@ export default function Booking({ idp = 'bk', title = 'Audit découverte Kairn',
       }
       if (!r.ok || !j.ok) throw new Error();
       setDone(slot);
+      suivre('Rendez-vous réservé');
       saveLead({ first_name: form.firstName.trim(), company: form.company.trim(), email: form.email.trim(), slot });
     } catch {
       setBookError(`La réservation n’a pas abouti. Réessayez, ou écrivez-nous à ${CONTACT_EMAIL}.`);
