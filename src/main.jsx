@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App.jsx';
+import { Analytics } from '@vercel/analytics/react';
 import { captureSource } from './lib/source.js';
 
 captureSource();
@@ -27,4 +28,4 @@ window.addEventListener('vite:preloadError', (e) => {
   window.location.reload();
 });
 
-ReactDOM.createRoot(root).render(<><Reveal /><App /></>);
+ReactDOM.createRoot(root).render(<><Reveal /><App /><Analytics /></>);
