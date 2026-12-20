@@ -179,7 +179,9 @@ const BRAND_NAME = 'Kairn';
 const ANCIEN_NOM = 'Kairn Agency';
 const GOOGLE_PROFILE = 'https://maps.google.com/?cid=17839410346044495568';
 // Profils de la marque (donnés par Ugo, 09/11/2026), reliés pour que Google et les IA reconnaissent une seule entité.
-const PROFILS = [GOOGLE_PROFILE, 'https://www.linkedin.com/company/kairn-agence/', 'https://www.instagram.com/kairnagency/', 'https://www.pagesjaunes.fr/pros/65621543'];
+const PROFILS = [GOOGLE_PROFILE, 'https://www.linkedin.com/company/kairn-agence/', 'https://www.instagram.com/kairnagency/', 'https://www.pagesjaunes.fr/pros/65621543',
+  // Ajoutés le 20/12/2026 : fiche légale (Societe.com) et profil Crunchbase créé ce jour.
+  'https://www.societe.com/societe/kairn-media-133955286.html', 'https://www.crunchbase.com/organization/kairn-e10e'];
 
 const ORGANIZATION = {
   '@type': 'ProfessionalService',
@@ -197,7 +199,10 @@ const ORGANIZATION = {
   identifier: [
     { '@type': 'PropertyValue', propertyID: 'SIREN', value: '133955286' },
     { '@type': 'PropertyValue', propertyID: 'EUID', value: 'FR3302.133955286' },
+    // SIRET du siège et TVA lus sur Societe.com le 20/12/2026.
+    { '@type': 'PropertyValue', propertyID: 'SIRET', value: '13395528600017' },
   ],
+  vatID: 'FR11133955286',
   address: { '@type': 'PostalAddress', streetAddress: '16 Place des Quinconces', postalCode: '33000', addressLocality: 'Bordeaux', addressRegion: 'Nouvelle-Aquitaine', addressCountry: 'FR' },
   areaServed: { '@type': 'Country', name: 'France' },
   description: PAGES['/'].description,
