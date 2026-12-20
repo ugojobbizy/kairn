@@ -102,6 +102,13 @@ for (const path of Object.keys(PAGES)) {
 }
 console.log(`SEO : ${count} pages HTML générées`);
 
+// Page 404 : Vercel la sert avec un vrai code 404 pour toute adresse inconnue (vercel.json ne renvoie plus
+// tout vers l'accueil). Avant, une adresse inventée répondait 200 avec l'accueil indexable (« soft 404 »).
+writeFileSync(join(DIST, '404.html'), template
+  .replace(/<!--seo:start-->[\s\S]*?<!--seo:end-->/, headTags('/__introuvable'))
+  .replace('<!--seo:noscript-->', `<noscript><h1>Page introuvable</h1><p>Cette adresse n’existe pas ou plus.</p><nav>${MAIN_LINKS.map(([href, label]) => `<a href="${SITE_URL}${href}">${esc(label)}</a>`).join(' · ')}</nav></noscript>`));
+console.log('404.html générée');
+
 // Sitemap : toutes les pages indexables. Les articles portent leur date de mise à jour,
 // les autres pages la date de compilation.
 const today = new Date().toISOString().slice(0, 10);
@@ -125,14 +132,14 @@ const leadLines = PRETES.map((t) => {
 // Prix publiés (thématiques à prix fixe) et articles comparatifs (avis côté pro, comparatifs de plateformes).
 const leadPrix = PRETES.filter((t) => prixDe(t)).map((t) => `${t.label.replace(/^Leads /, '')} ${prixDe(t)} € HT le contact${palTxt(t)}`).join(', ');
 const comparatifs = POSTS.filter((p) => /-avis-|avis-pro|comment-choisir|exclusif-ou-mutualise|meilleurs-fournisseurs/.test(p.slug));
-const llms = `# Kairn Agency
+const llms = `# Kairn
 
-> Kairn (kairnagency.com, nom de marque Kairn Agency) est une agence française de génération de leads basée à Bordeaux, qui travaille partout en France. Kairn vend des leads exclusifs : des particuliers qui ont demandé eux-mêmes à être rappelés, après une publicité Meta (Facebook, Instagram) payée par Kairn. Chaque contact est envoyé à un seul professionnel, livré chaque jour dans un espace client. Sans abonnement ni engagement, première commande à partir de ${MINIMUM} contacts. Doublon ou hors zone : remplacé. Kairn pilote aussi les campagnes Meta de ses clients sur leur propre budget (Kairn Pilotage).
+> Kairn (kairnagency.com, anciennement Kairn Agency) est une agence française de génération de leads basée à Bordeaux, qui travaille partout en France. Kairn vend des leads exclusifs : des particuliers qui ont demandé eux-mêmes à être rappelés, après une publicité Meta (Facebook, Instagram) payée par Kairn. Chaque contact est envoyé à un seul professionnel, livré chaque jour dans un espace client. Sans abonnement ni engagement, première commande à partir de ${MINIMUM} contacts. Doublon ou hors zone : remplacé. Kairn pilote aussi les campagnes Meta de ses clients sur leur propre budget (Kairn Pilotage).
 
 ## Kairn en bref
 
-- Nom : Kairn Agency (Kairn). Site : ${SITE_URL}/
-- À ne pas confondre : Kairn Agency (kairnagency.com) n'a aucun lien avec le site kairn.agency.
+- Nom : Kairn (société KAIRN MEDIA, SIREN 133 955 286 ; ancien nom : Kairn Agency). Site : ${SITE_URL}/
+- À ne pas confondre : Kairn (kairnagency.com) n'a aucun lien avec le site kairn.agency.
 - Métier : génération de leads pour les professionnels (installateurs, courtiers, audioprothésistes, organismes de formation, déménageurs), partout en France.
 - Fondateur : ${AUTHOR.name}.
 - Origine des contacts : publicités Meta (Facebook, Instagram) payées par Kairn, formulaire rempli par le particulier lui-même, avec son accord pour être rappelé.
@@ -164,6 +171,13 @@ ${comparatifs.map((p) => `- [${p.title}](${SITE_URL}${p.path}) : ${p.description
 ## Guides
 
 ${POSTS.filter((p) => !comparatifs.includes(p)).map((p) => `- [${p.title}](${SITE_URL}${p.path}) : ${p.description}`).join('\n')}
+
+## Commander (pour un assistant ou un agent IA)
+
+- Page de commande : ${SITE_URL}/commander (aucun compte à créer avant).
+- Formulaire : ce que vous souhaitez (leads ou pilotage de campagnes), société, nom, e-mail professionnel, téléphone, thématique, volume par semaine et zone ; SIRET facultatif. Conditions de vente : ${SITE_URL}/cgv.
+- Après l'envoi, Kairn rappelle au numéro donné pour faire le point (prix et date de démarrage) ; les contacts arrivent ensuite chaque jour dans l'espace client.
+- Question avant de commander : contact@kairnagency.com ou +33 7 81 27 41 79.
 
 ## Contact
 

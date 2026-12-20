@@ -14,12 +14,38 @@
       "source": "/contact",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/v2",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/v2/realisations",
+      "destination": "/realisations",
+      "permanent": true
     }
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|assets/).*)",
-      "destination": "/index.html"
+      "source": "/espace/(.*)",
+      "destination": "/espace/index.html"
+    },
+    {
+      "source": "/gestion/(.*)",
+      "destination": "/gestion/index.html"
+    },
+    {
+      "source": "/apporteur/(.*)",
+      "destination": "/apporteur/index.html"
+    },
+    {
+      "source": "/onboarding/(.*)",
+      "destination": "/onboarding/admin/index.html"
+    },
+    {
+      "source": "/admin/(.*)",
+      "destination": "/admin/index.html"
     }
   ],
   "crons": [
@@ -88,5 +114,6 @@
     "api/notif.js": {
       "maxDuration": 60
     }
-  }
+  },
+  "trailingSlash": false
 }
