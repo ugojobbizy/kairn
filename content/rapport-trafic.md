@@ -54,7 +54,7 @@ Requêtes Google au-dessus de 30 impressions (28 jours) : « kairn » 277 (posit
 - **Liens internes (2)** vers /generation-de-leads (page de 2 demandes) : depuis /blog/relancer-un-devis-renovation et /blog/devenir-courtier-en-assurance (9 visites d'arrivée chacun cette semaine), avec une phrase sur le pilotage de campagnes sur le budget du client.
 - **Plan réordonné** : en priorité 1, « devenir partenaire installateur pompe à chaleur » (métier PAC, signal suggestions Google) et le décret RGE sous-traitance du 07/12 (en attente d'un texte officiel lisible) ; en priorité 2, « devenir auto entrepreneur couvreur » (métier toiture, commande du 08/12) et « mandataire IOBSP » (métier rachat de crédit, demande du 03/12).
 - **Pages métier** : aucune nouvelle. Les métiers qui passent un seuil ont déjà leur page.
-- **Article du jour (actualité)** : [/blog/fin-regime-simplifie-tva-2027-artisan](https://www.kairnagency.com/blog/fin-regime-simplifie-tva-2027-artisan), la fin du régime simplifié de TVA au 01/01/2027 (Service Public Entreprendre du 03/12/2026, DGFiP) : CA3 trimestrielle sous 1 M€, dernière CA12 au 4 mai 2027, crédit de TVA remboursable chaque trimestre, e-reporting au 01/09/2027. Cela touche tous tes clients artisans au régime simplifié. L'autre nouveauté du mois, le décret RGE sous-traitance du 07/12, n'a pas pu être écrite : Légifrance bloque la lecture automatique et la règle interdit d'écrire sans texte officiel lu.
+- **Article du jour (actualité)** : [/blog/fin-regime-simplifie-tva-2027-artisan](https://www.kairnagency.com/blog/fin-regime-simplifie-tva-2027-artisan), la fin du régime simplifié de TVA au 01/01/2027 (Service Public Entreprendre du 03/12/2026, DGFiP) : CA3 trimestrielle sous 1 M€, dernière CA12 au 4 mai 2027, crédit de TVA remboursable chaque trimestre, e-reporting au 01/09/2027. Cela touche tous tes clients artisans au régime simplifié. Deuxième article publié le même jour à ta demande : [/blog/sous-traitance-rge-2027-entreprise-qui-facture](https://www.kairnagency.com/blog/sous-traitance-rge-2027-entreprise-qui-facture), le décret RGE sous-traitance du 07/12, texte officiel lu dans les données ouvertes du Journal officiel (DILA) puisque Légifrance bloque la lecture automatique.
 
 ### Publié la semaine du 14 au 20/12 (7 articles de l'agent)
 
@@ -68,10 +68,10 @@ Devenir courtier en assurance (14/12), prime CEE PAC air/eau 2027 (15/12), assur
 
 ### Prévu cette semaine
 
-Un article par jour, dans l'ordre du plan : devenir partenaire installateur PAC, décennale photovoltaïque, décennale ITE, trouver des clients en assurance, Qualibat, Qualiopi. Le décret RGE sous-traitance dès qu'un texte officiel est lisible.
+Un article par jour, dans l'ordre du plan : devenir partenaire installateur PAC, décennale photovoltaïque, décennale ITE, trouver des clients en assurance, Qualibat, Qualiopi.
 
 ### Propositions pour l'accueil et les pages hors champ de l'agent (à toi de décider)
 
 1. **Origine des arrivées directes** (97 % des visites cette semaine, 78 sur /commander) : des balises utm sur tes liens et tes pubs donneraient leur vraie source.
 2. **Commande PAC du 15/12** : dis-moi si c'est un test. Si c'est un vrai client venu de l'article prime CEE, un lien depuis l'accueil vers les articles PAC (prime CEE 2027) aiderait les installateurs PAC qui arrivent par là.
-3. **Lecture de Légifrance** : la routine ne peut pas lire Légifrance (403) ni passer par un navigateur. Si tu veux que les décrets soient traités le jour même, autorise la lecture de Légifrance par navigateur dans la routine.
+3. **Textes officiels** : Légifrance reste bloqué pour la routine, mais les fichiers ouverts du Journal officiel (DILA) donnent les mêmes textes. La méthode est notée dans le journal du blog.
