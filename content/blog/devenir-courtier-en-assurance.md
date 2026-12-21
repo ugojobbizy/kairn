@@ -156,7 +156,7 @@ Kairn diffuse des publicités Meta, qu'il paie, auprès de particuliers qui veul
 
 Les conditions : sans abonnement ni engagement, un test est possible dès 10 contacts, et un contact hors zone ou en doublon signalé est remplacé après vérification. Les [leads assurance](/leads-assurance) sont **sur devis**, qu'il s'agisse de [mutuelle santé](/leads-mutuelle-sante), d'[assurance emprunteur](/leads-assurance-emprunteur) ou de [contrat obsèques](/leads-contrat-obseques) : précisez votre spécialité, vos départements et votre volume dans votre [demande](/commander).
 
-Kairn ne garantit pas de contrats signés : le résultat dépend de votre rappel, de vos compagnies partenaires et des besoins des personnes. Faites le test sur un petit volume et jugez au coût par contrat signé.
+Kairn ne garantit pas de contrats signés : le résultat dépend de votre rappel, de vos compagnies partenaires et des besoins des personnes. Faites le test sur un petit volume et jugez au coût par contrat signé. Si vous préférez avoir vos propres campagnes, Kairn peut aussi les créer et les piloter sur votre budget : voyez notre page [génération de leads](/generation-de-leads).
 
 ## À retenir
 
