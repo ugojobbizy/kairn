@@ -1,6 +1,6 @@
 ---
 title: "Délai de paiement MaPrimeRénov' en 2026 : ce que l'installateur peut attendre et comment protéger sa trésorerie"
-seoTitle: "Délai de paiement MaPrimeRénov' 2026 : le point installateur"
+seoTitle: "Délai de paiement MaPrimeRénov' 2026 : 35 à 49 jours selon l'Anah"
 description: "Aucun délai légal pour l'Anah : 35 à 49 jours en moyenne selon elle, plus en cas de contrôle. Chiffres officiels et plan de trésorerie pour l'installateur."
 category: metiers
 datePublished: "2026-12-03"
