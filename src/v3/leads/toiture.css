@@ -1,4 +1,4 @@
-/* Axe toiture. Direction choisie par Ugo le 29/12/2026 : maquettes 3D bleues (référence Roofr). Jetons de Kairn (v2.css). Portée : .tt */
+/* Pages leads en maquettes 3D : toiture, puis PAC, ITE et combles. Direction choisie par Ugo le 29/12/2026 : maquettes 3D bleues (référence Roofr). Jetons de Kairn (v2.css). Portée : .tt */
 .v2.tt { --ciel: #E9F1FF; --bleu: var(--violet); --bleu-nuit: #12308F; }
 .v2.tt h2:not(.ld-h3) { margin: 0; max-width: 20ch; font-size: clamp(32px, 3.9vw, 52px); font-weight: 700; letter-spacing: -0.032em; line-height: 1.06; text-wrap: balance; }
 .v2.tt h3 { font-weight: 650; }
@@ -138,6 +138,8 @@
 .v2 .tt-frere i { top: auto; bottom: 16px; transform: none; }
 .v2 .tt-frere:hover i { transform: translateX(4px); }
 .v2 .tt-lire { margin-top: 56px; }
+.v2 .ld-links.tt-suite { margin-top: 12px; }
+.v2.tt #autres .ld-links { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
 .v2.tt .ld-h3 { font-weight: 680; }
 .v2.tt .ld-link b { font-weight: 620; }
 .v2 .tt-frere { grid-template-rows: auto auto 1fr; }
@@ -146,14 +148,61 @@
 .v2.tt :is(button, a, input, summary):focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
 .v2 .tt-calc-v a:focus-visible { outline-color: #fff; }
 
+/* Pages PAC, ITE et combles (maison.jsx) */
+.v2.tt.font-tight .is-long h1 { max-width: 17ch; font-size: clamp(34px, 3.9vw, 55px); }
+.v2 .tt-prix b i { font-size: 17px; font-weight: 600; font-style: normal; letter-spacing: 0; }
+.v2 .tt-bref { margin: 0; border-bottom: 1px solid var(--line-2); }
+.v2 .tt-bref div { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 4px 24px; padding: 18px 0; border-top: 1px solid var(--line-2); }
+.v2 .tt-bref dt { font-size: 17px; font-weight: 650; }
+.v2 .tt-bref dd { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink-2); }
+.v2 .tt-vue { width: 100%; max-width: 520px; margin-top: 24px; }
+.v2 .tt-e4 { grid-template-columns: repeat(4, 1fr); }
+.v2 .tt-e4 h3 { align-items: flex-start; font-size: 20px; line-height: 1.25; }
+.v2 .tt-e4 h3 span { margin-top: -4px; }
+.v2 .tt-e4 p { font-size: 16.5px; }
+.v2 .tt-ap p { width: 100%; margin: 0 0 4px; text-align: center; font-size: 15.5px; font-weight: 650; line-height: 1.3; color: var(--ink); }
+.v2.tt .ld-who { margin-top: 36px; }
+.v2.tt .ld-who-card { border: 0; background: var(--ciel); }
+.v2.tt .ld-who-card::before, .v2.tt .ld-stat::before { content: none; }
+.v2.tt .ld-who-card:hover { transform: none; }
+.v2.tt .ld-who-card h3 { margin-top: 0; font-size: 23px; letter-spacing: -0.015em; }
+.v2.tt .ld-who-card p { font-size: 17px; line-height: 1.55; color: var(--ink-2); }
+.v2.tt .ld-tags li { background: #fff; font-size: 14px; }
+.v2.tt .ld-vs-k { font-size: 16.5px; font-weight: 600; color: var(--ink); }
+.v2.tt .ld-vs-c { font-size: 16.5px; color: var(--ink-2); }
+.v2.tt .ld-vs-c.is-b { background: var(--bleu); color: #fff; border-bottom-color: rgba(255, 255, 255, .22); }
+.v2.tt .ld-vs-c.is-b svg { color: #fff; }
+.v2.tt .ld-vs-head .ld-vs-c b { font-size: 20px; font-weight: 650; }
+.v2.tt .ld-vs-head .ld-vs-c small { font: 500 14.5px/1.3 var(--font); letter-spacing: 0; text-transform: none; color: var(--muted); }
+.v2.tt .ld-vs-head .ld-vs-c.is-b small { color: #fff; }
+.v2.tt .ld-vs-foot .is-b .btn-order { background: #fff; color: var(--bleu); box-shadow: none; }
+.v2.tt .ld-stats { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 36px; }
+.v2.tt .ld-stat { border: 0; background: #fff; }
+.v2.tt .ld-stat b { margin-top: 0; font-weight: 720; background: none; -webkit-text-fill-color: currentColor; color: var(--bleu); }
+.v2.tt .ld-stat p { font-size: 16.5px; }
+.v2.tt .ld-stat small { font-size: 14px; color: var(--muted); }
+.v2 .tt-obj { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 56px; }
+.v2 .tt-obj > div { padding: clamp(24px, 2.8vw, 40px); border-radius: 24px; background: #fff; }
+.v2 .tt-obj h3 { font-size: 23px; letter-spacing: -0.015em; }
+.v2 .tt-obj dl { margin: 0; }
+.v2 .tt-obj dt { margin-top: 20px; font-size: 17.5px; font-weight: 650; }
+.v2 .tt-obj dd { margin: 4px 0 0; font-size: 17px; line-height: 1.5; color: var(--ink-2); }
+.v2 .tt-obj ul { margin: 20px 0 0; padding: 0; list-style: none; }
+.v2 .tt-obj li { padding: 14px 0; border-top: 1px solid var(--line-2); font-size: 17px; line-height: 1.5; color: var(--ink-2); }
+.v2.tt .ld-choix { margin-top: 36px; }
+.v2.tt .ld-choix li p { font-size: 16.5px; color: var(--ink-2); }
+.v2.tt .ld-choix li h3 { font-size: 18.5px; }
+
 @media (max-width: 1100px) {
   .v2 .tt-panneau { grid-template-columns: minmax(0, 1fr); }
   .v2 .tt-onglets { grid-template-columns: repeat(3, 1fr); }
+  .v2 .tt-e4 { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 900px) {
-  .v2 .tt-hero-g, .v2 .tt-cas, .v2 .tt-calc, .v2 .tt-deux, .v2 .tt-fr, .v2 .tt-etapes { grid-template-columns: minmax(0, 1fr); }
+  .v2 .tt-hero-g, .v2 .tt-cas, .v2 .tt-calc, .v2 .tt-deux, .v2 .tt-fr, .v2 .tt-etapes, .v2 .tt-obj { grid-template-columns: minmax(0, 1fr); }
   .v2 .tt-scene { width: 100%; max-width: 620px; margin: 8px auto 0; }
   .v2 .tt-faits { grid-template-columns: 1fr 1fr; }
+  .v2.tt .ld-who { grid-template-columns: minmax(0, 1fr); }
   .v2 #premier-appel img { max-width: 320px; }
 }
 @media (max-width: 640px) {
@@ -178,5 +227,8 @@
   .v2 .tt-pan-v > img { width: 100%; margin-bottom: -20px; }
   .v2 .tt-ap { height: auto; min-height: 168px; }
   .v2 .tt-appel h3 { font-size: 18px; }
+  .v2 .tt-bref div { grid-template-columns: minmax(0, 1fr); }
+  .v2.tt .ld-vs-c::before { font: 500 14px/1.2 var(--font); letter-spacing: 0; text-transform: none; }
+  .v2.tt .ld-vs-c.is-b::before { color: #fff; }
 }
 @media (prefers-reduced-motion: reduce) { .v2 .tt-onglets button img { transition: none; } }

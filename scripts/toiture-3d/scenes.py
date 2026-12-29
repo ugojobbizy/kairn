@@ -1,4 +1,4 @@
-# Maquettes 3D des pages toiture (style choisi par Ugo le 29/12/2026 : maquette bleue, sans crédit d'image).
+# Maquettes 3D des pages toiture, puis PAC, ITE et combles (style choisi par Ugo le 29/12/2026 : maquette bleue, sans crédit d'image).
 # Usage : /Applications/Blender.app/Contents/MacOS/Blender -b -P scenes.py -- <dossier> <largeur> <echantillons> [scene ...]
 import bpy, sys, math, random, json, os
 from mathutils import Vector, Matrix
@@ -16,7 +16,7 @@ def lin(h):
 
 COL = dict(mur='#F4F7FF', mur2='#DCE7FF', sale='#8494BC', sol='#C9D9FF', chemin='#E3ECFF', bois='#E2B98A', bois2='#C99A66', bleu='#2F5BEA', bleu2='#4470F2', bleu3='#2549C9',
            nuit='#1B2A66', vitre='#8FB4FF', arbre='#9DBBFF', arbre2='#B9CFFF', tronc='#6E86C9', casque='#FFB020', gilet='#FF7A1A', peau='#E9B48F', pantalon='#22315F',
-           mousse='#4FA35A', mousse2='#6DBB6A', eau='#4FA8FF', acier='#B9C6E4', membrane='#33447F', noir='#141A33', blanc='#FFFFFF', gris='#CBD6F0')
+           mousse='#4FA35A', mousse2='#6DBB6A', eau='#4FA8FF', acier='#B9C6E4', membrane='#33447F', noir='#141A33', blanc='#FFFFFF', gris='#CBD6F0', laine='#FFD978', laine2='#FFE6A3', enduit='#FFE3BF', cuivre='#D98A4E', parp='#A9B7DB')
 
 def reset():
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -393,6 +393,175 @@ def facade():
     arbre(-3.05, 1.2, 2.1, 0, .55); buisson(3.0, 1.7, .34); buisson(2.75, -1.5, .28)
     return (0, 0, 1.55), 9.3, 1.12
 
+def vol(pts, c, r=.03):
+    """Tuyau ou câble souple passant par des points."""
+    cu = bpy.data.curves.new('t', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = r; sp = cu.splines.new('BEZIER'); sp.bezier_points.add(len(pts) - 1)
+    for bp, p in zip(sp.bezier_points, pts): bp.co = V(p); bp.handle_left_type = bp.handle_right_type = 'AUTO'
+    o = bpy.data.objects.new('t', cu); bpy.context.collection.objects.link(o); cu.materials.append(mat(c))
+
+def unite(x, y, e=1.0):
+    """Unité extérieure de pompe à chaleur, ventilateur vers -y."""
+    c = V((x, y, 0)); box(c + Z * .05, (1.35 * e, .72 * e, .1), 'gris', .03)
+    for k in (-1, 1): box(c + V((k * .42 * e, 0, .14)), (.12, .5 * e, .1), 'nuit', .01)
+    z = .19 + .52 * e; box(c + Z * z, (1.18 * e, .46 * e, 1.04 * e), 'blanc', .06)
+    f = c + V((-.16 * e, -.235 * e, z)); cyl(f, f - Y * .03, .43 * e, 'gris'); cyl(f - Y * .02, f - Y * .04, .39 * e, 'nuit')
+    for i in range(5):
+        a = i * 2 * math.pi / 5; d = V((math.cos(a), 0, math.sin(a))); t = V((-math.sin(a), 0, math.cos(a)))
+        obj('pale', [f - Y * .055 + d * .07 * e, f - Y * .055 + d * .35 * e - t * .06 * e, f - Y * .05 + d * .34 * e + t * .14 * e, f - Y * .05 + d * .08 * e + t * .06 * e], [(0, 1, 2, 3), (3, 2, 1, 0)], ['bleu2'])
+    ball(f - Y * .05, .075 * e, 'blanc')
+    for r in (.17, .28, .39):
+        bpy.ops.mesh.primitive_torus_add(major_radius=r * e, minor_radius=.011, location=f - Y * .085, rotation=(math.pi / 2, 0, 0), major_segments=48); bpy.context.object.data.materials.append(mat('blanc'))
+    for i in range(5): box(c + V((.44 * e, -.236 * e, z - .3 * e + i * .15 * e)), (.18 * e, .02, .05), 'mur2', .005)
+    box(c + V((-.16 * e, -.24 * e, z + .47 * e)), (.4, .02, .05), 'bleu', .005)
+
+def pac():
+    ile(3.75, 3.3)
+    m = Maison((0, .6, 0), 4.2, 3.0, 2.0, fen=0, porte=False); m.porte(-1.45); m.fenetre('a', -.2, 1.12)
+    unite(1.35, -1.42, 1.08)
+    for k in (0, .12): vol([(.68, -1.4, .5 + k), (.5, -1.3, .52 + k), (.42, -1.0, .6 + k), (.42, -.86, .62 + k)], 'cuivre', .035)
+    h = couvreur((.02, -1.75, 0), X + Y * .12, 'accroupi', 1.35); beam(h[0], V(h[0]) + V((.2, 0, .12)), .05, 'acier')
+    box((-.35, -2.45, .16), (.55, .3, .28), 'bleu', .04); beam((-.55, -2.45, .36), (-.15, -2.45, .36), .05, 'nuit')
+    # l'ancienne chaudière, sortie sur un diable
+    c = V((-2.35, -1.75, 0)); box(c + Z * .62, (.62, .56, .98), 'sale', .05); box(c + V((0, -.285, .82)), (.42, .02, .3), 'nuit', .01); cyl(c + Z * 1.1, c + Z * 1.36, .1, 'parp'); ball(c + V((-.1, -.3, .82)), .04, 'gilet'); box(c + V((0, -.05, .1)), (.66, .62, .05), 'casque', .01)
+    for k in (-1, 1): beam(c + V((k * .24, .33, .1)), c + V((k * .24, .42, 1.45)), .05, 'casque'); cyl(c + V((k * .3, .36, .12)), c + V((k * .4, .36, .12)), .12, 'noir')
+    arbre(-3.0, 1.1, 2.0, 0, .55); buisson(3.05, 1.6, .34); buisson(3.0, -.7, .26)
+    return (0, 0, 1.35), 9.0, 1.12
+
+def radiateur(c, u, w, L=.95, h=.62):
+    n = 7; c = V(c)
+    for i in range(n): box(c + u * ((i - (n - 1) / 2) * L / n) + Z * (h / 2 + .14), (L / n * .8, .13, h), 'gilet', .03, axes=(u, w, Z))
+    cyl(c - u * L * .5 + Z * .2, c + u * L * .5 + Z * .2, .03, 'cuivre')
+
+def pacint():
+    """Maison ouverte : l'unité dehors, le module et les radiateurs dedans."""
+    ile(3.75, 3.3)
+    x0, x1, y0, y1, H = -2.5, 1.55, -1.5, 1.7, 2.15
+    box(((x0 + x1) / 2, (y0 + y1) / 2, .05), (x1 - x0 + .1, y1 - y0 + .1, .12), 'bois', .02)
+    for i in range(7): box(((x0 + x1) / 2, y0 + .22 + i * .457, .115), (x1 - x0 - .05, .44, .02), 'bois' if i % 2 else 'laine2', .005)
+    box(((x0 + x1) / 2, y1, H / 2), (x1 - x0 + .16, .16, H), 'mur', .02); box((x0, (y0 + y1) / 2, H / 2), (.16, y1 - y0, H), 'mur', .02)
+    box(((x0 + x1) / 2, y1, H + .05), (x1 - x0 + .24, .24, .1), 'bleu', .02); box((x0, (y0 + y1) / 2, H + .046), (.24, y1 - y0 + .08, .1), 'bleu', .02)
+    box((x1, (y0 + y1) / 2, .2), (.16, y1 - y0, .32), 'mur', .02); box((x1, (y0 + y1) / 2, .38), (.2, y1 - y0 + .04, .06), 'bleu', .02)
+    # fenêtres
+    f = y1 - .085; box((-1.2, f, 1.4), (1.0, .06, .84), 'blanc', .02); box((-1.2, f - .03, 1.4), (.86, .03, .7), 'vitre', .01); box((-1.2, f - .05, 1.4), (.05, .03, .7), 'blanc', .005)
+    radiateur((-1.2, f - .14, .1), X, Y); radiateur((x0 + .24, -.35, .1), Y, -X)
+    # module intérieur et ballon
+    box((.35, f - .2, 1.35), (.58, .38, .92), 'blanc', .05); box((.35, f - .4, 1.5), (.3, .02, .18), 'nuit', .01); box((.35, f - .4, 1.17), (.34, .02, .05), 'bleu', .005)
+    cyl((1.02, f - .34, .14), (1.02, f - .34, 1.62), .3, 'blanc'); ball((1.02, f - .34, 1.62), .3, 'blanc', (1, 1, .35)); cyl((1.02, f - .34, .5), (1.02, f - .34, .58), .305, 'bleu')
+    for k, c in ((0, 'gilet'), (.12, 'eau')):
+        vol([(.25 + k, f - .15, .92), (.25 + k, f - .15, .4), (.05 + k, f - .15, .2 + k * .4), (-.7, f - .15, .2 + k * .4)], c, .032)
+        vol([(.45 + k * .7, f - .2, .92), (.6 + k, f - .75, .2), (1.2, .1 + k, .17), (1.75, -.1 + k, .5), (2.1, -.28 + k, .5)], c, .032)
+    unite(2.5, -.4, .92)
+    # salon
+    c = V((-1.0, -.35, .12)); box(c + Z * .2, (1.35, .66, .28), 'bleu2', .08); box(c + V((0, .3, .45)), (1.35, .2, .55), 'bleu2', .08)
+    for k in (-1, 1): box(c + V((k * .66, 0, .32)), (.18, .7, .42), 'bleu', .07)
+    box((-1.0, -1.0, .16), (1.5, .5, .02), 'mur2', .005); box((-.95, -1.02, .34), (.7, .4, .06), 'bois2', .02); cyl((-.95, -1.02, .14), (-.95, -1.02, .34), .06, 'bois2')
+    h = couvreur((.55, .35, .12), Y - X * .1, 'debout', 1.2)
+    arbre(-3.15, 1.5, 1.7, 0, .42); buisson(3.0, 1.4, .34); buisson(2.6, -1.9, .24)
+    return (0, 0, .95), 8.7, 1.12
+
+def pans(m, x0, x1, trous, h=.325, l=.62, e=.12, c=('blanc',), jeu=.012, ch=False, y=0, haut=0):
+    """Habille la façade avant de plaques, en évitant les ouvertures."""
+    n = round((m.H - haut) / h); h = (m.H - haut) / n; k = 0
+    for j in range(n):
+        z0, z1 = j * h, (j + 1) * h; libres = [(x0 + (R.uniform(-.0, .0)), x1)]
+        for a, b, u, v in trous:
+            if z1 > u + .04 and z0 < v - .04: libres = [q for s, t in libres for q in ((s, min(t, a)), (max(s, b), t)) if q[1] - q[0] > .05]
+        for s, t in libres:
+            x = s; pas = l * (.5 if j % 2 else 1)
+            while x < t - .03:
+                f = min(x + pas, t); pas = l
+                box(m.P((x + f) / 2, -m.D / 2 - e / 2 - y, (z0 + z1) / 2), (f - x - jeu, e, h - jeu), c[k % len(c)], .012 if jeu else 0, axes=(m.u, m.w, Z)); k += 1
+                if ch and f - x > .3:
+                    for d in (-1, 1): q = m.P((x + f) / 2 + d * (f - x) * .3, -m.D / 2 - e - y, (z0 + z1) / 2); cyl(q, q - Y * .012, .035, 'bleu2')
+                x = f
+
+def ite():
+    ile(3.75, 3.3)
+    m = Maison((0, .8, 0), 4.4, 2.8, 2.6, fen=2, porte=False)
+    T = [(k * 1.078 - .7, k * 1.078 + .7, .93, 1.93) for k in (-1, 1)]
+    pans(m, 1.0, 2.2, T, .26, .5, .02, ('parp', 'gris', 'parp'), .02)
+    pans(m, -.42, 1.35, T, .325, .7, .15, ('blanc', 'mur'), .016, True, 0, .2)
+    pans(m, -2.22, -.42, T, .325, 3, .19, ('enduit',), -.002, False, 0, .2)
+    pl = echafaudage(m, -2.0, 2.0, 1, )
+    h = couvreur(pl(.75, 1), Y - X * .35, 'debout', 1.2); box(V(h[0]) + V((-.02, .1, .02)), (.62, .1, .34), 'blanc', .015)
+    for i in range(6): box((-2.35, -1.95, .1 + i * .13), (1.0, .56, .115), 'blanc' if i % 2 else 'mur2', .015, .12)
+    for x, y, c in ((2.75, -1.55, 'enduit'), (2.4, -1.95, 'bleu')): cyl((x, y, 0), (x, y, .32), .15, c, .17); cyl((x, y, .32), (x, y, .335), .15, 'enduit')
+    arbre(-3.1, 1.25, 2.1, 0, .55); buisson(3.05, 1.75, .34)
+    return (0, 0, 1.55), 9.3, 1.12
+
+def itemur():
+    """Coupe du mur : parpaing, isolant, treillis, enduit."""
+    ile(3.75, 2.9)
+    class M: pass
+    m = M(); m.H, m.D, m.u, m.w = 2.86, .5, X, Y; m.P = lambda x, y, z: V((x, y + .55, z))
+    box(m.P(0, 0, m.H / 2), (5.0, .5, m.H), 'parp', .02)
+    pans(m, -2.5, 2.5, [], .286, .62, .04, ('parp', 'gris', 'gris'), .025)
+    pans(m, -2.5, 1.35, [], .572, 1.05, .3, ('blanc', 'mur'), .02, True, .04)
+    # treillis dans l'enduit de base
+    pans(m, -2.5, .2, [], 2.86, 9, .05, ('gris',), 0, False, .34)
+    for i in range(18): x = -2.45 + i * .15; beam(m.P(x, -.655, .03), m.P(x, -.655, 2.83), .016, 'bleu2')
+    for i in range(19): beam(m.P(-2.48, -.655, .08 + i * .15), m.P(.18, -.655, .08 + i * .15), .016, 'bleu2')
+    pans(m, -2.5, -.95, [], 2.86, 9, .07, ('enduit',), 0, False, .39)
+    box(m.P(0, -.05, m.H + .06), (5.1, .72, .12), 'bleu', .03)
+    h = couvreur((-.1, -.95, 0), Y - X * .75, 'debout', 1.5); beam(V(h[0]) + V((-.02, .08, 0)), V(h[0]) + V((-.38, .12, .05)), .14, 'acier', Y, .025)
+    cyl((-1.3, -1.7, 0), (-1.3, -1.7, .34), .17, 'bleu', .2); cyl((-1.3, -1.7, .34), (-1.3, -1.7, .36), .18, 'enduit')
+    for i in range(4): box((1.75, -1.1, .12 + i * .17), (1.15, .62, .155), 'blanc' if i % 2 else 'mur2', .015, -.1)
+    buisson(3.0, -.4, .28); buisson(-3.05, -.6, .28)
+    return (0, 0, 1.2), 8.4, 1.12
+
+def grenier(tl=.0, p=44):
+    """Maison au toit ouvert côté rue : pan arrière, pignon gauche et chevrons ; tl = part du pan avant couverte."""
+    ile(3.75, 3.3)
+    m = Maison((0, .7, 0), 4.2, 3.1, 1.75, p=p, toit=False, nu=True, chem=False); H, D, L, f = m.H, m.D, m.L, m.f
+    e = .1; obj('pignon', [m.P(-L / 2 + a, y, z) for a in (0, e) for y, z in ((-D / 2, H), (D / 2, H), (0, H + f))], [(0, 2, 1), (3, 4, 5), (0, 1, 4, 3), (1, 2, 5, 4), (2, 0, 3, 5)], ['mur'])
+    o = m.P(0, 0, H + f) + m.vb * m.S / 2; obj('sous', boxv(o, m.u, m.vb, m.nb, m.LL, m.S, .07), BF, ['bois'], bevel=.01)
+    tuiles(m.P(-m.LL / 2, 0, H + f) + m.nb * .05, m.u, m.vb, m.nb, m.LL, m.S)
+    if tl:
+        l = m.LL * tl; o = m.P(-m.LL / 2 + l / 2, 0, H + f) + m.va * m.S / 2
+        obj('sous', boxv(o, m.u, m.va, m.na, l, m.S, .07), BF, ['bois'], bevel=.01); tuiles(m.P(-m.LL / 2, 0, H + f) + m.na * .05, m.u, m.va, m.na, l, m.S)
+    for i in range(round(m.LL / .34)): x = -m.LL / 2 + (i + .5) * .34; cyl(m.P(x - .185, 0, H + f + .08), m.P(x + .185, 0, H + f + .065), .105, 'bleu3', .12)
+    for x in (.1, 1.05, 2.0): beam(m.P(x, -D / 2 - .2, H - .13), m.P(x, 0, H + f - .02), .085, 'bois2', X)
+    box(m.P(0, -D / 2, H + .02), (L + .06, .12, .1), 'bois2', .01); box(m.P(L / 2, 0, H + .02), (.12, D, .1), 'bois2', .01)
+    return m
+
+def combles():
+    m = grenier(.3); H, D, L = m.H, m.D, m.L; q = random.Random(5)
+    box(m.P(0, 0, H + .02), (L - .1, D - .1, .06), 'bois', .01)
+    for i in range(9): beam(m.P(-1.95 + i * .48, -D / 2 + .1, H + .1), m.P(-1.95 + i * .48, D / 2 - .1, H + .1), .09, 'bois2')
+    # laine soufflée, en pente devant la buse
+    for i in range(520):
+        x = q.uniform(-2.0, .62); y = q.uniform(-D / 2 + .12, D / 2 - .16); ep = .34 * min(1, max(.12, (.75 - x) / .9)); r = q.uniform(.08, .15)
+        if y < -.95 and x < -.35 or (D / 2 + y) * .9 < ep + .12: continue
+        ball(m.P(x, y, H + .05 + ep * q.uniform(.55, 1)), r, q.choice(['laine', 'laine2', 'laine2']), (1.1, 1, .75))
+    h = couvreur(m.P(1.5, -.12, H + .14), -X, 'lance', 1.02); a, b = V(h[1]), V(h[0]); d = (b - a).normalized(); t = b + d * .42
+    cyl(a - d * .1, t, .07, 'nuit')
+    for i in range(26): k = q.random(); ball(t + d * k * .5 + V((q.uniform(-.1, .1), q.uniform(-.13, .13), q.uniform(-.1, .12))) * (.4 + k) - Z * k * k * .2, q.uniform(.02, .05), 'laine2')
+    c = V((.55, -2.3, 0)); camionnette(c.x, c.y, .0)
+    vol([c + V((-.95, .1, .75)), c + V((-1.35, .45, .5)), m.P(-.3, -D / 2 - .35, .75), m.P(1.3, -D / 2 - .4, 1.15), m.P(1.55, -D / 2 - .12, H + .22), m.P(1.72, -.7, H + .3), a - d * .1], 'casque', .06)
+    arbre(-3.05, 1.1, 2.0, 0, .55); buisson(3.05, 1.7, .32); buisson(-2.75, -1.5, .28)
+    return (0, 0, 1.45), 9.0, 1.12
+
+def rampants():
+    m = grenier(0); H, D, L, f = m.H, m.D, m.L, m.f
+    box(m.P(0, 0, H + .02), (L - .1, D - .1, .08), 'bois', .01)
+    for i in range(8): box(m.P(0, -D / 2 + .25 + i * .37, H + .07), (L - .16, .355, .02), 'bois' if i % 2 else 'laine2', .004)
+    n = 8; pas = (L - .2) / n
+    for i in range(n + 1):
+        x = -L / 2 + .1 + i * pas; beam(m.P(x, 0, H + f - .1), m.P(x, D / 2, H - .06), .07, 'bois2', X, .16)
+    for i in range(n):
+        x = -L / 2 + .1 + (i + .5) * pas
+        if 3 <= i < 7:
+            o = m.P(x, 0, H + f) + m.vb * 1.02 - m.nb * .12; obj('laine', boxv(o, m.u, m.vb, m.nb, pas - .08, 1.72, .15), BF, ['laine' if i % 2 else 'laine2'], bevel=.03)
+    # plaques de plâtre posées à gauche : la pièce finie
+    o = m.P(-L / 2 + .1 + 1.5 * pas, 0, H + f) + m.vb * 1.05 - m.nb * .21; obj('placo', boxv(o, m.u, m.vb, m.nb, 3 * pas, 1.86, .04), BF, ['blanc'], bevel=.01)
+    h = couvreur(m.P(1.62, .02, H + .08), Y, 'debout', 1.0); obj('laine', boxv(V(h[0]) + V((0, .08, .1)), m.u, m.vb, m.nb, pas - .06, .7, .14), BF, ['laine'], bevel=.03)
+    c = m.P(-1.35, -.35, H + .08); box(c + Z * .17, (1.05, .72, .2), 'bois2', .03); box(c + Z * .31, (1.0, .68, .14), 'blanc', .05); box(c + V((.16, 0, .37)), (.68, .7, .08), 'bleu2', .04); box(c + V((-.36, 0, .41)), (.22, .46, .1), 'mur2', .04)
+    for k, y in ((0, -1.0), (.1, -.62)): cyl(m.P(.35 + k, y - .16, H + .24), m.P(.35 + k, y + .16, H + .24), .17, 'laine'); 
+    for i, (x, y, z) in enumerate(((-2.35, -2.0, .24), (-1.85, -2.05, .24), (-2.1, -2.02, .66))): cyl((x, y - .4, z), (x, y + .4, z), .24, 'laine' if i % 2 else 'laine2'); cyl((x, y - .41, z), (x, y + .41, z), .08, 'bois2')
+    echelle(m.P(1.75, -2.75, 0), m.P(1.75, -1.68, 2.35), .5, X)
+    arbre(-3.05, 1.1, 2.0, 0, .55); buisson(3.05, 1.7, .32); buisson(2.95, -1.2, .26)
+    return (0, 0, 1.45), 9.0, 1.12
+
 def camera(cible, ortho, ratio, az=-58, el=27):
     sc = bpy.context.scene; cd = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cd); sc.collection.objects.link(co); sc.camera = co
     a, e = math.radians(az), math.radians(el); d = V((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e)))
@@ -414,7 +583,7 @@ def lumiere():
     except Exception as x: print('CPU', x)
     sc.render.film_transparent = True; sc.view_settings.view_transform = 'Standard'; sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'
 
-SCENES = dict(toiture=village, fuite=fuite, refection=refection, etancheite=etancheite, charpente=charpente, mousse=mousse, facade=facade)
+SCENES = dict(toiture=village, fuite=fuite, refection=refection, etancheite=etancheite, charpente=charpente, mousse=mousse, facade=facade, pac=pac, pacint=pacint, ite=ite, itemur=itemur, combles=combles, rampants=rampants)
 positions = {}
 for nom, fn in SCENES.items():
     if WANT and nom not in WANT: continue

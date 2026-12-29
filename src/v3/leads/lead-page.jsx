@@ -43,7 +43,7 @@ export { Fil };
 // Départements fictifs des notifications animées.
 const DEPS = ['33', '31', '44', '69', '13', '59', '35', '64'];
 
-const ETAPES = (t) => [
+export const ETAPES = (t) => [
   ['Une campagne par métier', `Nous diffusons des publicités Meta (Facebook, Instagram) dédiées ${t.pourLe}, sur les départements que vous avez choisis. Kairn paie la publicité.`],
   ['Un formulaire qui filtre', 'La personne répond elle-même aux questions qui comptent dans votre métier. Celles qui ne correspondent pas à vos critères ne vous sont pas envoyées.'],
   ['Livré à vous seul', 'Le contact arrive dans votre espace client dès que la demande est faite, avec ses réponses et sa preuve de consentement (date, heure, texte coché à votre nom, source). Il n’est envoyé à aucun autre professionnel.'],
@@ -52,7 +52,7 @@ const ETAPES = (t) => [
 
 // Trois façons d'avoir des demandes (gabarit transmis le 09/11/2026) : sans chiffre sur les plateformes,
 // faute de source datée pour chacune ; délai et engagement de Pilotage repris de FAQ_LEADS et d'offers-compare-v2.
-const COMPARE = (prix, palier) => [
+export const COMPARE = (prix, palier) => [
   ['Prix', 'Au contact ou par abonnement, selon la plateforme', prix ? `${prixHT(prix)} le contact${palier ? `, ${palier}` : ''}` : 'Sur devis, au contact', 'Sur devis, plus votre budget publicitaire'],
   ['Exclusivité', 'La même demande part souvent à plusieurs professionnels', 'Vous seul', 'Vous seul : ce sont vos campagnes'],
   ['Délai', 'Selon les demandes reçues par la plateforme', 'Chaque jour, dès la demande', 'Lancement sous 5 jours ouvrés après l’appel de cadrage'],
@@ -69,14 +69,14 @@ export const CHOISIR = (prix, palier) => [
   ['Que se passe-t-il pour un doublon ou un contact hors zone ?', 'Les règles doivent être écrites avant d’acheter. Chez Kairn, un doublon ou un contact hors de votre zone, signalé depuis votre espace client, est remplacé après vérification.'],
   ['Vous promet-on des chantiers ou des ventes ?', 'Personne ne peut garantir une signature : elle se joue au téléphone et au devis. Kairn s’engage sur le contact (une demande réelle, récente, dans votre zone, à vous seul), pas sur un chiffre d’affaires.'],
 ];
-const COLS = [['Lead partagé', 'Plateformes, annuaires', 'is-a'], ['Lead exclusif', 'Kairn Leads', 'is-b'], ['Campagne en propre', 'Kairn Pilotage', 'is-c']];
+export const COLS = [['Lead partagé', 'Plateformes, annuaires', 'is-a'], ['Lead exclusif', 'Kairn Leads', 'is-b'], ['Campagne en propre', 'Kairn Pilotage', 'is-c']];
 
 const LEGAL_ICO = ['phone', 'message', 'user', 'badge', 'scale', 'shield'];
 
 // Articles du blog liés à chaque page (maillage interne, 09/11/2026) : ceux dont l'appel renvoie vers la page,
 // plus, pour la rénovation, les articles du métier.
 const LECTURES_RENOV = ['prix-lead-pompe-a-chaleur-isolation-photovoltaique-2026', 'lead-exclusif-ou-mutualise', 'rappeler-un-lead-renovation', 'demarchage-telephonique-renovation-energetique-2026', 'trouver-des-clients-renovation-sans-demarchage'];
-function lectures(t) {
+export function lectures(t) {
   const voulus = t.groupe === 'renovation' ? LECTURES_RENOV : [];
   // Les articles du métier d'abord, tous (8 au plus) ; les articles communs complètent jusqu'à 4 (29/12/2026).
   const propres = POSTS.filter((p) => p.servicePage === `/${t.slug}`).slice(0, 8);

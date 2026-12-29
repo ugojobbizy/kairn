@@ -14,6 +14,7 @@ import { MIN_DEPARTEMENTS } from '../zone-picker.jsx';
 import { POSTS } from '../../blog/generated/index.js';
 import { Fil } from './fil.jsx';
 import { Check } from './lead-visuals.jsx';
+import { Riche, Maquette, IMAGE, VIGNETTE, Scene, Fiche, Calcul } from './maquettes.jsx';
 import '../../v2/v2.css';
 import '../v3.css';
 import '../police.css';
@@ -24,61 +25,6 @@ import './toiture.css';
 // Une seule page pour les cinq adresses : le texte vient de toiture-data.js.
 
 const commander = (code) => `/commander?thematique=TOITURE${code ? `&chantier=${encodeURIComponent(code)}` : ''}`;
-
-function Riche({ v }) {
-  if (typeof v === 'string') return v;
-  return v.map((m, i) => (m[1]
-    ? <a key={i} href={m[1]} target="_blank" rel="noopener noreferrer">{m[0]}</a>
-    : <React.Fragment key={i}>{m[0]}</React.Fragment>));
-}
-
-// Maquettes 3D (style choisi par Ugo le 29/12/2026) : rendues par scripts/toiture-3d/scenes.py, sans crédit d'image.
-const MAQUETTES = {
-  toiture: 'Quatre maisons en maquette : fuite, réfection, démoussage et toit plat, avec des couvreurs au travail',
-  fuite: 'Maquette d’une maison au toit troué, un couvreur remet des tuiles',
-  refection: 'Maquette d’un toit à moitié refait : tuiles neuves d’un côté, liteaux de l’autre',
-  etancheite: 'Maquette d’un toit plat où l’eau stagne, un couvreur déroule la membrane',
-  charpente: 'Maquette d’une maison à la charpente ouverte, un charpentier au travail',
-  mousse: 'Maquette d’un toit à moitié couvert de mousse, un couvreur le nettoie',
-  facade: 'Maquette d’une façade à moitié noircie, avec un échafaudage',
-};
-const IMAGE = { fuite: 'fuite', refection: 'refection', etancheite: 'etancheite', charpente: 'charpente', demoussage: 'mousse', ravalement: 'facade' };
-const src = (nom, w) => `/v2/toiture/${nom}-${w}.webp`;
-
-function Maquette({ nom, sizes, tot, vide }) {
-  return <img src={src(nom, 800)} srcSet={`${src(nom, 400)} 400w, ${src(nom, 800)} 800w, ${src(nom, 1500)} 1500w`} sizes={sizes} width="1500" height={nom === 'toiture' ? 1154 : 1339} alt={vide ? '' : MAQUETTES[nom]} loading={tot ? 'eager' : 'lazy'} fetchpriority={tot ? 'high' : undefined} decoding="async" />;
-}
-
-// Haut de page : la maquette, et les demandes (exemples) reliées aux toits.
-function Scene({ alertes, prix, nom }) {
-  return (
-    <div className={`tt-scene is-${nom === 'toiture' ? 'village' : 'maison'}`}>
-      <Maquette nom={nom} tot sizes="(max-width: 900px) 100vw, 680px" />
-      <div aria-hidden="true">
-        {alertes.map(([titre, ville], i) => (
-          <div key={titre} className={`tt-alerte is-${i + 1}`}><span>Nouveau contact</span><b>{titre}</b><small>{ville}</small></div>
-        ))}
-        <p className="tt-prix"><b>{prix} €</b><span>HT le contact</span></p>
-      </div>
-    </div>
-  );
-}
-
-function Fiche({ c }) {
-  const f = c.fiche;
-  return (
-    <figure className="ls-card tt-fiche" aria-label="Exemple de fiche, données fictives">
-      <div className="ls-top"><span className="ls-tag">Exemple fictif</span><span className="ls-new">Nouveau</span></div>
-      <div className="ls-who"><span className="ls-avatar" aria-hidden="true">{f.init}</span><div><b>{f.nom}</b><span>{f.ville}</span></div></div>
-      <dl className="ls-contact">
-        <div><dt>Téléphone</dt><dd>06 •• •• •• 27</dd></div>
-        <div><dt>E-mail</dt><dd>{f.mail}</dd></div>
-      </dl>
-      <dl className="ls-grid">{f.reponses.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-      <div className="ls-foot"><span>Reçu aujourd’hui à 10:42</span><span className="ls-excl">À vous seul</span></div>
-    </figure>
-  );
-}
 
 // Les six chantiers : on clique le sien, on voit la fiche. Tous les textes restent dans la page (lus par Google).
 function Chantiers() {
@@ -111,30 +57,6 @@ function Chantiers() {
           <div className="tt-pan-v"><Maquette nom={IMAGE[c.id]} sizes="(max-width: 900px) 90vw, 520px" /><Fiche c={c} /></div>
         </div>
       ))}
-    </div>
-  );
-}
-
-// Le calcul que fait un couvreur : ce que lui coûte un chantier signé. Aucun taux annoncé, c'est lui qui règle.
-function Calcul({ prix, note }) {
-  const [n, setN] = useState(MINIMUM);
-  const [s, setS] = useState(1);
-  const total = n * prix;
-  return (
-    <div className="tt-calc">
-      <div className="tt-calc-r">
-        <label htmlFor="tt-n">Contacts achetés <b>{n}</b></label>
-        <input id="tt-n" type="range" min={MINIMUM} max="100" step="10" value={n} style={{ '--p': `${((n - MINIMUM) / (100 - MINIMUM)) * 100}%` }} onChange={(e) => setN(Number(e.target.value))} />
-        <label htmlFor="tt-s">Chantiers signés <b>{s}</b></label>
-        <input id="tt-s" type="range" min="1" max="10" step="1" value={s} style={{ '--p': `${((s - 1) / 9) * 100}%` }} onChange={(e) => setS(Number(e.target.value))} />
-        <p className="tt-petit">C’est un calcul, pas une promesse : personne ne peut vous garantir une signature. {note}</p>
-      </div>
-      <div className="tt-calc-v" aria-live="polite">
-        <span>Vous payez {total.toLocaleString('fr-FR')} € HT de contacts</span>
-        <b>{Math.round(total / s).toLocaleString('fr-FR')} €</b>
-        <span>HT par chantier signé</span>
-        <Link to="/calculateur-cout-par-chantier">Le calcul complet, avec votre marge</Link>
-      </div>
     </div>
   );
 }
@@ -281,9 +203,12 @@ export default function ToiturePage({ slug }) {
             <div className="wrap">
               <h2 className="ld-h3">{hub ? 'Par type de chantier' : 'Les autres chantiers'}</h2>
               <div className="ld-links">
-                {!hub && <Link to={`/${HUB}`} className="ld-link"><b>Leads toiture</b><span>Tous les chantiers du couvreur</span><i>→</i></Link>}
+                {!hub && <Link to={`/${HUB}`} className="ld-link tt-frere"><Maquette nom="refection" vide sizes="260px" /><b>Leads toiture</b><span>Tous les chantiers du couvreur</span><i>→</i></Link>}
                 {freres.map((p) => <Link key={p.slug} to={`/${p.slug}`} className="ld-link tt-frere"><Maquette nom={IMAGE[chantierDe(p.slug).id]} vide sizes="260px" /><b>{p.label}</b><span>{p.resume}</span><i>→</i></Link>)}
-                {voisins.map((p) => <Link key={p.slug} to={`/${p.slug}`} className="ld-link"><b>{p.label}</b><span>{prixCourt(produitDe(p))} le contact</span><i>→</i></Link>)}
+                {voisins.filter((p) => VIGNETTE[p.slug]).map((p) => <Link key={p.slug} to={`/${p.slug}`} className="ld-link tt-frere"><Maquette nom={VIGNETTE[p.slug]} vide sizes="260px" /><b>{p.label}</b><span>{prixCourt(produitDe(p))} le contact</span><i>→</i></Link>)}
+              </div>
+              <div className="ld-links tt-suite">
+                {voisins.filter((p) => !VIGNETTE[p.slug]).map((p) => <Link key={p.slug} to={`/${p.slug}`} className="ld-link"><b>{p.label}</b><span>{prixCourt(produitDe(p))} le contact</span><i>→</i></Link>)}
                 <Link to="/leads" className="ld-link is-all"><b>Toutes les thématiques</b><span>Le catalogue complet</span><i>→</i></Link>
               </div>
               {articles.length > 0 && (
