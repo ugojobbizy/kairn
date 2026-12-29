@@ -1,10 +1,11 @@
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { DndContext, DragOverlay, MouseSensor, pointerWithin, useDraggable, useDroppable, useSensor, useSensors } from '@dnd-kit/core';
 import { euro, dateFr, dateHeure } from '../espace/db.js';
 import { statsClient } from './clients.jsx';
-import { ETAPES_PROSPECT, ETAPES_CLIENT, estClient, etapeDe, demandeEnAttente, ORIGINES, METIERS, MOTIFS_PERTE, aRappeler, aRelancer, rdvDuJour, nbAFaire, jourFr, jourLocal, lienTel, lienWhatsApp, nomContact, titreContact, cleTel } from './crm-db.js';
+import { nomsEtapes, teinte, estClient, etapeDe, demandeEnAttente, ORIGINES, METIERS, MOTIFS_PERTE, aRappeler, aRelancer, rdvDuJour, nbAFaire, jourFr, jourLocal, lienTel, lienWhatsApp, nomContact, titreContact, cleTel } from './crm-db.js';
 import { FormulaireFiche } from './crm-fiche.jsx';
+import { MenuColonne, NouvelleColonne, gestionColonnes } from './crm-colonnes.jsx';
 import { BoutonRappel, IcoTel } from './crm-rappel.jsx';
 import './crm.css';
 
@@ -99,7 +100,7 @@ function AFaire({ contacts, client, crm }) {
 
 // ─ Tous ─
 function Tous({ contacts, client, crm, aller, params, setParams }) {
-  const etapes = client ? ETAPES_CLIENT : ETAPES_PROSPECT;
+  const etapes = nomsEtapes(crm.etapes, client);
   const f = (k) => params.get(k) || '';
   const set = (k) => (e) => { const v = e.target.value; setParams((p) => { if (v) p.set(k, v); else p.delete(k); return p; }, { replace: true }); };
   const q = sansAccent(f('q').trim()); const chiffres = f('q').replace(/\D/g, '');
@@ -170,11 +171,17 @@ function FichePipeline({ c, crm, aller, fantome }) {
     </article>
   );
 }
-function Colonne({ k, titre, fiches, crm, aller }) {
+function Colonne({ e, fiches, crm, aller, gestion, menu, setMenu }) {
+  const { cle: k, nom: titre } = e;
   const { setNodeRef, isOver } = useDroppable({ id: k });
+  const fermer = useCallback(() => setMenu(null), [setMenu]);
   return (
-    <section ref={setNodeRef} className={`cr-col is-${k}${isOver ? ' is-over' : ''}`} aria-label={titre}>
-      <h2>{titre}<span>{fiches.length}</span></h2>
+    <section ref={setNodeRef} className={`cr-col is-${k}${isOver ? ' is-over' : ''}`} style={teinte(k) && { '--c': teinte(k) }} aria-label={titre}>
+      <div className="cr-col-tete">
+        <h2><b title={titre}>{titre}</b><span>{fiches.length}</span></h2>
+        <button type="button" className="cr-col-regler" aria-expanded={menu} aria-label={`Modifier la colonne ${titre}`} title="Renommer, déplacer" onClick={() => setMenu(menu ? null : k)}>···</button>
+        {menu && <MenuColonne e={e} n={fiches.length} gestion={gestion} onClose={fermer} />}
+      </div>
       {fiches.slice(0, 100).map((c) => <FichePipeline key={c.id} c={c} crm={crm} aller={aller} />)}
       {fiches.length === 0 && <p className="cr-vide">Glissez une fiche ici</p>}
       {fiches.length > 100 && <p className="ec-note">Et {fiches.length - 100} autres, dans la liste.</p>}
@@ -192,6 +199,8 @@ function Pipeline({ contacts, client, crm, aller }) {
   const [seuls, setSeuls] = useState(false);
   const [err, setErr] = useState('');
   const [ok, setOk] = useState('');
+  const [menu, setMenu] = useState(null);
+  const gestion = gestionColonnes(crm, client);
   const nRappel = contacts.filter(aRappeler).length;
   // Les « à rappeler » remontent en haut de leur colonne.
   const visibles = (seuls ? contacts.filter(aRappeler) : contacts).slice().sort((a, b) => aRappeler(b) - aRappeler(a));
@@ -212,11 +221,12 @@ function Pipeline({ contacts, client, crm, aller }) {
       <div className="cr-outils" role="group" aria-label="Filtrer">
         <button type="button" aria-pressed={!seuls} className={`cr-puce${!seuls ? ' is-on' : ''}`} onClick={() => setSeuls(false)}>Tout ({contacts.length})</button>
         <button type="button" aria-pressed={seuls} className={`cr-puce is-rappel${seuls ? ' is-on' : ''}`} onClick={() => setSeuls(true)}><IcoTel />À rappeler ({nRappel})</button>
+        <NouvelleColonne gestion={gestion} />
       </div>
       {err && <p className="ec-err" role="alert">{err}</p>}{ok && <p className="ec-ok" role="status">{ok}</p>}
       {perte && <div className="ec-card cr-perte"><b>Pourquoi « {titreContact(perte)} » est perdu ?</b><div className="cr-puces">{MOTIFS_PERTE.map((m) => <button type="button" key={m} className="cr-puce" onClick={() => changer(perte, 'perdu', m)}>{m}</button>)}<button type="button" className="ec-link-btn" onClick={() => setPerte(null)}>Annuler</button></div></div>}
       <DndContext sensors={sensors} collisionDetection={pointerWithin} onDragStart={({ active }) => setTenu(contacts.find((c) => c.id === active.id))} onDragEnd={poser} onDragCancel={() => setTenu(null)}>
-        <div className="cr-pipeline">{Object.entries(client ? ETAPES_CLIENT : ETAPES_PROSPECT).map(([k, t]) => <Colonne key={k} k={k} titre={t} fiches={visibles.filter((c) => etapeDe(c) === k)} crm={crm} aller={aller} />)}</div>
+        <div className="cr-pipeline">{gestion.liste.map((e) => <Colonne key={e.cle} e={e} fiches={visibles.filter((c) => etapeDe(c) === e.cle)} crm={crm} aller={aller} gestion={gestion} menu={menu === e.cle} setMenu={setMenu} />)}</div>
         {!client && tenu && <ZoneClient />}
         <DragOverlay>{tenu && <FichePipeline c={tenu} crm={crm} fantome />}</DragOverlay>
       </DndContext>

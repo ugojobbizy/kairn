@@ -9,6 +9,19 @@ export const STATUTS = { nouveau: 'Nouveau', contacte: 'Contacté', discussion: 
 export const { client: _client, ...ETAPES_PROSPECT } = STATUTS;
 export const ETAPES_CLIENT = { onboarding: 'Onboarding', preparation: 'Pubs en préparation', en_ligne: 'Campagne en ligne', renouveler: 'À renouveler', arrete: 'Arrêté' };
 export const estClient = (c) => c.statut === 'client';
+// Colonnes réglées par Ugo (29/12/2026), table crm_etapes : noms et ordre des étapes d'origine, et colonnes créées (« col:… »).
+export function listeEtapes(rows, client) {
+  const cat = client ? 'clients' : 'prospects';
+  const r = (rows || []).filter((x) => x.categorie === cat);
+  const origine = Object.entries(client ? ETAPES_CLIENT : ETAPES_PROSPECT).map(([cle, nom], i) => { const x = r.find((y) => y.cle === cle); return { cle, nom: x?.nom || nom, ordre: x ? x.ordre : i * 10, perso: false }; });
+  return [...origine, ...r.filter((x) => estPerso(x.cle)).map((x) => ({ cle: x.cle, nom: x.nom, ordre: x.ordre, perso: true }))].sort((a, b) => a.ordre - b.ordre);
+}
+export const nomsEtapes = (rows, client) => Object.fromEntries(listeEtapes(rows, client).map((e) => [e.cle, e.nom]));
+export const estPerso = (cle) => String(cle).startsWith('col:');
+// Le nom de départ dans la clé la rend lisible en base ; elle ne change plus ensuite.
+export const nouvelleCle = (nom) => `col:${`${nom.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^a-z0-9]+/g, '-').slice(0, 40)}-${Math.random().toString(36).slice(2, 8)}`.replace(/^-+/, '')}`;
+const TEINTES = ['#0D9488', '#DB2777', '#CA8A04', '#7C3AED', '#EA580C', '#0891B2'];
+export const teinte = (cle) => (estPerso(cle) ? TEINTES[[...cle].reduce((s, x) => s + x.charCodeAt(0), 0) % TEINTES.length] : undefined);
 export const etapeDe = (c) => (estClient(c) ? c.etape_client || 'onboarding' : c.statut);
 export const ORIGINES = { site: 'Site', meta: 'Pub Meta', appel_froid: 'Appel à froid', whatsapp: 'WhatsApp', linkedin: 'LinkedIn', email: 'E-mail', recommandation: 'Recommandation', reseau: 'Réseau, salon', autre: 'Autre' };
 export const TYPES = ['Artisan', 'PME', 'Réseau ou franchise', 'Régie', 'Agence', 'Courtier', 'Apporteur d’affaires', 'Autre'];
@@ -51,6 +64,8 @@ function lisible(error) {
   if (error?.code === '23505') return 'Ce numéro est déjà sur une autre fiche.';
   if (m.includes('crm_commande_ouverte')) return 'Ce client a une commande en cours de livraison. Terminez-la d’abord, puis supprimez-le.';
   if (m.includes('crm_client')) return 'C’est un client : sa fiche ne se supprime pas, ses commandes doivent rester.';
+  if (m.includes('crm_etape_occupee')) return 'Cette colonne contient encore des fiches : déplacez-les d’abord.';
+  if (m.includes('crm_etape_inconnue')) return 'Cette colonne n’existe plus : rechargez la page.';
   if (m.includes('interdit')) return 'Fiche introuvable, ou accès expiré : rechargez la page.';
   return `Pas enregistré. Réessayez dans un instant.${m ? ` (${m.slice(0, 120)})` : ''}`;
 }
@@ -69,11 +84,11 @@ async function tout(table, ordre) {
 
 const vraie = {
   async charger() {
-    const [contacts, pubs, rejets, etat] = await Promise.all([tout('crm_contacts', 'created_at'), tout('crm_pubs', 'depense'),
+    const [contacts, pubs, rejets, etat, etapes] = await Promise.all([tout('crm_contacts', 'created_at'), tout('crm_pubs', 'depense'),
       db.from('crm_rejets').select('*').neq('motif', 'test_meta').order('le', { ascending: false }).limit(50),
-      db.from('crm_etat').select('*').eq('cle', 'meta').maybeSingle()]);
-    if (rejets.error || etat.error) throw rejets.error || etat.error;
-    return { contacts, pubs, rejets: rejets.data, etat: etat.data };
+      db.from('crm_etat').select('*').eq('cle', 'meta').maybeSingle(), db.from('crm_etapes').select('*')]);
+    if (rejets.error || etat.error || etapes.error) throw rejets.error || etat.error || etapes.error;
+    return { contacts, pubs, rejets: rejets.data, etat: etat.data, etapes: etapes.data };
   },
   journal: async (id) => { const { data, error } = await db.from('crm_journal').select('*').eq('contact_id', id).order('le', { ascending: false }); return error ? { error: lisible(error) } : { data }; },
   async creer(f) {
@@ -91,6 +106,8 @@ const vraie = {
   noter: async (id, type, texte, relance, rdv) => retour(await db.rpc('crm_noter', { p_contact: id, p_type: type, p_texte: texte || null, p_relance: relance || null, p_rdv: rdv || null })),
   statut: async (id, statut, motif) => retour(await db.rpc('crm_changer_statut', { p_contact: id, p_statut: statut, p_motif: motif || null })),
   etape: async (id, etape) => retour(await db.rpc('crm_changer_etape', { p_contact: id, p_etape: etape })),
+  enregistrerEtapes: async (lignes) => retour(await db.from('crm_etapes').upsert(lignes, { onConflict: 'cle' })),
+  supprimerEtape: async (cle) => retour(await db.from('crm_etapes').delete().eq('cle', cle).select('cle').single()),
   // Éteindre le bouton classe aussi la demande entrante comme traitée, sinon la fiche resterait « à rappeler ».
   async rappeler(id, oui) { const le = new Date().toISOString(); return this.modifier(id, oui ? { a_rappeler_le: le } : { a_rappeler_le: null, traite_le: le }); },
   supprimer: async (id) => retour(await db.rpc('crm_supprimer', { p_contact: id })),
@@ -109,7 +126,7 @@ const vraie = {
 };
 
 export function useCrm(apercu) {
-  const [d, setD] = useState({ contacts: null, pubs: [], rejets: [], etat: null });
+  const [d, setD] = useState({ contacts: null, pubs: [], rejets: [], etat: null, etapes: [] });
   const [error, setError] = useState('');
   const [api, setApi] = useState(apercu ? null : vraie);
   useEffect(() => { if (apercu && import.meta.env.DEV) import('./crm-apercu.js').then((m) => setApi(m.apercuCrm())); }, [apercu]);

@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { dateHeure } from '../espace/db.js';
 import { ouvrirCompte } from './clients.jsx';
-import { STATUTS, ETAPES_PROSPECT, ETAPES_CLIENT, estClient, etapeDe, demandeEnAttente, ORIGINES, TYPES, METIERS, MOTIFS_PERTE, ECHANGES, CHAMPS_ENTREPRISE, CHAMPS_CONTACT, aRappeler, aRelancer, chercherEntreprise, confirmerSuppressionClient, dansJours, jourFr, jourLocal, lienTel, lienWhatsApp, nomContact, titreContact } from './crm-db.js';
+import { STATUTS, ETAPES_CLIENT, estPerso, nomsEtapes, estClient, etapeDe, demandeEnAttente, ORIGINES, TYPES, METIERS, MOTIFS_PERTE, ECHANGES, CHAMPS_ENTREPRISE, CHAMPS_CONTACT, aRappeler, aRelancer, chercherEntreprise, confirmerSuppressionClient, dansJours, jourFr, jourLocal, lienTel, lienWhatsApp, nomContact, titreContact } from './crm-db.js';
 import { BoutonRappel } from './crm-rappel.jsx';
 import './crm.css';
 
@@ -107,9 +107,9 @@ function Saisie({ contact, api, apres }) {
 }
 
 // ─ Historique (aussi affiché dans la fiche client) ─
-const LIBELLES = { ...STATUTS, ...ETAPES_CLIENT };
 const TITRES = { demande: 'Demande reçue', note: 'Note', statut: 'Statut', client: 'Client', ...ECHANGES };
-function Evenement({ j, api, apres }) {
+function Evenement({ j, api, apres, noms }) {
+  const libelle = (k) => noms[k] || (estPerso(k) ? 'Colonne supprimée' : k);
   const [edit, setEdit] = useState(null);
   const [err, setErr] = useState('');
   const { relance_le: relance, rdv_le: rdv, de, vers, ...reponses } = j.details || {};
@@ -117,7 +117,7 @@ function Evenement({ j, api, apres }) {
   async function faire(p) { const r = await p; if (r.error) setErr(r.error); else { setEdit(null); setErr(''); apres(); } }
   return (
     <li className={`cr-ev is-${j.type}`}>
-      <div className="cr-ev-tete"><b>{j.type === 'statut' ? `${LIBELLES[de] || de} → ${LIBELLES[vers] || vers}` : TITRES[j.type]}</b><time dateTime={j.le}>{dateHeure(j.le)}</time></div>
+      <div className="cr-ev-tete"><b>{j.type === 'statut' ? `${libelle(de)} → ${libelle(vers)}` : TITRES[j.type]}</b><time dateTime={j.le}>{dateHeure(j.le)}</time></div>
       {edit !== null ? (
         <div className="ec-field"><textarea rows={3} aria-label="Modifier la note" value={edit} onChange={(e) => setEdit(e.target.value)} /><div className="cr-form-fin"><button type="button" className="ec-link-btn" onClick={() => faire(api.modifierNote(j.id, edit.trim() || null))}>Enregistrer</button><button type="button" className="ec-link-btn" onClick={() => setEdit(null)}>Annuler</button></div></div>
       ) : j.texte && <p>{j.texte}</p>}
@@ -130,6 +130,7 @@ function Evenement({ j, api, apres }) {
 }
 export function Historique({ contact, crm }) {
   const { api, reload } = crm;
+  const noms = { ...STATUTS, ...ETAPES_CLIENT, ...nomsEtapes(crm.etapes, false), ...nomsEtapes(crm.etapes, true) };
   const [lignes, setLignes] = useState(null);
   const [err, setErr] = useState('');
   const lire = useCallback(async () => { const r = await api.journal(contact.id); if (r.error) setErr(r.error); else { setLignes(r.data); setErr(''); } }, [api, contact.id]);
@@ -141,7 +142,7 @@ export function Historique({ contact, crm }) {
       <Saisie contact={contact} api={api} apres={apres} />
       <p className="ec-label">Historique</p>
       {err && <p className="ec-err" role="alert">{err}</p>}
-      {lignes && (lignes.length === 0 ? <p className="ec-note">Aucun échange noté.</p> : <ol className="cr-historique">{lignes.map((j) => <Evenement key={j.id} j={j} api={api} apres={apres} />)}</ol>)}
+      {lignes && (lignes.length === 0 ? <p className="ec-note">Aucun échange noté.</p> : <ol className="cr-historique">{lignes.map((j) => <Evenement key={j.id} j={j} api={api} apres={apres} noms={noms} />)}</ol>)}
     </>
   );
 }
@@ -165,7 +166,7 @@ export function FicheCrm({ crm, reloadAdmin, apercu }) {
   async function faire(p, ok = '') { setErr(''); setMsg(''); const r = await p; if (r.error) { setErr(r.error); return false; } setMsg(ok); await reload(); return true; }
   const changer = (s, motif) => { setPerte(false); return faire(api.statut(c.id, s, motif)); };
   const client = estClient(c);
-  const etapes = client ? ETAPES_CLIENT : ETAPES_PROSPECT;
+  const etapes = nomsEtapes(crm.etapes, client);
   const etape = etapeDe(c);
   const liste = `/gestion/crm?cat=${client ? 'clients' : 'prospects'}`;
   function avancer(k) {

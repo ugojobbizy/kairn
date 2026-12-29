@@ -20,6 +20,7 @@ export function apercuCrm() {
     { entreprise: 'Toiture Essai', telephone: '0600000008', origine: 'linkedin', statut: 'perdu', motif_perte: 'Trop cher', created_at: il(40) },
     { entreprise: 'Stop Exemple', telephone: '0600000009', origine: 'whatsapp', statut: 'perdu', ne_plus_contacter: true, created_at: il(15) },
   ].map((c) => ({ ...base, ...c, id: id() }));
+  let etapes = [];
   let journal = [
     { contact_id: 'c1', le: il(0, 1), type: 'demande', texte: 'Formulaire Meta « Installateurs ITE v2 »', source_table: 'meta', details: { Téléphone: '+33600000042', 'Qui rappelle les nouvelles demandes chez vous ?': 'moi', 'Combien de chantiers en plus pourriez-vous prendre par mois ?': '3 à 5', Campagne: 'KAIRN - ITE', Pub: 'S2-Un-ITE' } },
     { contact_id: 'c2', le: il(0, 5), type: 'demande', texte: 'Numéro laissé sur le site', source_table: 'leads_site', details: { Téléphone: '+33600000003', Page: '/leads', 'Arrivé par': 'Google → /leads' } },
@@ -32,7 +33,7 @@ export function apercuCrm() {
   const ecrire = (j) => { journal = [{ id: `j${Math.random()}`, le: new Date().toISOString(), details: {}, ...j }, ...journal]; };
   const dernier = (cid) => maj(cid, { dernier_echange: journal.filter((j) => j.contact_id === cid && !['statut', 'demande', 'client'].includes(j.type) && j.texte).sort((a, b) => b.le.localeCompare(a.le))[0]?.texte || null });
   return {
-    charger: async () => ({ contacts, rejets: [], etat: { ok_le: il(0), pubs_le: il(0) }, pubs: [
+    charger: async () => ({ contacts, etapes, rejets: [], etat: { ok_le: il(0), pubs_le: il(0) }, pubs: [
       { ad_id: 'a1', pub: 'S2-Un-ITE', campagne: 'KAIRN - ITE', campaign_id: 'k1', depense: 84.5 }, { ad_id: 'a2', pub: 'N1-Noir', campagne: 'KAIRN - ISO 1€', campaign_id: 'k2', depense: 41.2 }, { ad_id: 'a3', pub: 'C1-Recherche-ITE', campagne: 'KAIRN - ITE', campaign_id: 'k1', depense: 22 }] }),
     journal: async (cid) => ({ data: journal.filter((j) => j.contact_id === cid).sort((a, b) => b.le.localeCompare(a.le)) }),
     async creer(f) {
@@ -60,6 +61,12 @@ export function apercuCrm() {
       const c = contacts.find((x) => x.id === cid);
       ecrire({ contact_id: cid, type: 'statut', texte: null, details: { de: c.etape_client || 'onboarding', vers: etape } });
       maj(cid, { etape_client: etape });
+      return { ok: true };
+    },
+    enregistrerEtapes: async (l) => { etapes = [...etapes.filter((e) => !l.some((x) => x.cle === e.cle)), ...l]; return { ok: true }; },
+    async supprimerEtape(cle) {
+      if (contacts.some((c) => c.statut === cle || c.etape_client === cle)) return { error: 'Cette colonne contient encore des fiches : déplacez-les d’abord.' };
+      etapes = etapes.filter((e) => e.cle !== cle);
       return { ok: true };
     },
     rappeler: async (cid, oui) => { const le = new Date().toISOString(); maj(cid, oui ? { a_rappeler_le: le } : { a_rappeler_le: null, traite_le: le }); return { ok: true }; },
