@@ -1,4 +1,4 @@
-# Maquettes 3D des pages toiture, puis PAC, ITE et combles (style choisi par Ugo le 29/12/2026 : maquette bleue, sans crédit d'image).
+# Maquettes 3D des pages toiture, puis PAC, ITE, combles, solaire et fenêtres (style choisi par Ugo le 29/12/2026 : maquette bleue, sans crédit d'image).
 # Usage : /Applications/Blender.app/Contents/MacOS/Blender -b -P scenes.py -- <dossier> <largeur> <echantillons> [scene ...]
 import bpy, sys, math, random, json, os
 from mathutils import Vector, Matrix
@@ -562,6 +562,122 @@ def rampants():
     arbre(-3.05, 1.1, 2.0, 0, .55); buisson(3.05, 1.7, .32); buisson(2.95, -1.2, .26)
     return (0, 0, 1.45), 9.0, 1.12
 
+def panneau(m, x, v, h=.09, w=.58, l=.9):
+    """Panneau solaire posé sur le pan avant : x le long du faîtage (centre 0), v vers le bas depuis le faîtage."""
+    c = m.P(x, 0, m.H + m.f) + m.va * v + m.na * (.13 + h); ax = (m.u, m.va, m.na)
+    box(c, (w, l, .05), 'gris', .008, axes=ax); box(c + m.na * .022, (w - .04, l - .04, .02), 'nuit', .003, axes=ax)
+    for i in range(1, 4): box(c + m.na * .033 + m.u * (i / 4 - .5) * (w - .04), (.009, l - .05, .004), 'sale', 0, axes=ax)
+    for i in range(1, 6): box(c + m.na * .033 + m.va * (i / 6 - .5) * (l - .04), (w - .05, .009 if i != 3 else .022, .004), 'sale', 0, axes=ax)
+
+def rails(m, x0, x1, rangs):
+    for v in rangs:
+        for d in (-.24, .24):
+            c = m.P((x0 + x1) / 2, 0, m.H + m.f) + m.va * (v + d) + m.na * .165; box(c, (x1 - x0, .045, .045), 'acier', .005, axes=(m.u, m.va, m.na))
+
+def solaire():
+    ile(3.75, 3.3)
+    m = Maison((0, .5, 0), 4.0, 3.0, 2.0); r = (.66, 1.6); xs = [-1.7 + i * .61 for i in range(5)]
+    rails(m, -2.02, 1.08, r)
+    for i, x in enumerate(xs):
+        for j, v in enumerate(r):
+            if (i, j) in ((4, 0), (4, 1)): continue
+            panneau(m, x, v)
+    panneau(m, xs[4] + .03, r[1] - .04, .17)
+    p = m.T(.835, .62); couvreur(p, -X, 'accroupi', 1.3); corde(m, p, .9)
+    echelle(m.P(1.82, -2.8, 0), m.P(1.82, -1.72, 2.95), .5, X)
+    # panneaux en attente, debout contre un chevalet
+    c = V((-2.2, -1.95, 0)); box(c + Z * .06, (1.25, .72, .1), 'bois', .015)
+    for i in range(4):
+        q = c + V((0, -.2 + i * .13, .44)); ax = (X, V((0, .18, .984)), V((0, -.984, .18)))
+        box(q, (1.0, .64, .05), 'gris', .008, axes=ax); box(q + ax[2] * .022, (.96, .6, .02), 'nuit', .003, axes=ax)
+        if not i:
+            for k in range(1, 6): box(q + ax[2] * .034 + X * (k / 6 - .5) * .96, (.009, .59, .004), 'sale', 0, axes=ax)
+            for k in range(1, 4): box(q + ax[2] * .034 + ax[1] * (k / 4 - .5) * .6, (.95, .009, .004), 'sale', 0, axes=ax)
+    for k in (-1, 1): beam(c + V((k * .4, .3, .1)), c + V((k * .4, .38, .82)), .06, 'bois2')
+    arbre(-3.1, 1.2, 1.7, 0, .48); buisson(2.95, 1.6, .34); buisson(2.9, -1.2, .26)
+    return (0, 0, 1.35), 9.0, 1.12
+
+def voiture(x, y, c='bleu2'):
+    """Petite voiture, avant vers +x."""
+    o = V((x, y, 0)); prof = [(-.95, .2), (.95, .2), (.97, .46), (.62, .58), (-.88, .6), (-.97, .48)]; cab = [(-.8, .58), (.56, .58), (.24, .94), (-.55, .96)]
+    for pr, l, m_, b in ((prof, .42, c, .07), (cab, .35, c, .06)):
+        n = len(pr); vs = [o + X * a + Y * k * l + Z * h for k in (-1, 1) for a, h in pr]
+        obj('auto', vs, [tuple(range(n)), tuple(range(n, 2 * n))[::-1]] + [(i, n + i, n + (i + 1) % n, (i + 1) % n) for i in range(n)], [m_], bevel=b, seg=4)
+    for a0, a1, b0, b1 in ((-.68, -.17, -.5, -.17), (-.09, .42, -.09, .2)):
+        for k in (-1, 1):
+            vs = [o + X * a + Y * k * .357 + Z * h for a, h in ((a0, .64), (a1, .64), (b1, .88), (b0, .88))]; obj('vit', vs + [v + Y * k * .008 for v in vs], [(4, 5, 6, 7), (7, 6, 5, 4)], ['nuit'])
+    vs = [o + X * a + Y * k * .29 + Z * h for a, h in ((.525, .64), (.29, .905)) for k in (-1, 1)]; obj('pare', [v + V((.012, 0, .012)) for v in vs], [(0, 1, 3, 2), (2, 3, 1, 0)], ['nuit'])
+    for a in (-.58, .58):
+        for k in (-1, 1): cyl(o + V((a, k * .3, .2)), o + V((a, k * .435, .2)), .195, 'noir'); cyl(o + V((a, k * .43, .2)), o + V((a, k * .45, .2)), .1, 'gris')
+    for k in (-1, 1): ball(o + V((.93, k * .28, .43)), .07, 'laine2', (.5, 1, .7))
+
+def solairemaison():
+    """Autoconsommation : panneaux, onduleur et borne au mur, voiture en charge."""
+    ile(3.75, 3.3)
+    m = Maison((0, .7, 0), 4.2, 3.0, 2.0, fen=0, porte=False); m.porte(-1.45); m.fenetre('a', -.3, 1.12)
+    r = (.66, 1.6); rails(m, -1.6, 1.6, r)
+    for i in range(5):
+        for v in r: panneau(m, -1.22 + i * .61, v)
+    y = -m.D / 2; box(m.P(.95, y - .07, 1.42), (.42, .14, .52), 'blanc', .04); box(m.P(.95, y - .145, 1.5), (.2, .01, .12), 'nuit', .003); ball(m.P(1.08, y - .145, 1.3), .022, 'mousse2')
+    cyl(m.P(.95, y - .05, 1.66), m.P(.95, y - .05, 2.0), .025, 'nuit'); vol([m.P(.95, y - .05, 1.18), m.P(.98, y - .06, 1.02), m.P(1.45, y - .06, 1.02), m.P(1.5, y - .06, 1.16)], 'nuit', .02)
+    box(m.P(1.5, y - .07, 1.32), (.26, .14, .36), 'nuit', .05); ball(m.P(1.5, y - .145, 1.4), .03, 'mousse2')
+    box((.6, -1.75, .012), (3.1, 1.25, .03), 'chemin', .01); voiture(.75, -1.75)
+    vol([m.P(1.5, y - .13, 1.18), m.P(1.52, y - .3, .62), (1.3, -1.12, .28), (.75, -1.18, .3), (.36, -1.29, .5)], 'casque', .025)
+    arbre(-3.05, 1.3, 1.8, 0, .5); buisson(3.05, 1.7, .34); buisson(-2.4, -1.5, .3); buisson(3.0, -.6, .24)
+    return (0, 0, 1.35), 9.0, 1.12
+
+def cadre(c, w, h, m_='blanc', ax=(X, Y, Z), e=.1, ep=.08, vit='vitre', croix=False, poignee=False):
+    """Fenêtre à deux vantaux, sans mur : c = centre, w x h hors tout."""
+    ux, uy, uz = ax; c = V(c)
+    for k in (-1, 1): box(c + ux * k * (w / 2 - ep / 2), (ep, e, h), m_, .012, axes=ax); box(c + uz * k * (h / 2 - ep / 2), (w - 2 * ep + .01, e * .96, ep * .97), m_, .008, axes=ax)
+    box(c, (ep * 1.25, e * .92, h - 2 * ep + .01), m_, .008, axes=ax); box(c, (w - .04, .03, h - .04), vit, .004, axes=ax)
+    if croix: box(c + uz * h * .12, (w - 2 * ep + .01, e * .8, .045), m_, .006, axes=ax)
+    if poignee: box(c - uy * (e / 2 + .02), (.03, .04, .15), 'bleu', .008, axes=ax)
+
+def fenetres():
+    ile(3.75, 3.3)
+    m = Maison((0, .85, 0), 4.2, 2.8, 3.15, p=34, fen=0, porte=False); m.porte(-1.45)
+    for x in (-1.38, 0, 1.38): m.fenetre('a', x, 2.42, .54, .82)
+    y = -m.D / 2; x = .72
+    # ouverture vide : tableau et pièce sombre derrière
+    box(m.P(x, y + .0, 1.02), (1.12, .05, 1.1), 'mur2', .01); box(m.P(x, y - .012, 1.02), (.98, .05, .96), 'nuit', .004); box(m.P(x, y - .07, .46), (1.26, .2, .07), 'mur2', .015)
+    a = math.radians(9); ax = (X, V((0, math.cos(a), -math.sin(a))), V((0, math.sin(a), math.cos(a)))); q = m.P(x, y - .6, 1.1); cadre(q, .94, .92, 'blanc', ax, poignee=False)
+    for k in (-1, 1): couvreur(q + V((k * .93, -.02, -q.z)), X * -k, 'debout', 1.28)
+    # ancienne fenêtre en bois, déposée contre un tréteau
+    c = V((-2.55, -1.45, 0)); a = math.radians(-20); ax = (X, V((0, math.cos(a), math.sin(a))), V((0, -math.sin(a), math.cos(a))))
+    for k in (-1, 1): beam(c + V((k * .36, .52, .02)), c + V((k * .36, .22, .82)), .06, 'casque')
+    beam(c + V((-.46, .22, .8)), c + V((.46, .22, .8)), .07, 'casque')
+    cadre(c + V((0, .02, .5)), .94, .94, 'bois2', ax, .07, .075, 'parp', True)
+    # fenêtres neuves en attente sur chevalet
+    c = V((-1.05, -2.35, 0)); box(c + Z * .06, (1.05, .8, .1), 'bois', .015); a = math.radians(-12); ax = (X, V((0, math.cos(a), math.sin(a))), V((0, -math.sin(a), math.cos(a))))
+    for k in (-1, 1): beam(c + V((k * .34, .34, .1)), c + V((k * .34, .4, 1.0)), .06, 'bois2')
+    for i in range(3): cadre(c + V((0, .16 - i * .15, .56)), .86, .88, 'blanc', ax, .09)
+    arbre(-3.1, 1.3, 2.0, 0, .55); buisson(3.05, 1.7, .34)
+    return (0, 0, 1.75), 9.7, 1.12
+
+def fenetremur():
+    """Un mur, deux ouvertures : l'ancienne fenêtre en bois, la neuve en cours de pose, et les angles de profil sur la table."""
+    ile(3.75, 2.9)
+    y, e, H = .75, .42, 2.75; o = ((-1.35, 1.25), (1.05, 1.5)); z0, z1 = .8, 2.15; bords = [-2.5] + [v for c, w in o for v in (c - w / 2, c + w / 2)] + [2.5]
+    box((0, y, z0 / 2), (5.0, e, z0), 'mur', .01); box((0, y, (z1 + H) / 2), (5.0, e, H - z1), 'mur', .01)
+    for i in (0, 2, 4): box(((bords[i] + bords[i + 1]) / 2, y, (z0 + z1) / 2), (bords[i + 1] - bords[i], e, z1 - z0 + .01), 'mur', 0)
+    box((0, y, H + .06), (5.12, .66, .12), 'bleu', .03)
+    for c, w in o: box((c, y - .26, z0 - .02), (w + .2, .3, .08), 'mur2', .015)
+    zc, h = (z0 + z1) / 2 + .02, z1 - z0 - .04
+    cadre((-1.35, y - .08, zc), 1.23, h, 'bois2', e=.09, ep=.09, vit='parp', croix=True)
+    cadre((1.05, y - .08, zc), 1.48, h, 'blanc', e=.13, ep=.1, poignee=True)
+    box((1.05, y - .2, z1 + .15), (1.62, .24, .27), 'bleu2', .05)
+    h_ = couvreur((2.42, -.12, 0), Y * .62 - X, 'debout', 1.5); g = V(h_[0]); d = V((-.62, .75, .05)).normalized(); cyl(g - d * .08, g + d * .2, .055, 'casque', .04); cyl(g + d * .2, g + d * .34, .014, 'nuit'); beam(g + V((0, 0, -.02)), g + V((0, -.02, -.2)), .07, 'nuit')
+    # table et angles de profil : PVC, aluminium, bois
+    t = V((-.75, -1.35, 0)); box(t + Z * .66, (2.0, .72, .08), 'bois', .015)
+    for a in (-1, 1):
+        for b in (-1, 1): beam(t + V((a * .82, b * .26, 0)), t + V((a * .82, b * .26, .63)), .07, 'bois2')
+    for i, c in enumerate(('blanc', 'nuit', 'bois2')):
+        q = t + V((-.66 + i * .62, 0, .7)); box(q + V((0, 0, .07)), (.46, .17, .13), c, .015); box(q + V((-.165, 0, .29)), (.128, .178, .44), c, .015); box(q + V((.06, 0, .31)), (.33, .05, .36), 'vitre', .004)
+    box((1.6, -1.6, .17), (.6, .34, .3), 'bleu', .04); beam((1.38, -1.6, .38), (1.82, -1.6, .38), .05, 'nuit')
+    buisson(2.55, -1.75, .24); buisson(-3.05, -.3, .28)
+    return (0, 0, 1.15), 8.4, 1.12
+
 def camera(cible, ortho, ratio, az=-58, el=27):
     sc = bpy.context.scene; cd = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cd); sc.collection.objects.link(co); sc.camera = co
     a, e = math.radians(az), math.radians(el); d = V((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e)))
@@ -583,7 +699,7 @@ def lumiere():
     except Exception as x: print('CPU', x)
     sc.render.film_transparent = True; sc.view_settings.view_transform = 'Standard'; sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'
 
-SCENES = dict(toiture=village, fuite=fuite, refection=refection, etancheite=etancheite, charpente=charpente, mousse=mousse, facade=facade, pac=pac, pacint=pacint, ite=ite, itemur=itemur, combles=combles, rampants=rampants)
+SCENES = dict(toiture=village, fuite=fuite, refection=refection, etancheite=etancheite, charpente=charpente, mousse=mousse, facade=facade, pac=pac, pacint=pacint, ite=ite, itemur=itemur, combles=combles, rampants=rampants, solaire=solaire, solairemaison=solairemaison, fenetres=fenetres, fenetremur=fenetremur)
 positions = {}
 for nom, fn in SCENES.items():
     if WANT and nom not in WANT: continue

@@ -11,8 +11,8 @@ import { PRETES } from './v3/leads/thematiques.js';
 
 // Axe toiture (29/12/2026) : page dédiée, partagée avec ses pages par chantier.
 const estToiture = (t) => t.code === 'TOITURE';
-// Même style maquette 3D, étendu le 29/12/2026 (Ugo) aux pages PAC, ITE et combles.
-const estMaison = (t) => ['PAC', 'ITE', 'COMBLES'].includes(t.code);
+// Même style maquette 3D, étendu le 29/12/2026 (Ugo) aux pages PAC, ITE, combles, panneaux solaires et fenêtres.
+const estMaison = (t) => ['PAC', 'ITE', 'COMBLES', 'PPV', 'MENUISERIE'].includes(t.code);
 
 // Préchargement : le code d'une page part dès que la souris passe sur son lien (ou que le doigt le touche),
 // pour qu'elle s'affiche sans attente au clic. Mêmes fichiers que les lazyPage ci-dessous (Vite ne les charge qu'une fois).

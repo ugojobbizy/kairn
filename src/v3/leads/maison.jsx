@@ -21,12 +21,15 @@ import './leads.css';
 import './toiture.css';
 
 // Pages PAC, ITE et combles en maquettes 3D (Ugo, 29/12/2026 : « étends ce style aux pages combles, PAC et ITE »).
+// Panneaux solaires et fenêtres ajoutés le même jour (« oui, les deux ») : prix fixe, sans tarif de première commande.
 // Design seulement : tous les textes viennent de contenus.js et de lead-page.jsx, les prix de produits.js.
 // Les alertes du haut de page sont des exemples.
 const VUES = {
   'leads-pompe-a-chaleur': { noms: ['pac', 'pacint'], alertes: [['Chaudière fioul à changer', 'Mérignac · 33700'], ['Maison chauffée au gaz', 'Angers · 49000']] },
   'leads-isolation-thermique-exterieur': { noms: ['ite', 'itemur'], long: true, alertes: [['Murs en brique à isoler', 'Saint-Quentin · 02100'], ['Façade à isoler', 'Dijon · 21000']] },
   'leads-isolation-combles': { noms: ['combles', 'rampants'], alertes: [['Combles perdus à isoler', 'Besançon · 25000'], ['Rampants à isoler', 'Limoges · 87000']] },
+  'leads-panneaux-solaires': { noms: ['solaire', 'solairemaison'], long: true, alertes: [['Toit en tuiles, plein sud', 'Montauban · 82000'], ['Facture à réduire', 'Nîmes · 30000']] },
+  'leads-fenetres-menuiserie': { noms: ['fenetres', 'fenetremur'], long: true, alertes: [['5 fenêtres à changer', 'Angers · 49000'], ['Simple vitrage', 'Rouen · 76000']] },
 };
 const ins = (v) => v.replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
 
@@ -49,12 +52,14 @@ export default function MaisonPage({ slug }) {
   const prix = prixDe(t);
   const mini = prixMin(produit);
   const palier = palierTexte(produit);
-  const ensuite = `Ensuite, ${prixHT(prix)}${produit.palier ? `, ou ${prixHT(produit.palier.prix)} dès ${produit.palier.des} contacts` : ''}.`;
+  // Prix fixe (solaire, fenêtres) ou prix d'appel à la première commande (PAC, ITE, combles).
+  const fixe = mini === prix;
+  const ensuite = fixe ? '' : `Ensuite, ${prixHT(prix)}${produit.palier ? `, ou ${prixHT(produit.palier.prix)} dès ${produit.palier.des} contacts` : ''}. `;
   const href = commandeHref(t);
   const g = GUIDES[slug];
   const proches = t.proches.map(parSlug).filter((p) => p.pret);
   const franches = [
-    ['Combien, et combien au minimum ?', `${mini} €`, 'HT le contact, 1re commande', `${ensuite} Le prix est le même dans tous les départements, publicité comprise. Vous payez les contacts livrés, sur bon de commande, par virement. La première commande se fait dès ${MINIMUM} contacts, soit ${MINIMUM * mini} € HT.`],
+    ['Combien, et combien au minimum ?', `${mini} €`, fixe ? 'HT le contact' : 'HT le contact, 1re commande', `${ensuite}Le prix est le même dans tous les départements, publicité comprise. Vous payez les contacts livrés, sur bon de commande, par virement. La première commande se fait dès ${MINIMUM} contacts, soit ${MINIMUM * mini} € HT.`],
     ['C’est vraiment que pour moi ?', '1 seul', 'professionnel : vous', t.exclusif],
     ['Et si le contact ne va pas ?', 'Remplacé', 'si doublon ou hors zone', 'Vous le signalez depuis votre espace client. Après vérification, il est remplacé par un nouveau contact. Ce sont les deux seuls cas.'],
     ['Je suis engagé ?', '0 €', 'd’abonnement', `Aucun engagement : vous testez dès ${MINIMUM} contacts et vous arrêtez quand vous voulez.`],
@@ -81,7 +86,9 @@ export default function MaisonPage({ slug }) {
             </div>
             <div className="tt-bande"><div className="wrap">
               <dl className="tt-faits">
-                <div><dt>Dès {prixHT(mini)}</dt><dd>à la 1re commande, puis {prixHT(prix).replace(/ /g, '\u00a0')}</dd></div>
+                {fixe
+                  ? <div><dt>{prixHT(prix)}</dt><dd>le contact, publicité comprise</dd></div>
+                  : <div><dt>Dès {prixHT(mini)}</dt><dd>à la 1re commande, puis {prixHT(prix).replace(/ /g, '\u00a0')}</dd></div>}
                 <div><dt>{MINIMUM} contacts</dt><dd>pour commencer, sans abonnement</dd></div>
                 <div><dt>0 € de pub</dt><dd>c’est Kairn qui la paie</dd></div>
                 <div><dt>1 seul pro</dt><dd>reçoit le contact : vous</dd></div>
@@ -96,7 +103,7 @@ export default function MaisonPage({ slug }) {
                 <p className="tt-chapo">{t.qualif}</p>
                 <ul className="tt-champs">
                   <li><Check /><span>Nom, téléphone, e-mail et code postal</span></li>
-                  {t.champs.map(([k, v]) => <li key={k}><Check /><span><b>{k}</b> : {v.charAt(0).toLowerCase() + v.slice(1)}</span></li>)}
+                  {t.champs.map(([k, v]) => <li key={k}><Check /><span><b>{k}</b> : {/^.[a-zà-ÿ]/.test(v) ? v.charAt(0).toLowerCase() + v.slice(1) : v}</span></li>)}
                   <li><Check /><span>La preuve de consentement : date et heure, texte coché à votre nom, source, mention RGPD</span></li>
                 </ul>
                 <p className="tt-petit">Les questions se règlent avec vous avant le lancement.</p>
@@ -135,7 +142,7 @@ export default function MaisonPage({ slug }) {
             <div className="wrap">
               <h2>Combien coûte un lead {t.motTitre}&nbsp;?</h2>
               <p className="tt-intro">{t.prixTexte}</p>
-              <Calcul prix={mini} note={`Calculé au prix de la première commande (${prixHT(mini)}). ${ensuite}`} />
+              <Calcul prix={mini} note={fixe ? `Calculé à ${prixHT(prix)} le contact.` : `Calculé au prix de la première commande (${prixHT(mini)}). ${ensuite}`} />
             </div>
           </section>
 

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MINIMUM } from './thematiques.js';
 
-// Pièces communes aux pages leads « maquette 3D » : toiture.jsx (5 pages) et maison.jsx (PAC, ITE, combles).
+// Pièces communes aux pages leads « maquette 3D » : toiture.jsx (5 pages) et maison.jsx (PAC, ITE, combles, solaire, fenêtres).
 
 export function Riche({ v }) {
   if (typeof v === 'string') return v;
@@ -26,10 +26,14 @@ const MAQUETTES = {
   itemur: 'Maquette d’un mur en coupe : parpaing, isolant chevillé, treillis, enduit',
   combles: 'Maquette d’une maison au toit ouvert : un souffleur isole les combles perdus depuis son camion',
   rampants: 'Maquette de combles aménagés : isolant posé entre les chevrons, plaques de plâtre d’un côté',
+  solaire: 'Maquette d’une maison : un installateur attaché pose des panneaux solaires sur le toit',
+  solairemaison: 'Maquette d’une maison équipée : panneaux sur le toit, onduleur et borne au mur, voiture en charge',
+  fenetres: 'Maquette d’une maison : deux poseurs présentent une fenêtre neuve devant l’ouverture, l’ancienne est déposée',
+  fenetremur: 'Maquette d’un mur : ancienne fenêtre en bois à gauche, fenêtre neuve à droite, angles de profil PVC, aluminium et bois sur une table',
 };
 export const IMAGE = { fuite: 'fuite', refection: 'refection', etancheite: 'etancheite', charpente: 'charpente', demoussage: 'mousse', ravalement: 'facade' };
 // Image des pages leads qui ont leur maquette (liens entre pages).
-export const VIGNETTE = { 'leads-toiture': 'refection', 'leads-pompe-a-chaleur': 'pac', 'leads-isolation-thermique-exterieur': 'ite', 'leads-isolation-combles': 'combles', 'leads-ravalement-facade': 'facade' };
+export const VIGNETTE = { 'leads-toiture': 'refection', 'leads-pompe-a-chaleur': 'pac', 'leads-isolation-thermique-exterieur': 'ite', 'leads-isolation-combles': 'combles', 'leads-ravalement-facade': 'facade', 'leads-panneaux-solaires': 'solaire', 'leads-fenetres-menuiserie': 'fenetres' };
 const src = (nom, w) => `/v2/toiture/${nom}-${w}.webp`;
 
 export function Maquette({ nom, sizes, tot, vide, classe }) {

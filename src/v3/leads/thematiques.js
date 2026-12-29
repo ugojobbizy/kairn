@@ -41,7 +41,7 @@ export const THEMATIQUES = [
     "court": "Panneaux solaires",
     "label": "Leads panneaux solaires",
     "resume": "Des propriétaires qui veulent produire leur propre électricité avec des panneaux solaires.",
-    "maj": "2026-12-08",
+    "maj": "2026-12-29",
     "title": "Leads panneaux solaires exclusifs à 35 € HT · Kairn",
     "description": "Leads photovoltaïque exclusifs : des propriétaires qui ont demandé à être rappelés pour poser des panneaux solaires. 35 € HT le contact, sans engagement."
   },
@@ -150,7 +150,7 @@ export const THEMATIQUES = [
     "court": "Fenêtres et menuiserie",
     "label": "Leads fenêtres et menuiserie",
     "resume": "Des propriétaires qui veulent remplacer leurs fenêtres, portes ou volets.",
-    "maj": "2026-12-08",
+    "maj": "2026-12-29",
     "title": "Leads fenêtres et menuiserie exclusifs à 25 € HT · Kairn",
     "description": "Leads menuiserie exclusifs : des propriétaires qui ont demandé à être rappelés pour changer leurs fenêtres, portes ou volets. 25 € HT, sans engagement."
   },
