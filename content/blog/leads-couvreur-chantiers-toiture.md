@@ -80,7 +80,7 @@ C'est le premier canal pour les urgences. Une fiche complète (zone d'interventi
 
 ### 2. Les prescripteurs
 
-Agences immobilières, syndics de copropriété, notaires, assureurs, mais aussi plombiers, menuisiers et installateurs solaires qui montent sur les toits sans les refaire. Chacun croise des toitures à reprendre. Un prescripteur se gagne avec un chantier bien fait et un rappel rapide quand il vous envoie quelqu'un. C'est lent, mais ces demandes ne sont partagées avec personne.
+Agences immobilières, syndics de copropriété, notaires, assureurs, mais aussi plombiers, menuisiers et installateurs solaires qui montent sur les toits sans les refaire. Chacun croise des toitures à reprendre. Un prescripteur se gagne avec un chantier bien fait et un rappel rapide quand il vous envoie quelqu'un. C'est lent, mais ces demandes ne sont partagées avec personne. Ces mêmes confrères peuvent aussi vous confier des chantiers en [sous-traitance de couverture](/blog/sous-traitance-couverture-toiture).
 
 ### 3. Les plateformes de mise en relation
 
@@ -92,7 +92,7 @@ Vous payez un contact de particulier qui a rempli une demande pour des travaux d
 
 ### 5. Votre propre publicité
 
-Une campagne Meta (Facebook, Instagram) avec un formulaire, ou une campagne Google sur « couvreur + ville ». Vous gardez la main et les contacts sont à vous seul, mais il faut du temps pour régler les campagnes, et le coût par contact varie beaucoup selon la zone et la saison. C'est souvent le bon canal pour une entreprise qui a déjà un volume régulier et quelqu'un pour s'en occuper.
+Une campagne Meta (Facebook, Instagram) avec un formulaire, ou une campagne Google sur « couvreur + ville ». Vous gardez la main et les contacts sont à vous seul, mais il faut du temps pour régler les campagnes, et le coût par contact varie beaucoup selon la zone et la saison. C'est souvent le bon canal pour une entreprise qui a déjà un volume régulier et quelqu'un pour s'en occuper. Ce que font les autres couvreurs, chiffres à l'appui, est dans [notre analyse de 386 publicités de toiture](/blog/publicite-couvreur).
 
 ## Prix d'un lead toiture : comment juger une offre
 
@@ -175,7 +175,7 @@ Un lead toiture n'est qu'une demande de rappel. Il devient un chantier si vous l
 
 **6. Sur place, montrez ce que vous voyez.** Photos du toit sur votre téléphone, explication de l'état de la couverture et de ce qui se passe si on attend. Un client qui a vu les photos de son propre toit comprend le devis.
 
-**7. Relancez le devis.** Un premier rappel quelques jours après l'envoi, un second une à deux semaines plus tard. Notez chaque relance.
+**7. Envoyez un devis clair, puis relancez.** La structure est dans [notre exemple de devis de couvreur](/blog/devis-couvreur-exemple). Un premier rappel quelques jours après l'envoi, un second une à deux semaines plus tard. Notez chaque relance.
 
 Nous avons détaillé le délai, le nombre d'appels et le script dans [notre guide pour rappeler un lead de rénovation](/blog/rappeler-un-lead-renovation). La logique vaut pour la toiture.
 

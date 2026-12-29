@@ -163,7 +163,7 @@ Votre main-d'œuvre atteint 41 250 € à la mi-octobre. À partir de ce jour, v
 
 Une fois installé, la question devient celle du planning. Trois sources s'offrent à vous :
 
-- **Votre réseau d'ancien salarié** : clients satisfaits, entreprises générales, menuisiers et charpentiers qui ont besoin d'un couvreur en sous-traitance. Attention : en sous-traitance, votre décennale doit couvrir ces travaux, et votre client devient une entreprise, ce qui change vos factures.
+- **Votre réseau d'ancien salarié** : clients satisfaits, entreprises générales, menuisiers et charpentiers qui ont besoin d'un couvreur en sous-traitance. Attention : en sous-traitance, l'entreprise qui vous engage vous demandera souvent une attestation d'assurance qui couvre ces travaux, et votre client devient une entreprise, ce qui change vos factures.
 - **Votre visibilité locale** : fiche d'établissement, photos de chantiers, avis de vrais clients. Lent mais gratuit.
 - **Les demandes entrantes** : des particuliers qui ont eux-mêmes demandé un couvreur, après une recherche ou une publicité.
 

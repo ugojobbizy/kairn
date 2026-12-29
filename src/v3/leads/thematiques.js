@@ -80,7 +80,7 @@ export const THEMATIQUES = [
     "court": "Toiture",
     "label": "Leads toiture",
     "resume": "Des propriétaires qui veulent refaire, réparer ou isoler leur toiture.",
-    "maj": "2026-12-08",
+    "maj": "2026-12-29",
     "title": "Leads toiture exclusifs pour couvreurs à 30 € HT · Kairn",
     "description": "Leads toiture exclusifs : des propriétaires qui ont demandé un couvreur pour leur couverture, charpente ou zinguerie. 30 € HT le contact, sans engagement."
   },

@@ -454,3 +454,6 @@ html.is-embed, html.is-embed body { background: transparent; }
 @media (max-width: 760px) { .v2 .ld-guide-cols { grid-template-columns: 1fr; gap: 32px; } .v2 .ld-prix-t { font-size: 14px; } .v2 .ld-prix-t th, .v2 .ld-prix-t td { padding: 12px 8px; } }
 .v2 #guide .ld-h3 { margin: 0 0 18px; }
 .v2 #guide .sec-head { margin-bottom: 36px; }
+
+/* Air entre l'introduction et les cartes de la section « Types de chantiers » (29/12/2026). */
+.v2 #chantiers .sec-head { margin-bottom: 36px; }

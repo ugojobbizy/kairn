@@ -87,8 +87,10 @@ const LEGAL_ICO = ['phone', 'message', 'user', 'badge', 'scale', 'shield'];
 const LECTURES_RENOV = ['prix-lead-pompe-a-chaleur-isolation-photovoltaique-2026', 'lead-exclusif-ou-mutualise', 'rappeler-un-lead-renovation', 'demarchage-telephonique-renovation-energetique-2026', 'trouver-des-clients-renovation-sans-demarchage'];
 function lectures(t) {
   const voulus = t.groupe === 'renovation' ? LECTURES_RENOV : [];
-  const liste = POSTS.filter((p) => p.servicePage === `/${t.slug}` || (t.parent && p.servicePage === `/${t.parent}`) || voulus.includes(p.slug));
-  return liste.slice(0, 4);
+  // Les articles du métier d'abord, tous (8 au plus) ; les articles communs complètent jusqu'à 4 (29/12/2026).
+  const propres = POSTS.filter((p) => p.servicePage === `/${t.slug}`).slice(0, 8);
+  const autres = POSTS.filter((p) => !propres.includes(p) && ((t.parent && p.servicePage === `/${t.parent}`) || voulus.includes(p.slug)));
+  return [...propres, ...autres.slice(0, Math.max(0, 4 - propres.length))];
 }
 
 export default function LeadPage({ slug }) {
@@ -247,6 +249,24 @@ export default function LeadPage({ slug }) {
               </div>
             </div>
           </section>
+
+          {/* ── Types de chantiers (29/12/2026, page toiture) : seulement si la page a une liste « travaux » ── */}
+          {t.travaux && (
+            <section className="band ld-band" id="chantiers">
+              <div className="wrap">
+                <Reveal className="sec-head sec-head-left">
+                  <p className="eyebrow">Types de chantiers</p>
+                  <h2 className="h2">{t.travauxTitre[0]} <span className="serif grad-text">{t.travauxTitre[1]}</span></h2>
+                  <p>{t.travauxIntro}</p>
+                </Reveal>
+                <Reveal>
+                  <ol className="ld-choix">
+                    {t.travaux.map(([h, d], i) => <li key={h}><span className="ld-choix-n">{i + 1}</span><div><h3>{h}</h3><p>{d}</p></div></li>)}
+                  </ol>
+                </Reveal>
+              </div>
+            </section>
+          )}
 
           {/* ── Comment ça marche : 4 étapes illustrées ── */}
           <section className="band ld-band" id="production">

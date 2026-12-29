@@ -765,6 +765,29 @@ export const CONTENUS = {
       ]
     ],
     "exclusif": "Un toit ne se chiffre pas depuis le trottoir : il faut monter, regarder, mesurer. Quand la même demande est envoyée à cinq couvreurs, quatre se déplacent pour rien. Avec un lead exclusif, votre visite a un sens, et le propriétaire n’a qu’un seul couvreur à recevoir.",
+    "travauxTitre": [
+      "Quels chantiers de toiture",
+      "pouvez-vous recevoir ?"
+    ],
+    "travauxIntro": "Vous choisissez les travaux avant le lancement. La campagne et les questions du formulaire sont réglées sur ces travaux.",
+    "travaux": [
+      [
+        "Réparation et fuite",
+        "Infiltration, tuiles cassées ou envolées, faîtage à reprendre. Le propriétaire est pressé : c’est la demande à rappeler en premier, le jour même."
+      ],
+      [
+        "Réfection de couverture",
+        "Toit ancien, tuiles poreuses, ardoises à remplacer. Le plus gros chantier, et celui qui se gagne avec une visite et des photos."
+      ],
+      [
+        "Zinguerie et gouttières",
+        "Gouttières percées, descentes, chéneaux, abergements de cheminée. Un chantier court, qui ouvre souvent sur l’état du reste du toit."
+      ],
+      [
+        "Charpente",
+        "Bois abîmé, affaissement, renfort avant une réfection. À recevoir seulement si vous avez l’équipe et l’assurance pour la structure."
+      ]
+    ],
     "marcheTitre": [
       "Une toiture",
       "entre deux régimes."
@@ -834,6 +857,14 @@ export const CONTENUS = {
     "prixTexte": "30 € HT le contact. Paiement sur bon de commande, par virement. Kairn paie la publicité : vous payez les contacts livrés.",
     "faq": [
       [
+        "Où acheter des leads pour couvreur ?",
+        "Chez un fournisseur qui écrit noir sur blanc trois choses : à combien d’entreprises le contact est envoyé, son prix, et ce qui se passe pour un doublon ou un contact hors zone. Chez Kairn, un lead couvreur est envoyé à une seule entreprise, coûte 30 € HT, et se teste dès 10 contacts sans engagement."
+      ],
+      [
+        "Comment fonctionne la génération de leads pour un couvreur ?",
+        "Une publicité Facebook ou Instagram sur la toiture est diffusée dans vos départements. Le propriétaire intéressé remplit un formulaire : nature des travaux, type de couverture, urgence, coordonnées. Vous recevez la fiche et vous le rappelez. Kairn crée la campagne, la paie et la règle ; vous payez au contact livré."
+      ],
+      [
         "Combien coûte un lead toiture ?",
         "30 € HT le contact. Kairn paie la publicité, vous ne payez que les contacts livrés, sans abonnement. Première commande dès 10 contacts."
       ],
@@ -860,6 +891,10 @@ export const CONTENUS = {
       [
         "Un lead toiture est-il vendu à plusieurs couvreurs ?",
         "Non. Chaque contact est envoyé à un seul couvreur et n’est jamais revendu. Un doublon ou un contact hors de votre zone est remplacé après vérification."
+      ],
+      [
+        "Lead toiture ou chantier en sous-traitance : quelle différence ?",
+        "En sous-traitance, une autre entreprise a signé le client et vous paie la pose. Avec un lead, le propriétaire devient votre client : vous faites la visite, le devis et la facture à votre nom, et vous gardez la marge du chantier. En échange, la signature dépend de vous."
       ],
       [
         "Garantissez-vous des chantiers signés ?",
