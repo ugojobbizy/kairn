@@ -80,7 +80,7 @@ export default async function handler(req, res) {
       `E-mail : ${email}`,
       `Téléphone : ${telephone}`,
       thematique && `Thématique : ${thematique}`,
-      volume && `Volume par semaine : ${volume}`,
+      volume && `${thematique === 'TOITURE' && /^\/commander/.test(row.page || '') ? 'Nombre de contacts, en tout' : 'Volume par semaine'} : ${volume}`,
       row.zone && `Zone : ${row.zone}`,
       siret && `SIRET : ${siret}`,
       row.page && `Détail : ${row.page}`,

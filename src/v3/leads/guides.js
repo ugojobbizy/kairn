@@ -69,7 +69,7 @@ export const GUIDES = {
       ['De quand date la couverture, et en quoi est-elle faite ?', 'Tuiles, ardoise, zinc ou bac acier : vous savez si le chantier est pour vous.'],
       ['Avez-vous déclaré un sinistre à votre assurance ?', 'Le calendrier dépend alors de l’expert, et le devis doit suivre son format.'],
       ['Quelle est la hauteur de la maison, et l’accès pour un échafaudage ?', 'Rue étroite, véranda, jardin clos : c’est un poste important du prix.'],
-      ['Souhaitez-vous isoler en même temps ?', 'Toit ouvert, c’est le moment le moins coûteux pour y penser.'],
+      ['Êtes-vous propriétaire de la maison ?', 'C’est le propriétaire qui signe le devis du toit.'],
     ],
     objections: [
       ['« Je veux juste réparer »', 'Chiffrez la réparation honnêtement, et à côté la réfection, avec les photos qui justifient l’une ou l’autre.'],

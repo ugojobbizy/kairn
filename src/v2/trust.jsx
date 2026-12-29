@@ -80,6 +80,7 @@ const FOUNDER_PHOTO = '/v2/ugo.jpg';
 const AUDIT_COPY = {
   audit: { eyebrow: 'Réservation', h: 'Réservez votre', i: 'audit offert.', lead: '30 minutes en visio. Un court formulaire, puis choisissez votre créneau.', founder: 'Fondateur de Kairn. Il mène tous les appels découverte.', pills: ['Sans engagement', 'Prospects exclusifs', 'Plan d’action offert'] },
   appel: { eyebrow: 'Audit', h: 'Votre audit offert,', i: 'en 30 minutes.', lead: '30 minutes en visio. Votre métier, votre zone, le volume qu’il vous faut : vous saurez s’il vaut mieux qu’on vous fournisse des leads ou qu’on pilote votre campagne. Laissez votre numéro, puis choisissez un créneau.', founder: 'Fondateur de Kairn. C’est lui que vous aurez en visio.', pills: ['Sans engagement', 'Le fondateur, pas un commercial', 'Une campagne réelle montrée'] },
+  toiture: { eyebrow: 'On en parle', h: 'Une question', i: 'avant de commander ?', lead: 'Vos chantiers, vos départements, le nombre de contacts : on cale tout en 30 minutes. Le prix ne change pas, il est sur cette page. Laissez votre numéro, puis choisissez un créneau.', founder: 'Fondateur de Kairn. C’est lui que vous aurez en visio.', pills: ['Sans engagement', 'Le fondateur, pas un commercial', 'Prix déjà affiché'] },
 };
 
 export function AuditHeader({ variant = 'audit' }) {

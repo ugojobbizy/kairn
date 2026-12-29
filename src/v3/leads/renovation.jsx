@@ -14,7 +14,7 @@ import '../v3.css';
 import '../police.css';
 import './leads.css';
 
-const METIERS = PRETES.filter((t) => t.groupe === 'renovation' && produitDe(t));
+const METIERS = PRETES.filter((t) => t.groupe === 'renovation' && produitDe(t) && !t.parent);
 const conditions = (p) => {
   if (p.palier) return `à la première commande ou dès ${p.palier.des} contacts, sinon ${prixHT(p.prix)}`;
   if (p.premiere) return `à la première commande, puis ${prixHT(p.prix)}`;

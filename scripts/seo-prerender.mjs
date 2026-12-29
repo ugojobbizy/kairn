@@ -130,7 +130,7 @@ const leadLines = PRETES.map((t) => {
   return `- [${t.label}](${SITE_URL}/${t.slug}) : ${t.resume.charAt(0).toLowerCase()}${t.resume.slice(1)} ${prix ? `${prix} € HT le contact${palTxt(t)}.` : 'Prix sur devis.'}`;
 });
 // Prix publiés (thématiques à prix fixe) et articles comparatifs (avis côté pro, comparatifs de plateformes).
-const leadPrix = PRETES.filter((t) => prixDe(t)).map((t) => `${t.label.replace(/^Leads /, '')} ${prixDe(t)} € HT le contact${palTxt(t)}`).join(', ');
+const leadPrix = PRETES.filter((t) => prixDe(t) && !t.parent).map((t) => `${t.label.replace(/^Leads /, '')} ${prixDe(t)} € HT le contact${palTxt(t)}`).join(', ');
 const comparatifs = POSTS.filter((p) => /-avis-|avis-pro|comment-choisir|exclusif-ou-mutualise|meilleurs-fournisseurs/.test(p.slug));
 const llms = `# Kairn
 
@@ -194,8 +194,8 @@ const leadFull = PRETES.filter((t) => CONTENUS[t.slug]).map((t) => {
   const c = CONTENUS[t.slug];
   const prix = prixDe(t);
   const faq = (c.faq || []).map(([q, a]) => `**${plain(q)}**\n${plain(a)}`).join('\n\n');
-  const g = GUIDES[t.slug];
-  const guide = g && `### Premier appel\n\n${g.appel.map(([q, a]) => `- ${q} ${a}`).join('\n')}\n\n### Objections\n\n${g.objections.map(([q, a]) => `- ${q} : ${a}`).join('\n')}`;
+  const g = GUIDES[t.slug] || (c.appel && { appel: c.appel, objections: [] });
+  const guide = g && `### Premier appel\n\n${g.appel.map(([q, a]) => `- ${q} ${a}`).join('\n')}\n\n${g.objections.length ? '### Objections\n\n' : ''}${g.objections.map(([q, a]) => `- ${q} : ${a}`).join('\n')}`;
   return [`## ${t.label}`, `Adresse : ${SITE_URL}/${t.slug}`, `Prix : ${prix ? `${prix} € HT le contact${palTxt(t)}` : 'sur devis'}`, c.chapo, c.definition && `Définition : ${c.definition}`, c.qualif, guide, faq && `### Questions fréquentes\n\n${faq}`].filter(Boolean).map(plain).join('\n\n');
 });
 const postFull = POSTS.map((p) => {

@@ -7,7 +7,7 @@ import { CGV_VERSION, CONTACT_EMAIL, WHATSAPP_NUMBER, whatsappUrl } from '../con
 import { PhoneReveal } from '../lib/phone.jsx';
 import { PRODUITS, CONTENU_CONTACT } from './produits.js';
 import { THEMATIQUES_DEVIS } from './leads/codes.js';
-import ZonePicker, { zoneDepuisTexte, MIN_DEPARTEMENTS } from './zone-picker.jsx';
+import ZonePicker, { zoneDepuisTexte, zoneValeur, MIN_DEPARTEMENTS } from './zone-picker.jsx';
 import '../v2/v2.css';
 import './v3.css';
 import { suivre } from '../lib/track.js';
@@ -23,11 +23,14 @@ const THEMATIQUES = [
   ...THEMATIQUES_DEVIS.map((t) => [t.code, t.nom]),
   ['Autre', 'Autre métier'],
 ];
+// Chantiers de toiture (29/12/2026) : on sait enfin ce que demande chaque couvreur. Partent dans le champ « page » de la demande (e-mail et Telegram).
+const CHANTIERS_TOIT = ['Fuite et réparation', 'Réfection de couverture', 'Étanchéité', 'Charpente', 'Démoussage', 'Ravalement'];
+const CONTENU_TOIT = ['Nom, téléphone, e-mail et code postal', 'Propriétaire ou locataire', 'Travaux, couverture et urgence'];
 const VOLUMES = ['10', '50', '100', '200', '+ de 200']; // test dès 10 (Ugo, 04/12/2026)
 
 // Promesses déjà validées par Ugo (produits.js GARANTIES, chapôs des pages leads) : rien de neuf ici.
 const GARANTIES_OD = [
-  ['Exclusif', 'Chaque contact part chez un seul installateur : vous.'],
+  ['Exclusif', 'Chaque contact part chez un seul professionnel : vous.'],
   ['Remplacé', 'Un doublon ou un contact hors de votre zone est remplacé.'],
   ['Sans engagement', 'Dès 10 contacts. Vous arrêtez quand vous voulez.'],
   ['Rien à payer en ligne', 'Bon de commande, puis virement.'],
@@ -46,21 +49,24 @@ function Check() {
 
 // send : envoi personnalisé (espace client) ; par défaut, POST /api/commande.
 export function OrderForm({ initial = {}, onDone, compact = false, send }) {
-  const [f, setF] = useState({ souhait: 'leads', societe: '', nom: '', email: '', telephone: '', thematique: '', volume: '', zone: '', siret: '', website: '', ...initial });
+  const [f, setF] = useState({ souhait: 'leads', societe: '', nom: '', email: '', telephone: '', thematique: '', volume: '', zone: '', siret: '', website: '', chantiers: [], ...initial });
   const [state, setState] = useState('idle');
   const [error, setError] = useState('');
   // Zone choisie sur la carte (30/10/2026) ; son libellé part dans le champ zone de la demande.
-  const [zone, setZone] = useState(() => zoneDepuisTexte(initial.zone));
+  const [zone, setZone] = useState(() => (initial.thematique === 'TOITURE' && !initial.zone ? zoneValeur('departements', []) : zoneDepuisTexte(initial.zone))); // un couvreur choisit sa zone : pas de France entière par défaut
   const set = (k) => (e) => setF((x) => ({ ...x, [k]: e.target.value }));
   const pick = (k, v) => setF((x) => ({ ...x, [k]: v }));
   const leads = f.souhait === 'leads';
+  const toit = leads && !send && f.thematique === 'TOITURE';
 
   async function submit(e) {
     e.preventDefault();
     setError('');
     if (leads && !f.thematique) { setError('Choisissez une thématique.'); return; }
     if (!zone.valide) { setError(zone.mode === 'departements' ? `Choisissez ${MIN_DEPARTEMENTS} départements au moins.` : 'Choisissez au moins une zone sur la carte.'); return; }
-    const demande = { ...f, zone: zone.libelle };
+    const { chantiers, ...reste } = f;
+    const demande = { ...reste, zone: zone.libelle };
+    const detail = toit ? [chantiers.join(', '), f.volume && `${f.volume} contacts en tout`].filter(Boolean).map((x) => ` · ${x}`).join('') : '';
     setState('sending');
     try {
       if (send) {
@@ -72,7 +78,7 @@ export function OrderForm({ initial = {}, onDone, compact = false, send }) {
       const r = await fetch('/api/commande', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...demande, page: window.location.pathname, source: getSource(), ...(leads ? { cgv: CGV_VERSION } : {}) }),
+        body: JSON.stringify({ ...demande, page: `${window.location.pathname}${detail}`, source: getSource(), ...(leads ? { cgv: CGV_VERSION } : {}) }),
       });
       const data = await r.json().catch(() => ({}));
       if (!r.ok) {
@@ -127,9 +133,20 @@ export function OrderForm({ initial = {}, onDone, compact = false, send }) {
           {THEMATIQUES.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
         </select>
       </label>
+      {toit && (
+        <fieldset className="od-field">
+          <legend>Chantiers voulus</legend>
+          <div className="od-chips">
+            {CHANTIERS_TOIT.map((v) => {
+              const on = f.chantiers.includes(v);
+              return <button type="button" key={v} className={`od-chip${on ? ' is-on' : ''}`} aria-pressed={on} onClick={() => pick('chantiers', on ? f.chantiers.filter((x) => x !== v) : [...f.chantiers, v])}>{v}</button>;
+            })}
+          </div>
+        </fieldset>
+      )}
       {leads && (
         <fieldset className="od-field">
-          <legend>Volume souhaité par semaine</legend>
+          <legend>{toit ? 'Nombre de contacts pour cette commande' : 'Volume souhaité par semaine'}</legend>
           <div className="od-chips">
             {VOLUMES.map((v) => (
               <button type="button" key={v} className={`od-chip${f.volume === v ? ' is-on' : ''}`} aria-pressed={f.volume === v} onClick={() => pick('volume', v)}>{v}</button>
@@ -151,7 +168,8 @@ export default function OrderPage() {
   useV2Favicon();
   const [params] = useSearchParams();
   const t = params.get('thematique');
-  const initial = THEMATIQUES.some(([code]) => code === t && code !== 'Autre') ? { thematique: t } : {};
+  const chantier = CHANTIERS_TOIT.find((c) => c === params.get('chantier'));
+  const initial = THEMATIQUES.some(([code]) => code === t && code !== 'Autre') ? { thematique: t, ...(chantier ? { chantiers: [chantier] } : {}) } : {};
   return (
     <MotionConfig reducedMotion="user">
       <div className="v2 v3">
@@ -181,7 +199,7 @@ export default function OrderPage() {
 
                 <div className="od-box">
                   <p className="od-box-t">Dans chaque contact</p>
-                  <p className="od-box-d">{CONTENU_CONTACT.join(' · ')}</p>
+                  <p className="od-box-d">{(initial.thematique === 'TOITURE' ? CONTENU_TOIT : CONTENU_CONTACT).join(' · ')}</p>
                   <ul className="od-guar">
                     {GARANTIES_OD.map(([t, d]) => <li key={t}><span className="od-ck"><Check /></span><div><b>{t}</b><p>{d}</p></div></li>)}
                   </ul>

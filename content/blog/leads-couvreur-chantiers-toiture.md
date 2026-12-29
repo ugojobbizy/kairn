@@ -62,7 +62,7 @@ Toutes les demandes de toiture ne se traitent pas de la même façon. Avant de c
 | **Projet de réfection** | Couverture à refaire, zinguerie usée, mousse et tuiles poreuses | Semaines à mois | La confiance, la visite, la clarté du devis | Publicité avec formulaire, leads, prescripteurs |
 | **Projet combiné** | Réfection avec isolation des rampants, sarking, fenêtres de toit, pose de panneaux | Mois | Le conseil, le financement, vos qualifications | Leads qualifiés, partenariats (installateurs solaires, menuisiers) |
 
-Les urgences arrivent par la recherche : la personne tape « couvreur » et le nom de sa ville, et appelle le premier qui répond. Les projets de réfection, eux, mûrissent : la personne sait depuis des mois que son toit fatigue, et passe à l'action quand quelque chose la déclenche (une tache au plafond, une vente, une publicité qui tombe au bon moment). C'est sur ce deuxième type que les leads et la publicité sont les plus utiles, parce qu'ils vont chercher des gens qui n'appelaient encore personne.
+Les urgences arrivent par la recherche : la personne tape « couvreur » et le nom de sa ville, et appelle le premier qui répond. Les projets de réfection, eux, mûrissent : la personne sait depuis des mois que son toit fatigue, et passe à l'action quand quelque chose la déclenche (une tache au plafond, une vente, une publicité qui tombe au bon moment). C'est sur ce deuxième type que les leads et la publicité sont les plus utiles, parce qu'ils vont chercher des gens qui n'appelaient encore personne. Ils captent aussi les fuites que le propriétaire laisse traîner, une bassine sous la tache.
 
 ## Les 5 canaux pour un couvreur, comparés
 
@@ -187,7 +187,8 @@ Si vous voulez des demandes de toiture sans démarcher, c'est le problème que K
 
 - Kairn crée et paie les publicités Meta diffusées dans votre zone. Vous payez au contact reçu.
 - Chaque contact est **envoyé à un seul couvreur**. Votre visite a un sens.
-- La fiche indique la nature des travaux (réfection, fuite, zinguerie, charpente), le type de couverture (tuiles, ardoise, zinc, bac acier), l'urgence et le statut de propriétaire. Vous savez qui rappeler en premier.
+- Vous choisissez vos chantiers : [fuite et réparation](/leads-reparation-toiture), réfection, [étanchéité](/leads-etancheite-toiture), charpente, [démoussage](/leads-demoussage-toiture), [ravalement](/leads-ravalement-facade).
+- La fiche indique la nature des travaux, le type de couverture (tuiles, ardoise, zinc, bac acier), l'urgence et le statut de propriétaire. Vous savez qui rappeler en premier.
 - Le prix est de **30 € HT le contact**. Un test est possible dès **10 contacts**, sans engagement ni abonnement.
 - Un contact hors zone ou en doublon que vous signalez est remplacé après vérification.
 

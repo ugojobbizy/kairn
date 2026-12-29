@@ -9,6 +9,9 @@ import KairnHomeV3 from './v3/home.jsx';
 import SeoManager from './seo-manager.jsx';
 import { PRETES } from './v3/leads/thematiques.js';
 
+// Axe toiture (29/12/2026) : page dédiée, partagée avec ses pages par chantier.
+const estToiture = (t) => t.code === 'TOITURE';
+
 // Préchargement : le code d'une page part dès que la souris passe sur son lien (ou que le doigt le touche),
 // pour qu'elle s'affiche sans attente au clic. Mêmes fichiers que les lazyPage ci-dessous (Vite ne les charge qu'une fois).
 const PRECHARGE = [
@@ -27,7 +30,7 @@ const PRECHARGE = [
   ['/blog', () => import('./v2/blog-index.jsx')],
   ['/leads', () => import('./v3/leads/leads-index.jsx')],
   ['/calculateur-cout-par-chantier', () => import('./v3/leads/calculateur.jsx')],
-  ...PRETES.map((t) => [`/${t.slug}`, () => import('./v3/leads/lead-page.jsx')]),
+  ...PRETES.map((t) => [`/${t.slug}`, estToiture(t) ? () => import('./v3/leads/toiture.jsx') : () => import('./v3/leads/lead-page.jsx')]),
 ];
 function usePrechargement() {
   useEffect(() => {
@@ -75,6 +78,7 @@ const BordeauxPage = lazyPage(() => import('./v2/bordeaux-page.jsx'));
 const BlogIndex = lazyPage(() => import('./v2/blog-index.jsx'));
 const LeadsIndex = lazyPage(() => import('./v3/leads/leads-index.jsx'));
 const LeadPage = lazyPage(() => import('./v3/leads/lead-page.jsx'));
+const ToiturePage = lazyPage(() => import('./v3/leads/toiture.jsx'));
 const RenovationPage = lazyPage(() => import('./v3/leads/renovation.jsx'));
 const CalculateurPage = lazyPage(() => import('./v3/leads/calculateur.jsx'));
 const EmbedCalculateur = lazyPage(() => import('./v3/leads/calculateur.jsx').then((m) => ({ default: m.EmbedCalculateur })));
@@ -155,7 +159,7 @@ export function Shell() {
         <Route path="/leads-renovation-energetique" element={<RenovationPage />} />
         <Route path="/calculateur-cout-par-chantier" element={<CalculateurPage />} />
         <Route path="/embed/calculateur" element={<EmbedCalculateur />} />
-        {PRETES.map((t) => <Route key={t.slug} path={`/${t.slug}`} element={<LeadPage slug={t.slug} />} />)}
+        {PRETES.map((t) => <Route key={t.slug} path={`/${t.slug}`} element={estToiture(t) ? <ToiturePage key={t.slug} slug={t.slug} /> : <LeadPage slug={t.slug} />} />)}
         <Route path="/presentation-pac" element={<PresentationPac />} />
         <Route path="/onboarding/admin" element={<OnboardingAdmin />} />
         <Route path="/onboarding/:token" element={<Onboarding />} />

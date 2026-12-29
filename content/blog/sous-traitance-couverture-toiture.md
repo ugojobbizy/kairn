@@ -137,7 +137,7 @@ Kairn est l'un de ces canaux. Avec les [leads toiture](/leads-toiture) :
 
 - Kairn paie la publicité dans vos départements ;
 - chaque propriétaire a demandé lui-même à être rappelé, et n'est envoyé qu'à vous ;
-- la fiche dit s'il s'agit d'une fuite, d'une réfection, de zinguerie ou de charpente ;
+- vous choisissez vos chantiers : [fuite et réparation](/leads-reparation-toiture), réfection, [étanchéité](/leads-etancheite-toiture), charpente, [démoussage](/leads-demoussage-toiture) ou [ravalement](/leads-ravalement-facade) ;
 - 30 € HT le contact, dès 10 contacts, sans abonnement ni engagement ;
 - un doublon ou un contact hors zone que vous signalez est remplacé après vérification.
 

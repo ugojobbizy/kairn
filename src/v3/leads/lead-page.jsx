@@ -9,6 +9,7 @@ import { CONTACT_EMAIL } from '../../config.js';
 import { PhoneReveal, CallButton } from '../../lib/phone.jsx';
 import { GARANTIES, prixHT, prixMin, prixCourt, palierTexte } from '../produits.js';
 import { prixDe, produitDe, commandeHref, parSlug, MINIMUM } from './thematiques.js';
+import { Fil } from './fil.jsx';
 import Guide from './guide.jsx';
 import { CONTENUS } from './contenus.js';
 import { POSTS } from '../../blog/generated/index.js';
@@ -37,17 +38,7 @@ function Riche({ v }) {
     : <React.Fragment key={i}>{m[0]}</React.Fragment>));
 }
 
-export function Fil({ items }) {
-  return (
-    <nav className="ld-fil" aria-label="Fil d’Ariane">
-      <ol>
-        {items.map(([label, to], i) => (
-          <li key={label}>{to && i < items.length - 1 ? <Link to={to}>{label}</Link> : <span aria-current="page">{label}</span>}</li>
-        ))}
-      </ol>
-    </nav>
-  );
-}
+export { Fil };
 
 // Départements fictifs des notifications animées.
 const DEPS = ['33', '31', '44', '69', '13', '59', '35', '64'];
