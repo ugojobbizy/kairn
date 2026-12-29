@@ -10,6 +10,7 @@ import { Apporteurs, FicheApporteur, Parametres } from './apporteurs.jsx';
 import { Crm } from './crm.jsx';
 import { FicheCrm } from './crm-fiche.jsx';
 import { useCrm, nbAFaire } from './crm-db.js';
+import { useMails } from './mails.jsx';
 
 // Kairn Monitor (suivi des campagnes Meta), ouvert depuis le menu (Ugo, 29/10/2026).
 const MONITOR_URL = 'https://kairn-monitor.vercel.app';
@@ -431,6 +432,7 @@ function Leads({ data, apercu }) {
 function Shell({ session, apercu }) {
   const data = useAdminData(apercu);
   const crm = useCrm(apercu);
+  const mails = useMails(apercu);
   const [open, setOpen] = useState(false);
   const attente = (data.litiges || []).filter((g) => g.statut === 'en_attente').length;
   const aValider = (data.commandes || []).filter((c) => c.user_id && !c.bdc_numero && ['nouvelle', 'en_cours'].includes(c.statut)).length;
@@ -453,7 +455,8 @@ function Shell({ session, apercu }) {
     return () => clearInterval(i);
   }, [apercu]);
   const aLancer = (data.commandes || []).filter((c) => c.user_id && c.type !== 'shop' && c.statut !== 'refusee' && ['recue', 'preparation'].includes(c.etape)).length;
-  const nDemandes = nbAFaire(crm.contacts);
+  // Le CRM compte aussi les réponses aux mails de démarchage qui attendent un clic.
+  const nDemandes = nbAFaire(crm.contacts) + mails.n;
   const alertes = attente + nTickets + aLancer + nCandidatures + nDemandes;
   useEffect(() => { document.title = alertes ? `(${alertes}) Kairn Admin` : 'Kairn Admin'; }, [alertes]);
   const MENU = [
@@ -502,7 +505,7 @@ function Shell({ session, apercu }) {
         <Routes>
           <Route path="tickets" element={<TicketsAdmin data={data} apercu={apercu} onCount={setNTickets} />} />
           <Route index element={<Dashboard data={data} tickets={nTickets} crm={crm} />} />
-          <Route path="crm" element={<Crm data={data} crm={crm} />} />
+          <Route path="crm" element={<Crm data={data} crm={crm} mails={mails} />} />
           <Route path="crm/:id" element={<FicheCrm crm={crm} reloadAdmin={data.reload} apercu={apercu} />} />
           <Route path="demandes" element={<Navigate to="/gestion/crm" replace />} />
           <Route path="campagnes" element={<Campagnes data={data} apercu={apercu} />} />

@@ -7,6 +7,7 @@ import { nomsEtapes, teinte, estClient, etapeDe, demandeEnAttente, ORIGINES, MET
 import { FormulaireFiche } from './crm-fiche.jsx';
 import { MenuColonne, NouvelleColonne, gestionColonnes } from './crm-colonnes.jsx';
 import { BoutonRappel, IcoTel } from './crm-rappel.jsx';
+import { Mails } from './mails.jsx';
 import './crm.css';
 
 // CRM d'Ugo dans Kairn Admin (07/12/2026). Les demandes du site et des pubs Kairn arrivent seules, le démarchage se note dans la fiche.
@@ -20,8 +21,9 @@ const VUES = {
 const origine = (c) => (c.origine === 'meta' && c.campagne ? c.campagne : ORIGINES[c.origine] || c.origine);
 const sansAccent = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 
-export function Crm({ data, crm }) {
+export function Crm({ data, crm, mails }) {
   const [params, setParams] = useSearchParams();
+  const enMails = params.get('cat') === 'mails';
   const cat = params.get('cat') === 'clients' ? 'clients' : 'prospects';
   const vues = VUES[cat];
   const vue = vues.some(([k]) => k === params.get('vue')) ? params.get('vue') : 'a_faire';
@@ -34,20 +36,25 @@ export function Crm({ data, crm }) {
   const n = nbAFaire(liste);
   const client = cat === 'clients';
   // Changer de catégorie garde la vue (À faire, tableau, liste) et vide les filtres : les étapes ne sont pas les mêmes.
-  const choisir = (k) => { setNouveau(false); setParams((p) => { const q = new URLSearchParams(); if (p.has('apercu')) q.set('apercu', ''); q.set('cat', k); q.set('vue', vue); return q; }, { replace: true }); };
+  const choisir = (k) => { setNouveau(false); setParams((p) => { const q = new URLSearchParams(); if (p.has('apercu')) q.set('apercu', ''); q.set('cat', k); if (k !== 'mails') q.set('vue', vue); return q; }, { replace: true }); };
+  // Une conversation ouverte est dans l'adresse : le bouton Retour du téléphone ramène à la liste.
+  const ouvrirMail = (id) => setParams((p) => { const q = new URLSearchParams(p); if (id) q.set('mail', id); else q.delete('mail'); return q; });
   return (
     <>
       <header className="ec-head ec-head-row">
-        <div><h1>CRM</h1><p>{client ? 'Vos clients signés : où en est chaque campagne, et qui rappeler.' : 'Les demandes entrantes et les pros que vous démarchez, jusqu’à la signature.'}</p></div>
-        <button type="button" className="ec-btn" onClick={() => setNouveau((x) => !x)}>{nouveau ? 'Fermer' : client ? 'Nouveau client' : 'Nouveau prospect'}</button>
+        <div><h1>CRM</h1><p>{enMails ? 'Les installateurs qui ont répondu à vos mails : tout l’échange, et de quoi leur écrire.' : client ? 'Vos clients signés : où en est chaque campagne, et qui rappeler.' : 'Les demandes entrantes et les pros que vous démarchez, jusqu’à la signature.'}</p></div>
+        {!enMails && <button type="button" className="ec-btn" onClick={() => setNouveau((x) => !x)}>{nouveau ? 'Fermer' : client ? 'Nouveau client' : 'Nouveau prospect'}</button>}
       </header>
       <div className="cr-cats" role="group" aria-label="Catégorie">{[['prospects', 'Prospects'], ['clients', 'Clients']].map(([k, t]) => {
         const r = parCat[k].filter(aRappeler).length;
-        return <button type="button" key={k} aria-pressed={cat === k} className={`is-${k}${cat === k ? ' is-on' : ''}`} onClick={() => choisir(k)}><b>{t}</b><span>{contacts ? parCat[k].length : '·'}</span>{r > 0 && <em>{r} à rappeler</em>}</button>;
-      })}</div>
+        return <button type="button" key={k} aria-pressed={!enMails && cat === k} className={`is-${k}${!enMails && cat === k ? ' is-on' : ''}`} onClick={() => choisir(k)}><b>{t}</b><span>{contacts ? parCat[k].length : '·'}</span>{r > 0 && <em>{r} à rappeler</em>}</button>;
+      })}
+        <button type="button" aria-pressed={enMails} className={`is-mails${enMails ? ' is-on' : ''}`} onClick={() => choisir('mails')}><b>Mails</b>{mails.n > 0 && <em>{mails.n} à répondre</em>}</button>
+      </div>
       {error && <p className="ec-err" role="alert">{error}</p>}
       {etat?.erreur && <p className="cr-alerte" role="alert"><b>Pubs Meta : la dernière lecture a échoué.</b> {etat.erreur}{etat.ok_le && ` Dernière réussite : ${dateHeure(etat.ok_le)}.`}</p>}
       {rejets.length > 0 && <div className="cr-alerte" role="alert"><b>{rejets.length} demande{rejets.length > 1 ? 's' : ''} non rangée{rejets.length > 1 ? 's' : ''}.</b><ul>{rejets.slice(0, 5).map((r) => <li key={r.id}>{dateHeure(r.le)} · {r.source_table} {r.source_id} · {r.motif}</li>)}</ul></div>}
+      {enMails ? <Mails mails={mails} contact={params.get('mail')} ouvrir={ouvrirMail} /> : <>
       {nouveau && <FormulaireFiche key={cat} creation client={client} api={api} onFait={async (id) => { await reload(); aller(id); }} />}
       <div className="ec-tabs">{vues.map(([k, t]) => (
         <button type="button" key={k} className={vue === k ? 'is-on' : ''} onClick={() => setParams((p) => { p.set('vue', k); return p; }, { replace: true })}>{t}{k === 'a_faire' && n > 0 && <b>{n}</b>}</button>
@@ -57,6 +64,7 @@ export function Crm({ data, crm }) {
           : vue === 'pipeline' ? <Pipeline key={cat} contacts={liste} client={client} crm={crm} aller={aller} />
             : vue === 'campagnes' ? <Campagnes crm={crm} data={data} />
               : <AFaire contacts={liste} client={client} crm={crm} />}
+      </>}
     </>
   );
 }
