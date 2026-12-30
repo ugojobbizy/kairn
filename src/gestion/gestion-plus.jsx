@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { db, THEMES, ETAPES, euro, dateFr, dateHeure, errMsg, appareilHeaders, lierFormulaire } from '../espace/db.js';
+import { telFr } from './crm-db.js';
 import { PRODUITS } from '../v3/produits.js';
 import { CATEGORIES } from '../support/categories.js';
 
@@ -136,7 +137,7 @@ export function Campagnes({ data, apercu }) {
       <div className="gp-clients">
         {parClient.map(({ uid, client, list }) => (
           <section className="ec-card gp-client" key={uid}>
-            <header><b>{client?.societe || list[0].societe || 'Client'}</b><span>{[client?.prenom, client?.telephone, list[0].email].filter(Boolean).join(' · ')}</span></header>
+            <header><b>{client?.societe || list[0].societe || 'Client'}</b><span>{[client?.prenom, telFr(client?.telephone), list[0].email].filter(Boolean).join(' · ')}</span></header>
             {list.map((c0) => {
               const c = { ...c0, etape: c0.etape || 'recue' };
               const k = Math.max(0, ETAPES.findIndex(([e]) => e === c.etape));

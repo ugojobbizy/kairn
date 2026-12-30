@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-do
 import { DndContext, DragOverlay, MouseSensor, pointerWithin, useDraggable, useDroppable, useSensor, useSensors } from '@dnd-kit/core';
 import { euro, dateFr, dateHeure } from '../espace/db.js';
 import { statsClient } from './clients.jsx';
-import { nomsEtapes, teinte, estClient, etapeDe, demandeEnAttente, ORIGINES, METIERS, MOTIFS_PERTE, aRappeler, aRelancer, rdvDuJour, nbAFaire, jourFr, jourLocal, lienTel, lienWhatsApp, nomContact, titreContact, chercheFiche } from './crm-db.js';
+import { nomsEtapes, teinte, estClient, etapeDe, demandeEnAttente, ORIGINES, METIERS, MOTIFS_PERTE, aRappeler, aRelancer, rdvDuJour, nbAFaire, jourFr, jourLocal, lienTel, lienWhatsApp, nomContact, telFr, titreContact, chercheFiche } from './crm-db.js';
 import { FormulaireFiche } from './crm-fiche.jsx';
 import { MenuColonne, NouvelleColonne, gestionColonnes } from './crm-colonnes.jsx';
 import { BoutonRappel, IcoTel } from './crm-rappel.jsx';
@@ -140,7 +140,7 @@ function Tous({ contacts, recherche, client, crm, aller, params, setParams }) {
               <tbody>{rows.slice(0, 300).map((c) => (
                 <tr key={c.id} className={aRappeler(c) ? 'cr-ligne-rappel' : ''} onClick={() => aller(c.id)}>
                   <td><Link to={`/gestion/crm/${c.id}`} onClick={(e) => e.stopPropagation()}><b>{titreContact(c)}</b></Link><small className="ec-block">{[c.entreprise && nomContact(c), c.ville].filter(Boolean).join(' · ')}</small></td>
-                  <td>{c.telephone ? <a href={lienTel(c.telephone)} onClick={(e) => e.stopPropagation()}>{c.telephone}</a> : '·'}</td>
+                  <td>{c.telephone ? <a href={lienTel(c.telephone)} onClick={(e) => e.stopPropagation()}>{telFr(c.telephone)}</a> : '·'}</td>
                   <td>{c.metiers.join(', ') || '·'}</td>
                   <td><span className={`cr-st is-${etapeDe(c)}`}>{recherche && estClient(c) ? 'Client · ' : ''}{noms[estClient(c)][etapeDe(c)]}</span>{c.ne_plus_contacter && <small className="ec-block cr-stop">Ne plus contacter</small>}</td>
                   <td className="ec-wrap">{c.dernier_contact_le && <small>{dateFr(c.dernier_contact_le)}</small>}<span className="cr-echange">{c.dernier_echange || (c.dernier_contact_le ? '' : '·')}</span></td>

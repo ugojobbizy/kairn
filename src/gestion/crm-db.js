@@ -52,11 +52,13 @@ export function chercheFiche(q) {
     return mots.length > 0 && mots.every((m) => texte.includes(m) || (/^\d{3,}$/.test(m) && tel.includes(m)));
   };
 }
+// À l'écran : 06 09 09 09 09 (Ugo, 30/12/2026). La base garde le numéro tel quel ; un numéro étranger ou incomplet s'affiche sans changement.
+export const telFr = (t) => { const n = String(t || '').replace(/[^\d+]/g, '').replace(/^(\+|00)330?/, '0'); return /^0[1-9]\d{8}$/.test(n) ? n.replace(/(\d\d)(?=\d)/g, '$1 ') : t; };
 export const lienTel = (t) => `tel:${String(t).replace(/[^\d+]/g, '')}`;
 // Numéro au format international pour wa.me : 06… devient 336…
 export const lienWhatsApp = (t) => { const n = String(t).replace(/[^\d+]/g, ''); return `https://wa.me/${n.startsWith('+') ? n.slice(1) : n.startsWith('00') ? n.slice(2) : n.replace(/^0/, '33')}`; };
 export const nomContact = (c) => [c.prenom, c.nom].filter(Boolean).join(' ');
-export const titreContact = (c) => c.entreprise || nomContact(c) || c.telephone || c.email || 'Sans nom';
+export const titreContact = (c) => c.entreprise || nomContact(c) || telFr(c.telephone) || c.email || 'Sans nom';
 
 // À rappeler : demande entrante pas encore traitée, ou bouton « À rappeler » allumé à la main (a_rappeler_le).
 export const demandeEnAttente = (c) => Boolean(c.demande_le) && (!c.traite_le || c.traite_le < c.demande_le);

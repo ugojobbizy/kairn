@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { db, THEMES, MOTIFS, LITIGE_STATUTS, SUIVI, TVA, euro, dateFr, dateHeure, appareilHeaders } from '../espace/db.js';
 import { TagApporteur } from './apporteurs.jsx';
 import { Historique } from './crm-fiche.jsx';
-import { confirmerSuppressionClient } from './crm-db.js';
+import { confirmerSuppressionClient, telFr } from './crm-db.js';
 
 // Clients de Kairn Admin (Ugo, 30/10/2026 : « visualiser tous mes clients et avoir une fiche sur eux avec toutes les infos,
 // le nombre de leads achetés, le montant dépensé, les encours, les factures réglées, celles à régler »).
@@ -151,7 +151,7 @@ export function Clients({ data, apercu }) {
                 {rows.map(({ c, s }) => (
                   <tr key={c.user_id} onClick={() => navigate(`/gestion/clients/${c.user_id}`)}>
                     <td><b>{c.societe}</b>{(s.preCommandes > 0 || s.litAttente > 0) && <small className="ec-block">{[s.preCommandes && `${s.preCommandes} pré-commande à valider`, s.litAttente && `${s.litAttente} litige en attente`].filter(Boolean).join(' · ')}</small>}</td>
-                    <td>{c.prenom || '·'}<small className="ec-block">{c.telephone || ''}</small></td>
+                    <td>{c.prenom || '·'}<small className="ec-block">{telFr(c.telephone) || ''}</small></td>
                     <td className="ec-num">{s.livres}</td>
                     <td className="ec-num">{s.resteALivrer || '·'}</td>
                     <td className="ec-num"><b>{euro(s.engage)}</b></td>
@@ -262,7 +262,7 @@ export function FicheClient({ data, crm, apercu }) {
           ) : (
             <dl className="ec-dl ec-dl-1">
               <div><dt>Contact</dt><dd>{c.prenom || '·'}</dd></div>
-              <div><dt>Téléphone</dt><dd>{c.telephone ? <a href={`tel:${c.telephone.replace(/\s/g, '')}`}>{c.telephone}</a> : '·'}</dd></div>
+              <div><dt>Téléphone</dt><dd>{c.telephone ? <a href={`tel:${c.telephone.replace(/\s/g, '')}`}>{telFr(c.telephone)}</a> : '·'}</dd></div>
               <div><dt>E-mail</dt><dd>{email ? <a href={`mailto:${email}`}>{email}</a> : '·'}</dd></div>
               <div><dt>SIRET</dt><dd>{c.siret ? <a href={`https://annuaire-entreprises.data.gouv.fr/etablissement/${c.siret.replace(/\s/g, '')}`} target="_blank" rel="noopener noreferrer">{c.siret}</a> : '·'}</dd></div>
               <div><dt>Alertes</dt><dd>{apercu ? 'E-mail' : [extra.prefs?.alerte_email && 'E-mail', extra.prefs?.alerte_push && `Mobile (${extra.push} appareil${extra.push > 1 ? 's' : ''})`, extra.prefs?.webhook_url && 'Webhook CRM'].filter(Boolean).join(' · ') || 'Aucune'}</dd></div>

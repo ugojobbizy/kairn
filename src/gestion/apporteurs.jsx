@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { db, THEMES, euro, dateFr, dateHeure, errMsg, appareilHeaders } from '../espace/db.js';
+import { telFr } from './crm-db.js';
 import { STATUTS_COMMISSION, CLASSE_COMMISSION } from '../apporteur/statuts.js';
 import { libelleForme, ibanLisible, manquesKairn, siretValide, VERSION_CONTRAT } from '../apporteur/contrat.js';
 import { telechargerReleve } from '../apporteur/telecharger.js';
@@ -139,7 +140,7 @@ function OnboardingsAValider({ prospects, apporteurs, reload, setMsg, setErr, ap
               <td>{dateHeure(p.onb_le)}</td>
               <td>{nomAp(apporteurs.find((a) => a.id === p.apporteur_id))}</td>
               <td className="ec-wrap"><b>{p.societe}</b><small className="ec-block">{[p.ville, p.siret].filter(Boolean).join(' · ') || 'SIRET non donné'}</small></td>
-              <td>{[p.onb.prenom, p.onb.nom].filter(Boolean).join(' ')}<small className="ec-block"><a href={`tel:${p.onb.telephone}`}>{p.onb.telephone}</a></small><small className="ec-block">{p.onb.email}</small></td>
+              <td>{[p.onb.prenom, p.onb.nom].filter(Boolean).join(' ')}<small className="ec-block"><a href={`tel:${p.onb.telephone}`}>{telFr(p.onb.telephone)}</a></small><small className="ec-block">{p.onb.email}</small></td>
               <td className="ec-wrap">{(p.onb.thematiques || []).map((t) => LIB_METIER[t] || t).join(', ') || '·'}<small className="ec-block">{[p.onb.departements, p.onb.volume].filter(Boolean).join(' · ')}</small>{p.onb.message && <small className="ec-block">« {p.onb.message} »</small>}</td>
               <td><input className="ec-input" style={{ width: 90 }} inputMode="decimal" placeholder="plus tard" value={commission[p.id] || ''} onChange={(e) => setCommission((x) => ({ ...x, [p.id]: e.target.value }))} /></td>
               <td style={{ whiteSpace: 'nowrap' }}><button type="button" className="ec-btn" disabled={busy === p.id} onClick={() => valider(p)}>{busy === p.id ? 'Ouverture…' : 'Valider et ouvrir'}</button> <button type="button" className="ec-btn-ghost" onClick={() => refuser(p)}>Refuser</button></td>
@@ -178,7 +179,7 @@ function ProspectsATraiter({ prospects, apporteurs, reload, setMsg, setErr }) {
                 <td>{nomAp(apporteurs.find((a) => a.id === p.apporteur_id))}</td>
                 <td className="ec-wrap"><b>{p.societe}</b><small className="ec-block">{[p.ville, p.siret].filter(Boolean).join(' · ') || '·'}</small>{p.note && <small className="ec-block">{p.note}</small>}
                   {doublons.length > 0 && <small className="ec-block ec-err" style={{ margin: 0 }}>Aussi déclarée : {doublons.map((q) => `${nomAp(apporteurs.find((a) => a.id === q.apporteur_id))} le ${dateHeure(q.declare_le)}`).join(', ')}</small>}</td>
-                <td>{p.contact || '·'}{p.telephone && <small className="ec-block"><a href={`tel:${p.telephone}`}>{p.telephone}</a></small>}</td>
+                <td>{p.contact || '·'}{p.telephone && <small className="ec-block"><a href={`tel:${p.telephone}`}>{telFr(p.telephone)}</a></small>}</td>
                 <td style={{ whiteSpace: 'nowrap' }}><button type="button" className="ec-btn" onClick={() => traiter(p, 'accepte')}>Accepter</button> <button type="button" className="ec-btn-ghost" onClick={() => traiter(p, 'refuse')}>Refuser</button></td>
               </tr>
             );
@@ -336,7 +337,7 @@ export function Apporteurs({ data, apercu }) {
                 <tr key={x.id}>
                   <td>{dateHeure(x.created_at)}</td>
                   <td><b>{[x.prenom, x.nom].filter(Boolean).join(' ')}</b>{x.societe && <small className="ec-block">{x.societe}{x.siret ? ` · ${x.siret}` : ''}</small>}</td>
-                  <td>{x.telephone ? <a href={`tel:${x.telephone}`}>{x.telephone}</a> : '·'}<small className="ec-block">{x.email}</small></td>
+                  <td>{x.telephone ? <a href={`tel:${x.telephone}`}>{telFr(x.telephone)}</a> : '·'}<small className="ec-block">{x.email}</small></td>
                   <td className="ec-wrap">{x.message || '·'}</td>
                   <td style={{ whiteSpace: 'nowrap' }}><button type="button" className="ec-btn" disabled={busy === x.id} onClick={() => valider(x)}>{busy === x.id ? 'Ouverture…' : 'Valider'}</button> <button type="button" className="ec-btn-ghost" onClick={() => refuser(x)}>Refuser</button></td>
                 </tr>
@@ -470,7 +471,7 @@ export function FicheApporteur({ data, apercu }) {
           <h2>Coordonnées</h2>
           <dl className="ec-dl ec-dl-1">
             <div><dt>Société</dt><dd>{x.societe || '·'}</dd></div>
-            <div><dt>Téléphone</dt><dd>{x.telephone ? <a href={`tel:${x.telephone}`}>{x.telephone}</a> : '·'}</dd></div>
+            <div><dt>Téléphone</dt><dd>{x.telephone ? <a href={`tel:${x.telephone}`}>{telFr(x.telephone)}</a> : '·'}</dd></div>
             <div><dt>E-mail</dt><dd><a href={`mailto:${x.email}`}>{x.email}</a></dd></div>
             <div><dt>SIRET</dt><dd>{x.siret || '·'}</dd></div>
             <div><dt>Entreprise</dt><dd>{x.raison_sociale ? `${x.raison_sociale} · ${libelleForme(x.forme, x.forme_autre)}` : '·'}</dd></div>
@@ -521,7 +522,7 @@ export function FicheApporteur({ data, apercu }) {
                 <tr key={p.id}>
                   <td>{dateHeure(p.declare_le)}</td>
                   <td className="ec-wrap"><b>{p.societe}</b><small className="ec-block">{[p.ville, p.siret].filter(Boolean).join(' · ') || '·'}</small>{p.note && <small className="ec-block">{p.note}</small>}</td>
-                  <td>{p.contact || '·'}{p.telephone && <small className="ec-block">{p.telephone}</small>}</td>
+                  <td>{p.contact || '·'}{p.telephone && <small className="ec-block">{telFr(p.telephone)}</small>}</td>
                   <td>{p.statut === 'declare' ? 'À traiter (page Apporteurs)' : p.statut === 'accepte' ? 'Accepté' : 'Non retenu'}{p.motif && <small className="ec-block">{p.motif}</small>}</td>
                 </tr>
               ))}</tbody>

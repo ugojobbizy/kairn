@@ -10,7 +10,7 @@ import { Apporteurs, FicheApporteur, Parametres } from './apporteurs.jsx';
 import { Crm } from './crm.jsx';
 import { CrmClients } from './crm-clients.jsx';
 import { FicheCrm } from './crm-fiche.jsx';
-import { useCrm, nbAFaire } from './crm-db.js';
+import { useCrm, nbAFaire, telFr } from './crm-db.js';
 import { useMails } from './mails.jsx';
 
 // Kairn Monitor (suivi des campagnes Meta), ouvert depuis le menu (Ugo, 29/10/2026).
@@ -138,7 +138,7 @@ function Litiges({ data, apercu }) {
                 </div>
                 <dl className="ec-dl ec-dl-4">
                   <div><dt>Lead</dt><dd>{[l.prenom, l.nom].filter(Boolean).join(' ') || '·'}</dd></div>
-                  <div><dt>Téléphone</dt><dd>{l.telephone || '·'}</dd></div>
+                  <div><dt>Téléphone</dt><dd>{telFr(l.telephone) || '·'}</dd></div>
                   <div><dt>Code postal</dt><dd>{l.code_postal || '·'} {l.ville || ''}</dd></div>
                   <div><dt>Thématique · livré le</dt><dd>{THEMES[l.thematique] || '·'} · {dateFr(l.livre_le)}</dd></div>
                 </dl>
@@ -223,7 +223,7 @@ function Commandes({ data, apercu }) {
                 return (
                   <tr key={c.id}>
                     <td>{dateHeure(c.created_at)}</td>
-                    <td><b>{cl?.societe || c.societe || '·'}</b>{!c.user_id && <small className="ec-block">{c.nom} · {c.telephone} · {c.email}</small>}</td>
+                    <td><b>{cl?.societe || c.societe || '·'}</b>{!c.user_id && <small className="ec-block">{c.nom} · {telFr(c.telephone)} · {c.email}</small>}</td>
                     <td>{c.bdc_numero || '·'}{c.cgv_acceptees_le && <small className="ec-block">CGV acceptées le {dateHeure(c.cgv_acceptees_le)}</small>}</td>
                     <td>{THEMES[c.thematique] || c.thematique || (c.souhait === 'accompagnement' ? 'Accompagnement' : '·')}</td>
                     <td className="ec-wrap">{c.zone || '·'}</td>
@@ -417,7 +417,7 @@ function Leads({ data, apercu }) {
             <tbody>{rows.map((l) => (
               <tr key={l.id}>
                 <td>{dateHeure(l.recu_le)}</td><td>{THEMES[l.thematique]}</td><td className="ec-num">{euro(l.prix_ht)}</td>
-                <td>{[l.prenom, l.nom].filter(Boolean).join(' ') || '·'}</td><td>{l.telephone || '·'}</td><td>{l.code_postal || '·'}</td>
+                <td>{[l.prenom, l.nom].filter(Boolean).join(' ') || '·'}</td><td>{telFr(l.telephone) || '·'}</td><td>{l.code_postal || '·'}</td>
                 <td>{l.consentement_jusqu ? dateFr(l.consentement_jusqu) : '·'}</td><td>{l.client_id ? clientOf.get(l.client_id)?.societe || 'client' : <span className="ec-muted">Stock</span>}</td>
                 {tab === 'livres' && <td><button type="button" className="ec-link-btn" onClick={() => horsZone(l)}>Hors zone</button></td>}
               </tr>

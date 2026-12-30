@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { dateHeure } from '../espace/db.js';
 import { ouvrirCompte } from './clients.jsx';
-import { STATUTS, ETAPES_CLIENT, estPerso, nomsEtapes, estClient, etapeDe, demandeEnAttente, ORIGINES, TYPES, METIERS, MOTIFS_PERTE, ECHANGES, CHAMPS_ENTREPRISE, CHAMPS_CONTACT, aRappeler, aRelancer, chercherEntreprise, confirmerSuppressionClient, dansJours, jourFr, jourLocal, lienTel, lienWhatsApp, nomContact, titreContact } from './crm-db.js';
+import { STATUTS, ETAPES_CLIENT, estPerso, nomsEtapes, estClient, etapeDe, demandeEnAttente, ORIGINES, TYPES, METIERS, MOTIFS_PERTE, ECHANGES, CHAMPS_ENTREPRISE, CHAMPS_CONTACT, aRappeler, aRelancer, chercherEntreprise, confirmerSuppressionClient, dansJours, jourFr, jourLocal, lienTel, lienWhatsApp, nomContact, telFr, titreContact } from './crm-db.js';
 import { BoutonRappel } from './crm-rappel.jsx';
 import './crm.css';
 
@@ -121,7 +121,7 @@ function Evenement({ j, api, apres, noms }) {
       {edit !== null ? (
         <div className="ec-field"><textarea rows={3} aria-label="Modifier la note" value={edit} onChange={(e) => setEdit(e.target.value)} /><div className="cr-form-fin"><button type="button" className="ec-link-btn" onClick={() => faire(api.modifierNote(j.id, edit.trim() || null))}>Enregistrer</button><button type="button" className="ec-link-btn" onClick={() => setEdit(null)}>Annuler</button></div></div>
       ) : j.texte && <p>{j.texte}</p>}
-      {!aMoi && j.type === 'demande' && Object.keys(reponses).length > 0 && <dl>{Object.entries(reponses).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{String(v)}</dd></div>)}</dl>}
+      {!aMoi && j.type === 'demande' && Object.keys(reponses).length > 0 && <dl>{Object.entries(reponses).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{/t[ée]l[ée]phone/i.test(k) ? telFr(String(v)) : String(v)}</dd></div>)}</dl>}
       {(rdv || relance) && <p className="cr-ev-suite">{[rdv && `RDV le ${dateHeure(rdv)}`, relance && `Relance prévue le ${jourFr(relance)}`].filter(Boolean).join(' · ')}</p>}
       {err && <p className="ec-err" role="alert">{err}</p>}
       {aMoi && edit === null && <div className="cr-ev-actions"><button type="button" className="ec-link-btn" onClick={() => setEdit(j.texte || '')}>Modifier</button><button type="button" className="ec-link-btn" onClick={() => window.confirm('Supprimer cette ligne de l’historique ?') && faire(api.supprimerNote(j.id))}>Supprimer</button></div>}
@@ -204,7 +204,7 @@ export function FicheCrm({ crm, reloadAdmin, apercu }) {
     if (k === 'rge') return c.rge == null ? '' : c.rge ? 'Oui' : 'Non';
     if (k === 'origine') return [ORIGINES[c.origine] || c.origine, c.campagne, c.pub].filter(Boolean).join(' · ');
     if (!c[k]) return '';
-    if (k === 'telephone') return <a href={lienTel(c.telephone)}>{c.telephone}</a>;
+    if (k === 'telephone') return <a href={lienTel(c.telephone)}>{telFr(c.telephone)}</a>;
     if (k === 'email') return <a href={`mailto:${c.email}`}>{c.email}</a>;
     if (k === 'site') return <a href={adresseSite(c.site)} target="_blank" rel="noopener noreferrer">{c.site}</a>;
     if (k === 'siret') return <a href={`https://annuaire-entreprises.data.gouv.fr/etablissement/${c.siret.replace(/\s/g, '')}`} target="_blank" rel="noopener noreferrer">{c.siret}</a>;
