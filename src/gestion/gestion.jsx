@@ -8,6 +8,7 @@ import { Campagnes, TicketsAdmin, ShopAdmin, Bientot } from './gestion-plus.jsx'
 import { Clients, FicheClient } from './clients.jsx';
 import { Apporteurs, FicheApporteur, Parametres } from './apporteurs.jsx';
 import { Crm } from './crm.jsx';
+import { CrmClients } from './crm-clients.jsx';
 import { FicheCrm } from './crm-fiche.jsx';
 import { useCrm, nbAFaire } from './crm-db.js';
 import { useMails } from './mails.jsx';
@@ -462,6 +463,7 @@ function Shell({ session, apercu }) {
   const MENU = [
     { to: '/gestion', end: true, t: 'Tableau de bord', ico: <><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></> },
     { to: '/gestion/crm', t: 'CRM', n: nDemandes, ico: <><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></> },
+    { to: '/gestion/crm-clients', t: 'CRM clients', ico: <><rect x="3" y="4" width="18" height="14" rx="2" /><path d="M3 9h18M9 9v9M8 21h8" /></> },
     { to: '/gestion/campagnes', t: 'Campagnes', n: aLancer, ico: <><path d="M3 11l18-8-8 18-2-8z" /></> },
     { to: '/gestion/tickets', t: 'Tickets', n: nTickets, ico: <><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /></> },
     { to: '/gestion/litiges', t: 'Litiges', n: attente, ico: <><path d="M12 3v18M5 21h14M5 8l-3 6a3 3 0 0 0 6 0zM19 8l-3 6a3 3 0 0 0 6 0zM5 8h14" /></> },
@@ -506,6 +508,7 @@ function Shell({ session, apercu }) {
           <Route path="tickets" element={<TicketsAdmin data={data} apercu={apercu} onCount={setNTickets} />} />
           <Route index element={<Dashboard data={data} tickets={nTickets} crm={crm} />} />
           <Route path="crm" element={<Crm data={data} crm={crm} mails={mails} />} />
+          <Route path="crm-clients" element={<CrmClients apercu={apercu} />} />
           <Route path="crm/:id" element={<FicheCrm crm={crm} reloadAdmin={data.reload} apercu={apercu} />} />
           <Route path="demandes" element={<Navigate to="/gestion/crm" replace />} />
           <Route path="campagnes" element={<Campagnes data={data} apercu={apercu} />} />

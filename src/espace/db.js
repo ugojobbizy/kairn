@@ -2,8 +2,9 @@ import { createClient } from '@supabase/supabase-js';
 
 // Client Supabase commun à l'espace client (/espace) et à Kairn Admin (/gestion) : base « kairn », clé publique.
 // Même clé de session des deux côtés : Ugo se connecte une fois.
-const URL = 'https://bmqvlwdbwfnafuovzzhi.supabase.co';
-const KEY = 'sb_publishable_xyIez0a8masZaN3RM_GQIw_e4KyILCV';
+// VITE_KAIRN_SUPABASE_* : base locale des essais, absentes en production.
+const URL = import.meta.env.VITE_KAIRN_SUPABASE_URL || 'https://bmqvlwdbwfnafuovzzhi.supabase.co';
+const KEY = import.meta.env.VITE_KAIRN_SUPABASE_KEY || 'sb_publishable_xyIez0a8masZaN3RM_GQIw_e4KyILCV';
 // Clé d'appareil connu de Kairn Admin (api/admin-code.js) : jointe à chaque appel à la base et aux fonctions admin
 // (en-tête x-kairn-appareil), la base n'accorde les droits admin qu'avec elle. Absente chez les clients : sans effet.
 export const CLE_APPAREIL = 'kairn-admin-appareil';

@@ -8,17 +8,31 @@
 import { send, readJson } from './_calendar.js';
 import { SUPABASE_URL, SUPABASE_KEY, serviceKey, adminFetch, lienAcces, envoyerEmail } from './_auth-admin.js';
 import { emailAcces } from './_email-kairn.js';
+import { crmClients } from './_crm-clients.js';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const clean = (v, max) => { const s = String(v ?? '').trim(); return s ? s.slice(0, max) : null; };
+
+// L'appelant doit être admin : la question est posée avec son propre jeton (mot de passe et appareil connu).
+async function estAdmin(req, token) {
+  const a = await fetch(`${SUPABASE_URL}/rest/v1/rpc/is_admin`, { method: 'POST', headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', 'x-kairn-appareil': String(req.headers['x-kairn-appareil'] || '') }, body: '{}' });
+  return a.ok && (await a.json()) === true;
+}
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return send(res, 405, { error: 'method_not_allowed' });
   const token = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
   if (!token) return send(res, 401, { error: 'no_token' });
+  // { crm: 'liste' | 'ouvrir', cle? } : page « CRM clients » (30/12/2026), même contrôle d'accès, voir _crm-clients.js.
   if (!serviceKey()) return send(res, 503, { error: 'service_non_configure' });
   let body;
   try { body = await readJson(req); } catch { return send(res, 400, { error: 'bad_body' }); }
+  if (body.crm) {
+    try {
+      if (!(await estAdmin(req, token))) return send(res, 403, { error: 'forbidden' });
+      return send(res, ...(await crmClients(body, token, String(req.headers['x-kairn-appareil'] || ''))));
+    } catch (err) { console.error('[client-ouvrir/crm]', err.message); return send(res, 502, { error: 'crm_indisponible' }); }
+  }
   const email = clean(body.email, 200)?.toLowerCase();
   const societe = clean(body.societe, 200);
   if (!email || !EMAIL.test(email) || !societe) return send(res, 400, { error: 'bad_params' });
@@ -30,9 +44,7 @@ export default async function handler(req, res) {
   if (commission !== null && (!Number.isFinite(commission) || commission < 0 || commission > 1000)) return send(res, 400, { error: 'bad_params' });
 
   try {
-    // L'appelant doit être admin : la question est posée avec son propre jeton.
-    const a = await fetch(`${SUPABASE_URL}/rest/v1/rpc/is_admin`, { method: 'POST', headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', 'x-kairn-appareil': String(req.headers['x-kairn-appareil'] || '') }, body: '{}' });
-    if (!a.ok || (await a.json()) !== true) return send(res, 403, { error: 'forbidden' });
+    if (!(await estAdmin(req, token))) return send(res, 403, { error: 'forbidden' });
 
     // Compte : invitation (création) ; s'il existe déjà, lien pour (re)choisir son mot de passe.
     let l = await lienAcces(email, 'invite');

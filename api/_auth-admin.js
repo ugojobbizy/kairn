@@ -4,8 +4,8 @@
 import nodemailer from 'nodemailer';
 import { LOGO_EMAIL_PNG } from './_logo-email.js';
 
-export const SUPABASE_URL = 'https://bmqvlwdbwfnafuovzzhi.supabase.co';
-export const SUPABASE_KEY = 'sb_publishable_xyIez0a8masZaN3RM_GQIw_e4KyILCV';
+export const SUPABASE_URL = process.env.KAIRN_SUPABASE_URL || 'https://bmqvlwdbwfnafuovzzhi.supabase.co'; // variable : essais locaux seulement
+export const SUPABASE_KEY = process.env.KAIRN_SUPABASE_KEY || 'sb_publishable_xyIez0a8masZaN3RM_GQIw_e4KyILCV';
 export const SITE = 'https://www.kairnagency.com';
 
 export const serviceKey = () => process.env.SUPABASE_SERVICE_ROLE_KEY || '';

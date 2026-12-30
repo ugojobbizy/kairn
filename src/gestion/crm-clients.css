@@ -1,0 +1,16 @@
+/* Cartes « CRM clients » de Kairn Admin (30/12/2026). */
+.v2 .cc-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 18px; }
+.v2 .cc-carte { display: flex; flex-direction: column; margin-top: 0; padding: 20px; }
+.v2 .cc-carte header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.v2 .cc-logo { display: grid; place-items: center; width: 48px; height: 48px; overflow: hidden; border: 1px solid var(--line-2); border-radius: 12px; background: #fff; font-size: 15px; font-weight: 600; }
+.v2 .cc-logo img { width: 100%; height: 100%; object-fit: contain; }
+.v2 .cc-etat { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #B45309; }
+.v2 .cc-etat::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.v2 .cc-etat.is-ok { color: #15803D; }
+.v2 .cc-carte h2 { margin: 16px 0 0; font-size: 18px; font-weight: 600; }
+.v2 .cc-modele, .v2 .cc-dernier { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
+.v2 .cc-carte dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0 12px; }
+.v2 .cc-carte dt { font-size: 13px; color: var(--muted); }
+.v2 .cc-carte dd { margin: 4px 0 0; font-size: 28px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.v2 .cc-carte .is-attente dd { color: #DC2626; }
+.v2 .cc-carte .ec-btn { width: 100%; margin-top: 18px; }
