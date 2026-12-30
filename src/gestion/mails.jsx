@@ -7,6 +7,8 @@ import { db } from '../espace/db.js';
 
 export const METIERS_MAIL = { pac: 'Pompe à chaleur', combles: 'Isolation des combles', ite: "Isolation par l'extérieur" };
 const CLASSES = { interesse: 'Intéressé', question: 'Pose une question', plus_tard: 'Pas maintenant', stop: 'Stop', absence: 'Absent', autre: 'À lire' };
+// Le classement d'Ugo, à la main, une seule couleur par installateur (Ugo, 30/12/2026). Mêmes clés que db/2026-12-30-boite-suivi.sql du dépôt kairn-cockpit.
+const SUIVIS = { a_appeler: 'À appeler', appele: 'Appelé', a_relancer: 'À relancer', rdv: 'Rendez-vous pris', sans_suite: 'Sans suite' };
 const RAISONS = {
   a_change: 'La conversation a bougé depuis : relisez le dernier message. Rien n’est parti.',
   en_route: 'Un message part déjà vers lui. Attendez une minute.',
@@ -25,6 +27,7 @@ const nomDe = (c) => c.entreprise || 'Entreprise sans nom';
 const vraie = {
   lire: async (contact) => { const { data, error } = await db.rpc('cockpit_boite', { p_contact: contact || null }); if (error) throw error; return data; },
   ecrire: async (contact, texte, apres) => { const { data, error } = await db.rpc('cockpit_boite_ecrire', { p_contact: contact, p_texte: texte, p_apres: apres }); if (error) throw error; return data; },
+  classer: async (contact, suivi) => { const { data, error } = await db.rpc('cockpit_boite_classer', { p_contact: contact, p_suivi: suivi }); if (error) throw error; if (!data?.ok) throw new Error('refus'); },
 };
 
 // La source et le nombre de réponses en attente, relu chaque minute pour la pastille du menu.
@@ -78,6 +81,7 @@ export function Mails({ mails, contact, ouvrir }) {
   const [fil, setFil] = useState(null);
   const [aRepondre, setARepondre] = useState(false);
   const [metiers, setMetiers] = useState([]);
+  const [suivi, setSuivi] = useState(null);
   const [avis, setAvis] = useState(null);
   const [occupe, setOccupe] = useState(false);
   const voulu = useRef(contact);
@@ -113,7 +117,19 @@ export function Mails({ mails, contact, ouvrir }) {
     setOccupe(false);
   }
 
-  const visibles = (liste || []).filter((c) => (!aRepondre || c.a_repondre) && metiers.every((m) => c.metiers.includes(m)));
+  // Recliquer sur la couleur en place l'enlève.
+  async function classer(k) {
+    const id = contact;
+    const voulue = choisi.suivi === k ? null : k;
+    setOccupe(true); setAvis(null);
+    try {
+      await api.classer(id, voulue);
+      setListe((l) => (l || []).map((c) => (c.contact === id ? { ...c, suivi: voulue } : c)));
+    } catch { if (voulu.current === id) setAvis({ texte: 'Le classement n’a pas été enregistré. Recliquez.' }); }
+    setOccupe(false);
+  }
+
+  const visibles = (liste || []).filter((c) => (!aRepondre || c.a_repondre) && (!suivi || (suivi === 'a_classer' ? !c.suivi : c.suivi === suivi)) && metiers.every((m) => c.metiers.includes(m)));
   const choisi = (liste || []).find((c) => c.contact === contact);
   const muet = choisi && (choisi.desinscrit || choisi.classe === 'stop');
   const rate = fil && (fil.rate || fil.prospect?.erreur);
@@ -123,6 +139,9 @@ export function Mails({ mails, contact, ouvrir }) {
         <button type="button" aria-pressed={aRepondre} className={`cr-puce is-rappel${aRepondre ? ' is-on' : ''}`} onClick={() => setARepondre(!aRepondre)}>À répondre ({(liste || []).filter((c) => c.a_repondre).length})</button>
         {Object.entries(METIERS_MAIL).map(([k, t]) => <button type="button" key={k} aria-pressed={metiers.includes(k)} className={`cr-puce${metiers.includes(k) ? ' is-on' : ''}`} onClick={() => setMetiers((l) => (l.includes(k) ? l.filter((x) => x !== k) : [...l, k]))}>{t}</button>)}
       </div>
+      <div className="cr-outils cr-suivis" role="group" aria-label="Filtrer par classement">
+        {Object.entries({ a_classer: 'À classer', ...SUIVIS }).map(([k, t]) => <button type="button" key={k} aria-pressed={suivi === k} className={`cr-puce cr-suivi is-${k}${suivi === k ? ' is-on' : ''}`} onClick={() => setSuivi(suivi === k ? null : k)}>{t} ({(liste || []).filter((c) => (k === 'a_classer' ? !c.suivi : c.suivi === k)).length})</button>)}
+      </div>
       {metiers.length > 1 && <p className="ec-note">Seulement ceux qui font {metiers.length === 3 ? 'les trois' : 'les deux'}.</p>}
       {avis?.lecture && <p className="ec-err" role="alert">{avis.texte}</p>}
       <div className={`cr-mails${contact ? ' is-ouvert' : ''}`}>
@@ -130,11 +149,11 @@ export function Mails({ mails, contact, ouvrir }) {
           {visibles.map((c) => {
             const [classe, t] = etatDe(c);
             return (
-              <li key={c.contact}><button type="button" aria-current={c.contact === contact} onClick={() => ouvrir(c.contact)}>
+              <li key={c.contact} className={c.suivi ? `cr-suivi is-${c.suivi}` : undefined}><button type="button" aria-current={c.contact === contact} onClick={() => ouvrir(c.contact)}>
                 <span className="cr-mails-ligne"><b>{nomDe(c)}</b><time dateTime={c.dernier_le}>{quand(c.dernier_le)}</time></span>
                 <span className="cr-echange">{c.de === 'nous' ? 'Nous : ' : ''}{c.extrait}</span>
                 <Etiquettes metiers={c.metiers} />
-                <span className={`cr-st ${classe}`}>{t}</span>
+                <span className="cr-mails-etats">{c.suivi && <span className="cr-suivi-nom">{SUIVIS[c.suivi]}</span>}<span className={`cr-st ${classe}`}>{t}</span></span>
               </button></li>
             );
           })}
@@ -146,7 +165,10 @@ export function Mails({ mails, contact, ouvrir }) {
             <>
               <header>
                 <button type="button" className="ec-link-btn cr-mails-retour" onClick={() => ouvrir(null)}>Toutes les réponses</button>
-                {choisi && <><h2>{nomDe(choisi)}</h2><p className="cr-sous">{[choisi.lieu, CLASSES[choisi.classe]].filter(Boolean).join(', ')}</p><Etiquettes metiers={choisi.metiers} /></>}
+                {choisi && <><h2>{nomDe(choisi)}</h2><p className="cr-sous">{[choisi.lieu, CLASSES[choisi.classe]].filter(Boolean).join(', ')}</p><Etiquettes metiers={choisi.metiers} />
+                  <div className="cr-suivis" role="group" aria-label="Classer cet installateur">
+                    {Object.entries(SUIVIS).map(([k, t]) => <button type="button" key={k} disabled={occupe} aria-pressed={choisi.suivi === k} className={`cr-puce cr-suivi is-${k}${choisi.suivi === k ? ' is-on' : ''}`} onClick={() => classer(k)}>{t}</button>)}
+                  </div></>}
               </header>
               <div className="cr-mails-corps" ref={corps}>
                 {!fil && !avis && <p className="ec-note">Chargement…</p>}

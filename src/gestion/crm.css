@@ -188,6 +188,23 @@
 .v2 .cr-mails-ligne b { min-width: 0; font-size: 15.5px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
 .v2 .cr-mails-ligne time { flex: none; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .v2 .cr-mails-liste .cr-pf-puces { margin-top: 0; }
+/* Le classement d'Ugo : une couleur par installateur, la même dans le filtre, la liste et la conversation. */
+.v2 .cr-suivi { --s: #64748B; --sf: #F1F5F9; }
+.v2 .cr-suivi.is-a_appeler { --s: #C2410C; --sf: #FFEDD5; }
+.v2 .cr-suivi.is-appele { --s: #2549C9; --sf: #E0E9FF; }
+.v2 .cr-suivi.is-a_relancer { --s: #7E22CE; --sf: #F3E8FF; }
+.v2 .cr-suivi.is-rdv { --s: #15803D; --sf: #DCFCE7; }
+.v2 .cr-suivi.is-sans_suite { --s: #57534E; --sf: #E7E5E4; }
+.v2 .cr-outils.cr-suivis { margin-top: 10px; }
+.v2 .cr-mails-fil .cr-suivis { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.v2 .cr-puce.cr-suivi { display: inline-flex; align-items: center; gap: 7px; }
+.v2 .cr-puce.cr-suivi::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--s); }
+.v2 .cr-puce.cr-suivi.is-on { border-color: var(--s); background: var(--s); color: #fff; }
+.v2 .cr-puce.cr-suivi.is-on::before { background: #fff; }
+.v2 .cr-mails-liste li.cr-suivi button { background: var(--sf); }
+.v2 .cr-mails-liste li.cr-suivi button[aria-current=true] { box-shadow: inset 0 0 0 2px var(--s); }
+.v2 .cr-mails-etats { display: flex; flex-wrap: wrap; gap: 6px; }
+.v2 .cr-suivi-nom { padding: 4px 9px; border-radius: 7px; background: var(--s); color: #fff; font-size: 12.5px; font-weight: 600; }
 .v2 .cr-mails-vide { margin: auto; padding: 24px 16px; font-size: 14.5px; color: var(--muted); text-align: center; }
 .v2 .cr-mails-fil { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .v2 .cr-mails-fil > header { padding: 14px 22px; border-bottom: 1px solid var(--line-2); }

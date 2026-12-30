@@ -6,7 +6,7 @@ export function apercuMails() {
   const c = [
     { contact: 'a', entreprise: 'Société Exemple', lieu: 'Ville (00)', metiers: ['combles'], classe: 'interesse', a_repondre: true, messages: [m('a1', 'nous', 3, mail, 'isolation Ville'), m('a2', 'lui', 2, 'Bonjour,\nPouvez-vous m’en dire plus ?'), m('a3', 'nous', 1.8, 'Réponse fictive.\n\nInes, Kairn'), m('a4', 'lui', 1, 'C’est combien ?')],
       prospect: { texte: 'C’est [prix] € HT la demande. Phrase fictive.\n\nInes, Kairn', a_savoir: 'Point fictif à savoir avant de cliquer.', erreur: null } },
-    { contact: 'b', entreprise: 'Autre Exemple au nom très long pour vérifier la coupure', lieu: 'Ville (00)', metiers: ['pac', 'combles', 'ite'], classe: 'interesse', messages: [m('b1', 'nous', 30, mail, 'isolation Ville'), m('b2', 'lui', 29, 'Oui on a de la place.'), m('b3', 'nous', 28, 'Réponse fictive.\n\nInes, Kairn')] },
+    { contact: 'b', entreprise: 'Autre Exemple au nom très long pour vérifier la coupure', lieu: 'Ville (00)', metiers: ['pac', 'combles', 'ite'], classe: 'interesse', suivi: 'a_appeler', messages: [m('b1', 'nous', 30, mail, 'isolation Ville'), m('b2', 'lui', 29, 'Oui on a de la place.'), m('b3', 'nous', 28, 'Réponse fictive.\n\nInes, Kairn')] },
     { contact: 'c', entreprise: 'Troisième Exemple', lieu: 'Ville (00)', metiers: ['pac'], classe: 'stop', desinscrit: true, messages: [m('c1', 'nous', 50, mail, 'pompe à chaleur Ville'), m('c2', 'lui', 49, 'Stop')] },
   ];
   return {
@@ -18,5 +18,6 @@ export function apercuMails() {
       };
     },
     ecrire: async (id, texte) => { const x = c.find((k) => k.contact === id); x.en_route = texte; x.prospect = null; x.a_repondre = false; return { ok: true }; },
+    classer: async (id, suivi) => { c.find((k) => k.contact === id).suivi = suivi; },
   };
 }
