@@ -17,7 +17,9 @@
 .v2 .cr-carte-actions .ec-btn { min-height: 40px; padding: 0 16px; }
 
 /* Tous */
-.v2 .cr-filtres { grid-template-columns: 2fr repeat(3, minmax(0, 1fr)); }
+.v2 .cr-filtres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.v2 .cr-recherche { width: 100%; min-height: 48px; margin-top: 14px; padding: 0 16px; border: 1px solid #DDE2EC; border-radius: 12px; background: #fff; color: var(--ink); font: 16px var(--font); }
+.v2 .cr-recherche:focus { outline: none; border-color: #3B82F6; box-shadow: 0 0 0 3px rgba(59,130,246,.15); }
 .v2 .cr-st { display: inline-block; padding: 4px 9px; border-radius: 7px; font-size: 12.5px; font-weight: 600; background: #EEF0F5; color: var(--ink-2); }
 .v2 .cr-st.is-nouveau, .v2 .cr-st.is-renouveler { background: #FEF3C7; color: #92400E; }
 .v2 .cr-st.is-discussion, .v2 .cr-st.is-rdv, .v2 .cr-st.is-offre, .v2 .cr-st.is-onboarding, .v2 .cr-st.is-preparation { background: #E6EDFF; color: #2549C9; }

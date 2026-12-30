@@ -1,9 +1,9 @@
-import React, { useCallback, useMemo, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { DndContext, DragOverlay, MouseSensor, pointerWithin, useDraggable, useDroppable, useSensor, useSensors } from '@dnd-kit/core';
 import { euro, dateFr, dateHeure } from '../espace/db.js';
 import { statsClient } from './clients.jsx';
-import { nomsEtapes, teinte, estClient, etapeDe, demandeEnAttente, ORIGINES, METIERS, MOTIFS_PERTE, aRappeler, aRelancer, rdvDuJour, nbAFaire, jourFr, jourLocal, lienTel, lienWhatsApp, nomContact, titreContact, cleTel } from './crm-db.js';
+import { nomsEtapes, teinte, estClient, etapeDe, demandeEnAttente, ORIGINES, METIERS, MOTIFS_PERTE, aRappeler, aRelancer, rdvDuJour, nbAFaire, jourFr, jourLocal, lienTel, lienWhatsApp, nomContact, titreContact, chercheFiche } from './crm-db.js';
 import { FormulaireFiche } from './crm-fiche.jsx';
 import { MenuColonne, NouvelleColonne, gestionColonnes } from './crm-colonnes.jsx';
 import { BoutonRappel, IcoTel } from './crm-rappel.jsx';
@@ -19,7 +19,6 @@ const VUES = {
   clients: [['a_faire', 'À faire'], ['pipeline', 'Suivi'], ['tous', 'Tous les clients']],
 };
 const origine = (c) => (c.origine === 'meta' && c.campagne ? c.campagne : ORIGINES[c.origine] || c.origine);
-const sansAccent = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 
 export function Crm({ data, crm, mails }) {
   const [params, setParams] = useSearchParams();
@@ -33,6 +32,14 @@ export function Crm({ data, crm, mails }) {
   const aller = (id) => navigate(`/gestion/crm/${id}`);
   const parCat = useMemo(() => ({ clients: (contacts || []).filter(estClient), prospects: (contacts || []).filter((c) => !estClient(c)) }), [contacts]);
   const liste = parCat[cat];
+  // Recherche unique, au-dessus de toutes les vues : prospects et clients ensemble. Gardée dans l'historique pour la retrouver au
+  // retour d'une fiche, jamais dans l'adresse : Vercel Analytics lit les adresses, et on cherche des noms et des téléphones.
+  const garde = useLocation().state?.recherche || '';
+  const [q, setQ] = useState(garde);
+  useEffect(() => { if (!garde) setQ(''); }, [garde]);
+  const chercher = (v) => { setQ(v); setParams((p) => p, { replace: true, state: { recherche: v } }); };
+  const filtrer = (f) => setParams(f, { replace: true, state: { recherche: q } });
+  const enRecherche = q.trim() !== '';
   const n = nbAFaire(liste);
   const client = cat === 'clients';
   // Changer de catégorie garde la vue (À faire, tableau, liste) et vide les filtres : les étapes ne sont pas les mêmes.
@@ -43,18 +50,20 @@ export function Crm({ data, crm, mails }) {
     <>
       <header className="ec-head ec-head-row">
         <div><h1>CRM</h1><p>{enMails ? 'Les installateurs qui ont répondu à vos mails : tout l’échange, et de quoi leur écrire.' : client ? 'Vos clients signés : où en est chaque campagne, et qui rappeler.' : 'Les demandes entrantes et les pros que vous démarchez, jusqu’à la signature.'}</p></div>
-        {!enMails && <button type="button" className="ec-btn" onClick={() => setNouveau((x) => !x)}>{nouveau ? 'Fermer' : client ? 'Nouveau client' : 'Nouveau prospect'}</button>}
+        {!enMails && <button type="button" className="ec-btn" onClick={() => { setNouveau((x) => !x || enRecherche); if (enRecherche) chercher(''); }}>{nouveau && !enRecherche ? 'Fermer' : client ? 'Nouveau client' : 'Nouveau prospect'}</button>}
       </header>
       <div className="cr-cats" role="group" aria-label="Catégorie">{[['prospects', 'Prospects'], ['clients', 'Clients']].map(([k, t]) => {
         const r = parCat[k].filter(aRappeler).length;
-        return <button type="button" key={k} aria-pressed={!enMails && cat === k} className={`is-${k}${!enMails && cat === k ? ' is-on' : ''}`} onClick={() => choisir(k)}><b>{t}</b><span>{contacts ? parCat[k].length : '·'}</span>{r > 0 && <em>{r} à rappeler</em>}</button>;
+        return <button type="button" key={k} aria-pressed={!enMails && !enRecherche && cat === k} className={`is-${k}${!enMails && !enRecherche && cat === k ? ' is-on' : ''}`} onClick={() => choisir(k)}><b>{t}</b><span>{contacts ? parCat[k].length : '·'}</span>{r > 0 && <em>{r} à rappeler</em>}</button>;
       })}
-        <button type="button" aria-pressed={enMails} className={`is-mails${enMails ? ' is-on' : ''}`} onClick={() => choisir('mails')}><b>Mails</b>{mails.n > 0 && <em>{mails.n} à répondre</em>}</button>
+        <button type="button" aria-pressed={enMails && !enRecherche} className={`is-mails${enMails && !enRecherche ? ' is-on' : ''}`} onClick={() => choisir('mails')}><b>Mails</b>{mails.n > 0 && <em>{mails.n} à répondre</em>}</button>
       </div>
+      <input type="search" enterKeyHint="search" className="cr-recherche" value={q} onChange={(e) => chercher(e.target.value)} placeholder="Chercher un nom, une société ou un téléphone" aria-label="Chercher dans les prospects et les clients" />
       {error && <p className="ec-err" role="alert">{error}</p>}
       {etat?.erreur && <p className="cr-alerte" role="alert"><b>Pubs Meta : la dernière lecture a échoué.</b> {etat.erreur}{etat.ok_le && ` Dernière réussite : ${dateHeure(etat.ok_le)}.`}</p>}
       {rejets.length > 0 && <div className="cr-alerte" role="alert"><b>{rejets.length} demande{rejets.length > 1 ? 's' : ''} non rangée{rejets.length > 1 ? 's' : ''}.</b><ul>{rejets.slice(0, 5).map((r) => <li key={r.id}>{dateHeure(r.le)} · {r.source_table} {r.source_id} · {r.motif}</li>)}</ul></div>}
-      {enMails ? <Mails mails={mails} contact={params.get('mail')} ouvrir={ouvrirMail} /> : <>
+      {enRecherche ? (contacts ? <Tous contacts={contacts} recherche={q} crm={crm} aller={aller} params={params} setParams={filtrer} /> : !error && <p className="ec-note">Chargement…</p>)
+        : enMails ? <Mails mails={mails} contact={params.get('mail')} ouvrir={ouvrirMail} /> : <>
       {nouveau && <FormulaireFiche key={cat} creation client={client} api={api} onFait={async (id) => { await reload(); aller(id); }} />}
       <div className="ec-tabs">{vues.map(([k, t]) => (
         <button type="button" key={k} className={vue === k ? 'is-on' : ''} onClick={() => setParams((p) => { p.set('vue', k); return p; }, { replace: true })}>{t}{k === 'a_faire' && n > 0 && <b>{n}</b>}</button>
@@ -107,22 +116,23 @@ function AFaire({ contacts, client, crm }) {
 }
 
 // ─ Tous ─
-function Tous({ contacts, client, crm, aller, params, setParams }) {
+// Avec « recherche » : résultats dans toutes les fiches, l'étape dit si c'est un client.
+function Tous({ contacts, recherche, client, crm, aller, params, setParams }) {
   const etapes = nomsEtapes(crm.etapes, client);
+  const noms = { true: nomsEtapes(crm.etapes, true), false: nomsEtapes(crm.etapes, false) };
   const f = (k) => params.get(k) || '';
   const set = (k) => (e) => { const v = e.target.value; setParams((p) => { if (v) p.set(k, v); else p.delete(k); return p; }, { replace: true }); };
-  const q = sansAccent(f('q').trim()); const chiffres = f('q').replace(/\D/g, '');
-  const telCherche = cleTel(chiffres) || (chiffres.length >= 4 ? chiffres.replace(/^0/, '') : null);
-  const rows = useMemo(() => contacts.filter((c) => (!f('statut') || etapeDe(c) === f('statut')) && (!f('metier') || c.metiers.includes(f('metier'))) && (!f('origine') || c.origine === f('origine'))
-    && (!q || sansAccent([c.entreprise, c.prenom, c.nom, c.email, c.ville, c.code_postal, c.activite, c.siret].join(' ')).includes(q) || (telCherche && String(c.telephone || '').replace(/\D/g, '').includes(telCherche)))), [contacts, params]); // eslint-disable-line react-hooks/exhaustive-deps
+  const rows = useMemo(() => {
+    const trouve = recherche ? chercheFiche(recherche) : () => true;
+    return contacts.filter((c) => (recherche || !f('statut') || etapeDe(c) === f('statut')) && (!f('metier') || c.metiers.includes(f('metier'))) && (!f('origine') || c.origine === f('origine')) && trouve(c));
+  }, [contacts, params, recherche]); // eslint-disable-line react-hooks/exhaustive-deps
   const choix = (k, t, o) => <label><span>{t}</span><select value={f(k)} onChange={set(k)}><option value="">Tous</option>{Object.entries(o).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>;
   return (
     <>
       <div className="ec-filters cr-filtres">
-        <label className="is-wide"><span>Recherche</span><input type="search" value={f('q')} onChange={set('q')} placeholder="Nom, société, téléphone, ville" /></label>
-        {choix('statut', 'Étape', etapes)}{choix('metier', 'Métier', METIERS)}{choix('origine', 'Origine', ORIGINES)}
+        {!recherche && choix('statut', 'Étape', etapes)}{choix('metier', 'Métier', METIERS)}{choix('origine', 'Origine', ORIGINES)}
       </div>
-      {rows.length === 0 ? <div className="ec-card ec-empty"><p>{contacts.length ? 'Aucune fiche ne correspond.' : client ? 'Aucun client pour l’instant.' : 'Aucun prospect pour l’instant.'}</p></div> : (
+      {rows.length === 0 ? <div className="ec-card ec-empty"><p>{recherche ? `Aucune fiche pour « ${recherche.trim()} »${f('metier') || f('origine') ? ' avec ces filtres' : ''}.` : contacts.length ? 'Aucune fiche ne correspond.' : client ? 'Aucun client pour l’instant.' : 'Aucun prospect pour l’instant.'}</p></div> : (
         <>
           <div className="ec-card ec-table-wrap">
             <table className="ec-table ec-table-click cr-table">
@@ -132,7 +142,7 @@ function Tous({ contacts, client, crm, aller, params, setParams }) {
                   <td><Link to={`/gestion/crm/${c.id}`} onClick={(e) => e.stopPropagation()}><b>{titreContact(c)}</b></Link><small className="ec-block">{[c.entreprise && nomContact(c), c.ville].filter(Boolean).join(' · ')}</small></td>
                   <td>{c.telephone ? <a href={lienTel(c.telephone)} onClick={(e) => e.stopPropagation()}>{c.telephone}</a> : '·'}</td>
                   <td>{c.metiers.join(', ') || '·'}</td>
-                  <td><span className={`cr-st is-${etapeDe(c)}`}>{etapes[etapeDe(c)]}</span>{c.ne_plus_contacter && <small className="ec-block cr-stop">Ne plus contacter</small>}</td>
+                  <td><span className={`cr-st is-${etapeDe(c)}`}>{recherche && estClient(c) ? 'Client · ' : ''}{noms[estClient(c)][etapeDe(c)]}</span>{c.ne_plus_contacter && <small className="ec-block cr-stop">Ne plus contacter</small>}</td>
                   <td className="ec-wrap">{c.dernier_contact_le && <small>{dateFr(c.dernier_contact_le)}</small>}<span className="cr-echange">{c.dernier_echange || (c.dernier_contact_le ? '' : '·')}</span></td>
                   <td>{c.relance_le ? <span className={aRelancer(c) ? 'cr-retard' : ''}>{jourFr(c.relance_le)}</span> : '·'}</td>
                   <td className="ec-wrap">{origine(c)}</td>

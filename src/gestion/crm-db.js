@@ -39,6 +39,19 @@ export const dansJours = (n) => { const d = new Date(); d.setDate(d.getDate() + 
 export const jourFr = (j) => (j ? j.slice(0, 10).split('-').reverse().join('/') : '');
 
 export const cleTel = (t) => { const n = String(t || '').replace(/\D/g, ''); return n.length >= 9 ? n.slice(-9) : null; };
+// Recherche dans toutes les fiches : sans accents, mots dans n'importe quel ordre, numéro écrit 06…, +33 6…, 0033… ou en partie.
+const sansAccent = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[’'-]/g, ' ');
+const chiffresTel = (t) => String(t || '').replace(/\D/g, '').replace(/^00/, '').replace(/^330/, '33');
+export function chercheFiche(q) {
+  const parNumero = !/[\p{L}@]/u.test(q);
+  const mots = parNumero ? [chiffresTel(q)].filter(Boolean) : sansAccent(q).split(/\s+/).filter(Boolean);
+  return (c) => {
+    const cle = cleTel(c.telephone);
+    const tel = `${chiffresTel(c.telephone)} ${cle ? `33${cle} 0${cle}` : ''}`;
+    const texte = sansAccent([c.entreprise, c.prenom, c.nom, c.email, c.ville, c.code_postal, c.activite, c.siret].join(' '));
+    return mots.length > 0 && mots.every((m) => texte.includes(m) || (/^\d{3,}$/.test(m) && tel.includes(m)));
+  };
+}
 export const lienTel = (t) => `tel:${String(t).replace(/[^\d+]/g, '')}`;
 // Numéro au format international pour wa.me : 06… devient 336…
 export const lienWhatsApp = (t) => { const n = String(t).replace(/[^\d+]/g, ''); return `https://wa.me/${n.startsWith('+') ? n.slice(1) : n.startsWith('00') ? n.slice(2) : n.replace(/^0/, '33')}`; };
