@@ -98,7 +98,11 @@ async function lireLien(lien, bilan) {
       } else if (r.etat === 'garde') {
         bilan.gardes += 1;
         const motif = { commande_pleine: 'sa commande est terminée : coupe la campagne dans Meta', sans_telephone: 'il n’a pas de téléphone', commande_fermee: 'sa commande n’est pas ouverte' }[r.motif];
-        bilan.messages.push(`⚠️ Lead NON envoyé à ${r.societe || 'un client'} : ${motif}. Il est gardé dans ton stock.`);
+        // Envoi direct du formulaire vers le CRM du client (crm_direct_depuis) : le lead part quand même chez lui, hors commande.
+        const direct = lien.crm_direct_depuis && new Date() >= new Date(lien.crm_direct_depuis);
+        bilan.messages.push(direct
+          ? `⚠️ Lead hors commande pour ${r.societe || 'un client'} : ${motif}. Il part quand même dans son CRM, sans être compté ni facturé.`
+          : `⚠️ Lead NON envoyé à ${r.societe || 'un client'} : ${motif}. Il est gardé dans ton stock.`);
       }
     }
     await patch(ligne, { ok_le: depart, erreur: null, erreur_depuis: null, erreur_alertee: false, pause_jusqu: null });

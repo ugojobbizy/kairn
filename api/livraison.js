@@ -56,6 +56,8 @@ export function payload(leads, test = false) {
       id: l.id, delivered_at: l.livre_le, topic: l.thematique, topic_label: THEMES[l.thematique] || l.thematique,
       first_name: l.prenom, last_name: l.nom, phone: l.telephone, email: l.email, postal_code: l.code_postal, city: l.ville,
       occupancy: l.statut_occupation, housing: l.type_logement, heating: l.chauffage, surface: l.surface,
+      // Réponses du formulaire sans colonne dédiée et accord du prospect (01/01/2027) : lus par les CRM clients (api/kairn/leads).
+      answers: l.reponses || null, consent_text: l.consentement_texte || null, consent_at: l.recu_le || null,
     })),
   };
 }

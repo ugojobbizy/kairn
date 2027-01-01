@@ -19,7 +19,7 @@ globalThis.fetch = async (u, init = {}) => {
   if (url.host === 'api.telegram.org') { etat.tg.push(body.text); return rep({ result: { message_id: 1 } }); }
   if (url.host === 'client.test') { etat.webhook.push(body); return rep({}, etat.webhookOk ? 200 : 500); }
   if (p.endsWith('/reglages_serveur')) return rep([{ valeur: crypto.createHash('sha256').update('cron').digest('hex') }]);
-  if (p.endsWith('/rpc/lead_instantane')) { const l = { ...body.p, id: `id-${body.p.meta_lead_id}`, commande_id: CMD, thematique: 'COMBLES', alerte_essais: 0, alerte_le: null, alerte_essai_le: null, livre_le: new Date().toISOString() }; etat.leads.push(l); return rep({ etat: 'livre', n: etat.leads.length, plafond: etat.plafond, societe: 'Essai' }); }
+  if (p.endsWith('/rpc/lead_instantane')) { if (etat.garde) { etat.leads.push({ ...body.p, id: `id-${body.p.meta_lead_id}`, alerte_le: 'x' }); return rep({ etat: 'garde', motif: etat.garde, societe: 'Essai' }); } const l = { ...body.p, id: `id-${body.p.meta_lead_id}`, commande_id: CMD, thematique: 'COMBLES', alerte_essais: 0, alerte_le: null, alerte_essai_le: null, livre_le: new Date().toISOString() }; etat.leads.push(l); return rep({ etat: 'livre', n: etat.leads.length, plafond: etat.plafond, societe: 'Essai' }); }
   if (p.endsWith('/campagne_liens')) { if (init.method === 'PATCH') { Object.assign(etat.liens[0], body); return rep(null, 204); } return rep(etat.liens); }
   if (p.endsWith('/commandes')) return rep([{ user_id: 'u1', email: 'a@b.fr' }]);
   if (p.endsWith('/client_prefs')) return rep([{ alerte_email: false, alerte_push: false, webhook_url: 'https://client.test/' }]);
@@ -58,4 +58,7 @@ etat.panne = { message: 'trop', code: 80005 }; await passage(); assert.ok(etat.l
 etat.panne = null; etat.meta.push(lead('3')); b = await passage(); assert.equal(b.livres, 1); assert.equal(etat.liens[0].erreur, null); assert.match(etat.tg.at(-1), /Plus qu'un lead pour Essai : 3\/4/); assert.equal(etat.tg.filter((m) => /Plus qu'un lead/.test(m)).length, 1); ok('avant-dernier lead : un Telegram'); ok('reprise après panne, aucun lead perdu');
 const tg = etat.tg.length; etat.meta.push(lead('4')); await passage(); await passage();
 assert.equal(etat.tg.length, tg + 1); assert.match(etat.tg.at(-1), /COUPE LA CAMPAGNE de Essai.*4\/4/); ok('dernier lead de la commande : un seul Telegram, coupe la campagne');
+etat.garde = 'commande_pleine'; etat.meta.push(lead('5')); await passage(); assert.match(etat.tg.at(-1), /Lead NON envoyé à Essai.*gardé dans ton stock/); ok('commande pleine sans envoi direct : gardé au stock');
+etat.liens[0].crm_direct_depuis = new Date(Date.now() - 1000).toISOString(); etat.meta.push(lead('6')); await passage(); assert.match(etat.tg.at(-1), /hors commande pour Essai.*part quand même dans son CRM/); ok('commande pleine avec envoi direct : message exact');
+assert.deepEqual(etat.webhook[0].leads[0].answers, { 'Vos combles sont-ils perdus ?': 'Perdus' }); ok('réponses du formulaire transmises au CRM');
 console.log(`${n} tests passés`);
