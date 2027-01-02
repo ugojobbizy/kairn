@@ -4,6 +4,7 @@ import { dateHeure } from '../espace/db.js';
 import { ouvrirCompte } from './clients.jsx';
 import { STATUTS, ETAPES_CLIENT, estPerso, nomsEtapes, estClient, etapeDe, demandeEnAttente, ORIGINES, TYPES, METIERS, MOTIFS_PERTE, ECHANGES, CHAMPS_ENTREPRISE, CHAMPS_CONTACT, aRappeler, aRelancer, chercherEntreprise, confirmerSuppressionClient, dansJours, jourFr, jourLocal, lienTel, lienWhatsApp, nomContact, telFr, titreContact } from './crm-db.js';
 import { BoutonRappel } from './crm-rappel.jsx';
+import { Qualification } from './crm-qualif.jsx';
 import './crm.css';
 
 // Fiche d'un contact du CRM : qui il est, ce qu'on s'est dit, quoi faire ensuite (07/12/2026, demande d'Ugo :
@@ -200,7 +201,7 @@ export function FicheCrm({ crm, reloadAdmin, apercu }) {
     await reload(); reloadAdmin();
   }
   const valeur = (k) => {
-    if (k === 'metiers') return c.metiers.map((m) => METIERS[m] || m).join(', ');
+    if (k === 'metiers') return c.metiers.map((m) => (m === 'AUTRE' && c.metier_autre) || METIERS[m] || m).join(', ');
     if (k === 'rge') return c.rge == null ? '' : c.rge ? 'Oui' : 'Non';
     if (k === 'origine') return [ORIGINES[c.origine] || c.origine, c.campagne, c.pub].filter(Boolean).join(' · ');
     if (!c[k]) return '';
@@ -235,7 +236,7 @@ export function FicheCrm({ crm, reloadAdmin, apercu }) {
         {c.statut === 'perdu' && c.motif_perte && <span>Perdu : {c.motif_perte}</span>}
       </p>
       <div className="cr-fiche">
-        <div><Historique contact={c} crm={crm} /></div>
+        <div><Qualification key={c.id} contact={c} crm={crm} /><Historique contact={c} crm={crm} /></div>
         <aside>
           {edit ? <FormulaireFiche contact={c} api={api} onAnnuler={() => setEdit(false)} onFait={async () => { await reload(); setEdit(false); setMsg('Fiche enregistrée.'); setErr(''); }} /> : (
             <section className="ec-card">

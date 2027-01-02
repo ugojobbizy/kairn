@@ -3,7 +3,7 @@ import { cleTel, dansJours, demandeEnAttente } from './crm-db.js';
 // CRM fictif de l'aperçu de développement (/gestion/crm?apercu) : mêmes fonctions que la vraie base, en mémoire.
 // Aucune personne réelle. Suit les règles de supabase/2026-12-11-crm-rappel-clients.sql (crm_noter, crm_changer_statut, crm_changer_etape).
 const il = (j, h = 0) => new Date(Date.now() - j * 864e5 - h * 36e5).toISOString();
-const base = { metiers: [], ne_plus_contacter: false, statut: 'nouveau', origine: 'autre', rge: null };
+const base = { metiers: [], ne_plus_contacter: false, statut: 'nouveau', origine: 'autre', rge: null, leads_voulus: {} };
 
 export function apercuCrm() {
   let n = 0;
