@@ -4,12 +4,13 @@ seoTitle: "Travaux.com avis pro : prix, CGV et comparatif des plateformes"
 description: "Travaux.com côté artisan : contact payé de 1 à 99 € HT si le particulier vous choisit, sans durée d'engagement. Comparé à Quotatis, Ootravaux et Effy."
 category: acquisition
 datePublished: "2026-11-22"
+dateModified: "2027-01-02"
 cover:
   big: "1 à 99 € HT"
   caption: "le prix d'un contact Travaux.com, selon ses CGV pro de février 2025"
 servicePage: /leads
 ctaTitle: "Vous voulez des contacts que personne d'autre ne rappelle ?"
-ctaText: "Kairn paie la publicité et vous envoie des particuliers qui ont demandé à être rappelés, chaque contact à vous seul : 28 € HT en pompe à chaleur (25 € HT dès 100 leads), 27 € HT en isolation par l'extérieur, 35 € HT en photovoltaïque. Dès 10 contacts, sans abonnement ni engagement. Preuve de consentement jointe à chaque contact."
+ctaText: "Kairn paie la publicité et vous envoie des particuliers qui ont demandé à être rappelés, chaque contact à vous seul : 28 € HT en pompe à chaleur, 27 € HT en isolation par l'extérieur (25 € HT à la première commande pour les deux), 35 € HT en photovoltaïque. Dès 10 contacts, sans abonnement ni engagement. Preuve de consentement jointe à chaque contact."
 related:
   - lead-exclusif-ou-mutualise
   - fournisseur-de-leads-comment-choisir
@@ -39,15 +40,15 @@ Cet article s'adresse aux artisans, installateurs et entreprises du bâtiment qu
 | **Quotatis** (forfaits de pose Leroy Merlin) | Rien : vous êtes payé pour une pose à prix fixé | Une pose proposée à 5 artisans toutes les 30 minutes ; le premier qui accepte la prend | Aucun abonnement ; contrat signé en ligne | Sans objet : pas de contact acheté |
 | **123devis** | Non vérifié : site inaccessible le 22/11/2026 | Non vérifié | Non vérifié | Non vérifié |
 | **Ootravaux** (groupe Solocal) | Une offre de visibilité Solocal ; prix non public | 4 professionnels maximum | Non public | Non public |
-| **Effy** (projets qualifiés) | À partir de 39 € HT par projet qualifié | 3 artisans partenaires maximum | Sans engagement de durée | Rien de publié |
+| **Effy** (projets qualifiés) | À partir de 40 € HT par projet qualifié (page lue le 02/01/2027) | 3 artisans partenaires maximum | Sans engagement de durée | Rien de publié |
 
-Sources : pages et CGV citées dans chaque section, lues le 22/11/2026. Une plateforme voisine, Habitatpresto, fonctionne par abonnement : elle fait l'objet d'un article à part.
+Sources : pages et CGV citées dans chaque section, lues le 22/11/2026 ; prix Effy relu le 02/01/2027. Une plateforme voisine, Habitatpresto, fonctionne par abonnement : elle fait l'objet d'un article à part.
 
 Travaux.com, Ootravaux et Effy vendent une demande de particulier partagée entre plusieurs pros. Quotatis distribue des poses déjà vendues en magasin.
 
 ## Travaux.com côté pro : comment ça marche
 
-Travaux.com a été fondée en 2006 à Aix-en-Provence. C'est une filiale d'Instapro Group, branche européenne de l'américain Angi ([page « Qui sommes-nous »](https://www.travaux.com/qui-sommes-nous), lue le 22/11/2026). Sa page d'accueil affiche 59 550 artisans et 222 982 avis, et sa page de vérification annonce 40 000 projets publiés par mois en moyenne en 2025 ([vérification administrative](https://www.travaux.com/verification-administrative), lue le 22/11/2026).
+Travaux.com a été fondée en 2006 à Aix-en-Provence. C'est une filiale d'Instapro Group, branche européenne de l'américain Angi ([page « Qui sommes-nous »](https://www.travaux.com/qui-sommes-nous), lue le 22/11/2026). Sa page d'accueil affiche 60 361 artisans et 225 480 avis (lue le 02/01/2027), et sa page de vérification annonce 40 000 projets publiés par mois en moyenne en 2025 ([vérification administrative](https://www.travaux.com/verification-administrative), lue le 22/11/2026).
 
 Le parcours, tel que la [page d'inscription pro](https://www.travaux.com/professionnel/inscription) le décrit (lue le 22/11/2026) :
 
@@ -89,7 +90,7 @@ Trois clauses comptent plus que les autres.
 
 ## Ce qu'en disent les pros : les avis publics sur Travaux.com
 
-Sur [Trustpilot](https://fr.trustpilot.com/review/travaux.com) (lu le 22/11/2026), Travaux.com affiche 4,1 sur 5 pour 10 995 avis, dont environ 1 230 sur les douze derniers mois : 64 % de cinq étoiles et 16 % d'une étoile. L'entreprise répond à la quasi-totalité des avis négatifs.
+Sur [Trustpilot](https://fr.trustpilot.com/review/travaux.com) (lu le 22/11/2026, page non vérifiable le 02/01/2027), Travaux.com affiche 4,1 sur 5 pour 10 995 avis, dont environ 1 230 sur les douze derniers mois : 64 % de cinq étoiles et 16 % d'une étoile. L'entreprise répond à la quasi-totalité des avis négatifs.
 
 **La note vient surtout des particuliers.** Dans les avis à cinq étoiles lus, aucun n'est écrit par un artisan : ce sont des clients contents de la rapidité, du choix et du travail réalisé.
 
@@ -120,7 +121,7 @@ Le 22/11/2026, [quotatis.fr](https://www.quotatis.fr/) ne propose plus aux pros 
 
 L'attribution suit des règles automatiques où la note de l'artisan pèse beaucoup : la proposition part à 5 artisans toutes les 30 minutes, pendant 48 heures au plus, et le client a déjà choisi sa date ([centre d'aide, attribution des forfaits](https://lecoindespros.leroymerlin.fr/help-category/attribution-des-forfaits/), lu le 22/11/2026).
 
-Sur [Trustpilot](https://fr.trustpilot.com/review/www.quotatis.fr) (lu le 22/11/2026), la page quotatis.fr affiche 2,5 sur 5 pour 339 avis, dont 19 sur les douze derniers mois, sans réponse aux avis négatifs. Les rares avis de pros jugent la rémunération des poses faible au regard des trajets et des fournitures, et regrettent le manque d'informations sur le chantier. Les avis de particuliers saluent souvent le travail de l'artisan et se plaignent des rendez-vous reportés ou du suivi.
+Sur [Trustpilot](https://fr.trustpilot.com/review/www.quotatis.fr) (lu le 22/11/2026, page non vérifiable le 02/01/2027), la page quotatis.fr affiche 2,5 sur 5 pour 339 avis, dont 19 sur les douze derniers mois, sans réponse aux avis négatifs. Les rares avis de pros jugent la rémunération des poses faible au regard des trajets et des fournitures, et regrettent le manque d'informations sur le chantier. Les avis de particuliers saluent souvent le travail de l'artisan et se plaignent des rendez-vous reportés ou du suivi.
 
 Ce que le modèle fait bien : pas de prospection, pas de devis, pas de facture à relancer, un paiement à date connue. Ce qu'il ne fait pas : vous apporter des clients à vous. Le client reste celui de l'enseigne, sur des poses simples.
 
@@ -136,23 +137,23 @@ Ootravaux est la plateforme de devis lancée en 2020 par le groupe Solocal ([qui
 - un même projet est proposé à 4 professionnels maximum ;
 - le classement tient compte de l'offre souscrite (référencement prioritaire ou offre « Booster Contact »), puis de l'activité et de la zone.
 
-Le référencement se fait « sans garantie de réception de demandes ni de conclusion de chantiers ». Le prix n'est pas public : la [page d'inscription Solocal](https://www.solocal.com/inscription-ootravaux) (lue le 22/11/2026) propose un rappel par un conseiller. La fiche [Trustpilot d'Ootravaux](https://fr.trustpilot.com/review/ootravaux.fr) n'affichait aucun avis le 22/11/2026 : nous n'avons pas de tendance à vous donner.
+Le référencement se fait « sans garantie de réception de demandes ni de conclusion de chantiers ». Le prix n'est pas public : la [page d'inscription Solocal](https://www.solocal.com/inscription-ootravaux) (lue le 22/11/2026) propose un rappel par un conseiller. La fiche [Trustpilot d'Ootravaux](https://fr.trustpilot.com/review/ootravaux.fr) n'affichait aucun avis le 22/11/2026 (page non vérifiable le 02/01/2027) : nous n'avons pas de tendance à vous donner.
 
 Ce que le modèle fait bien : un plafond écrit à 4 pros, et des règles de classement publiées. À demander avant de signer : le prix, la durée, et le nombre de demandes reçues dans votre métier et votre département.
 
-### Effy : des projets de rénovation énergétique à 39 € HT, partagés à 3
+### Effy : des projets de rénovation énergétique à 40 € HT, partagés à 3
 
-Effy s'adresse aux entreprises RGE de la rénovation énergétique. Sa [page pro](https://www.effy.fr/pro) (lue le 22/11/2026) propose une gestion gratuite des primes CEE et une offre payante, « Projets Qualifiés », « à partir de 39 € HT » par projet, sans engagement de durée. Un même projet est transmis à « 3 artisans partenaires maximum ». Effy annonce plus de 5 000 artisans partenaires.
+Effy s'adresse aux entreprises de la rénovation énergétique, avec un RGE exigé pour les travaux ouvrant droit aux primes CEE. Sa [page pro](https://www.effy.fr/pro) (lue le 02/01/2027) propose une gestion gratuite des primes CEE et une offre payante, « Projets Qualifiés », « à partir de 40€ HT » par projet, sans engagement de durée. Un même projet est transmis à « 3 artisans partenaires maximum ». Effy annonce plus de 5 000 artisans partenaires.
 
 Les [critères partenaires](https://www.effy.fr/pro/accompagnement-client/criteres-partenaire-effy) (mis à jour le 16/06/2026, lus le 22/11/2026) précisent que les projets sont qualifiés avant transmission : propriétaire d'un logement de plus de 50 m², disponible sous 30 jours, travaux voulus sous 6 mois, projet faisable. En échange, l'artisan s'engage à rappeler sous 48 heures, à se déplacer vite pour la visite technique et à demander la prime Effy pour ces clients. Aucune règle de remplacement des contacts n'est publiée.
 
-Sur [Trustpilot](https://fr.trustpilot.com/review/www.effy.fr) (lu le 22/11/2026), Effy affiche 4,5 sur 5 pour environ 9 060 avis, presque tous de particuliers : ils parlent des démarches d'aide, pas du service pro. Nous n'avons pas trouvé d'avis public de professionnels à résumer.
+Sur [Trustpilot](https://fr.trustpilot.com/review/www.effy.fr) (lu le 22/11/2026, page non vérifiable le 02/01/2027), Effy affiche 4,5 sur 5 pour environ 9 060 avis, presque tous de particuliers : ils parlent des démarches d'aide, pas du service pro. Nous n'avons pas trouvé d'avis public de professionnels à résumer.
 
 Ce que le modèle fait bien : une qualification écrite, un plafond à 3 artisans, un prix de départ public. Ce qu'il implique : vous travaillez aussi avec la prime de la plateforme.
 
 ## Le calcul à faire : le coût par chantier signé
 
-Comparer un contact à 39 € partagé à trois, un contact à prix variable partagé sans plafond et un contact exclusif n'a de sens qu'avec un seul chiffre : **ce que vous coûte un chantier signé**, visites comprises.
+Comparer un contact à 40 € partagé à trois, un contact à prix variable partagé sans plafond et un contact exclusif n'a de sens qu'avec un seul chiffre : **ce que vous coûte un chantier signé**, visites comprises.
 
 > coût par chantier signé = (prix des contacts + coût des visites) ÷ chantiers signés
 
@@ -179,11 +180,11 @@ Une plateforme de devis partagée a du sens quand vos chantiers sont courts à c
 Kairn est une de ces solutions, pas la seule. Kairn paie la publicité et vous envoie des particuliers qui ont demandé à être rappelés. Les conditions, telles qu'elles sont publiées sur la page [leads exclusifs](/leads) :
 
 - **chaque contact est envoyé à un seul professionnel** ;
-- **vous payez au contact** : 28 € HT en [pompe à chaleur](/leads-pompe-a-chaleur) (25 € HT dès 100 leads), 27 € HT en [isolation par l'extérieur](/leads-isolation-thermique-exterieur), 35 € HT en [photovoltaïque](/leads-panneaux-solaires) ; les autres thématiques sont sur devis ;
+- **vous payez au contact** : 28 € HT en [pompe à chaleur](/leads-pompe-a-chaleur) (25 € HT à la première commande ou dès 100 leads), 27 € HT en [isolation par l'extérieur](/leads-isolation-thermique-exterieur) (25 € HT à la première commande), 35 € HT en [photovoltaïque](/leads-panneaux-solaires), 25 € HT pour les [combles](/leads-isolation-combles) (23 € HT à la première commande) et les [fenêtres](/leads-fenetres-menuiserie), 30 € HT en [toiture](/leads-toiture) ; les autres thématiques (courtage, assurance) sont sur devis ;
 - **dès 10 contacts, sans abonnement ni engagement** ;
 - un contact en doublon ou hors zone que vous signalez est remplacé après vérification.
 
-Ce que Kairn ne fait pas : Kairn ne garantit ni chantiers ni ventes, et ne remplace pas un particulier qui ne répond plus. Le ticket d'entrée est réel : un test de 10 contacts en pompe à chaleur fait 280 € HT. Et Kairn ne couvre pas tous les métiers : pour un plombier ou un peintre en petits travaux, Travaux.com, votre fiche Google ou vos prescripteurs seront plus adaptés. Notre comparatif des canaux est dans [trouver des chantiers chez les particuliers](/blog/trouver-des-chantiers-particuliers).
+Ce que Kairn ne fait pas : Kairn ne garantit ni chantiers ni ventes, et ne remplace pas un particulier qui ne répond plus. Le ticket d'entrée est réel : un test de 10 contacts en pompe à chaleur fait 250 € HT à la première commande. Et Kairn ne couvre pas tous les métiers : pour un plombier ou un peintre en petits travaux, Travaux.com, votre fiche Google ou vos prescripteurs seront plus adaptés. Notre comparatif des canaux est dans [trouver des chantiers chez les particuliers](/blog/trouver-des-chantiers-particuliers).
 
 Si le calcul penche vers l'exclusif, vous pouvez [commander vos premiers contacts](/commander). Quelle que soit la source, le premier appel décide de la suite : voici [comment rappeler un lead de rénovation](/blog/rappeler-un-lead-renovation).
 
@@ -191,7 +192,7 @@ Si le calcul penche vers l'exclusif, vous pouvez [commander vos premiers contact
 
 - Travaux.com : pas d'abonnement, contact de 1 à 99 € HT dû quand le particulier vous choisit, partagé avec d'autres pros, avoir seulement pour coordonnées fausses.
 - Quotatis ne vend plus de contacts aux pros : il distribue des poses Leroy Merlin à prix fixé.
-- Ootravaux : 4 pros maximum, prix non public. Effy : dès 39 € HT, 3 artisans maximum, réservé aux RGE.
+- Ootravaux : 4 pros maximum, prix non public. Effy : dès 40 € HT, 3 artisans maximum, RGE exigé pour les travaux aidés.
 - 123devis : rien de vérifiable le 22/11/2026.
 - Décidez sur le coût par chantier signé, visites comprises.
 
@@ -202,6 +203,6 @@ Si le calcul penche vers l'exclusif, vous pouvez [commander vos premiers contact
 - Travaux.com, articles [demande directe](https://www.travaux.com/blog/se-positionner-sur-un-projet-qu-est-ce-qu-une-demande-directe) et [5 conseils](https://www.travaux.com/blog/5-conseils-pour-profiter-au-mieux-de-travaux-com), mis à jour le 24/08/2026, lus le 22/11/2026.
 - [Quotatis, page pros](https://www.quotatis.fr/) et centre d'aide Leroy Merlin Forfaits ([facturation](https://lecoindespros.leroymerlin.fr/help-category/facturation-et-paiement/), [attribution](https://lecoindespros.leroymerlin.fr/help-category/attribution-des-forfaits/)), lus le 22/11/2026.
 - [Ootravaux, conditions de parution](https://www.ootravaux.fr/conditions-de-parution) et [qui sommes-nous](https://www.ootravaux.fr/qui-sommes-nous) ; [Solocal, inscription Ootravaux](https://www.solocal.com/inscription-ootravaux), lus le 22/11/2026.
-- [Effy, page pro](https://www.effy.fr/pro) et [critères partenaires](https://www.effy.fr/pro/accompagnement-client/criteres-partenaire-effy), lus le 22/11/2026.
+- [Effy, page pro](https://www.effy.fr/pro) et [critères partenaires](https://www.effy.fr/pro/accompagnement-client/criteres-partenaire-effy), lus le 02/01/2027.
 - [DGCCRF, règles du démarchage téléphonique](https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/les-regles-du-demarchage-telephonique-simposant-aux-entreprises), fiche du 27/07/2026, lue le 22/11/2026.
 - Avis : Trustpilot ([Travaux.com](https://fr.trustpilot.com/review/travaux.com), [Quotatis](https://fr.trustpilot.com/review/www.quotatis.fr), [Effy](https://fr.trustpilot.com/review/www.effy.fr), [Ootravaux](https://fr.trustpilot.com/review/ootravaux.fr)) et [Custplace, 123devis](https://fr.custplace.com/123devis), lus le 22/11/2026.

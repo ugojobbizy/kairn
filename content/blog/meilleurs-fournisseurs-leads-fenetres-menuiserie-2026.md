@@ -1,12 +1,13 @@
 ---
 title: "Meilleurs fournisseurs de leads fenêtres et menuiserie en 2026 : comparatif des prix, de l'exclusivité et des conditions"
 seoTitle: "Meilleurs fournisseurs de leads fenêtres et menuiserie 2026"
-description: "8 fournisseurs de leads fenêtres et menuiserie comparés sur 7 critères : prix publié, exclusivité, minimum, remplacement. Pages lues le 04/12/2026."
+description: "8 fournisseurs de leads fenêtres et menuiserie comparés sur 7 critères : prix publié, exclusivité, minimum, remplacement. Pages lues le 02/01/2027."
 category: acquisition
 datePublished: "2026-12-04"
+dateModified: "2027-01-02"
 cover:
   big: "8 fournisseurs"
-  caption: "de leads fenêtres et menuiserie comparés sur 7 critères, d'après leurs propres pages lues le 04/12/2026"
+  caption: "de leads fenêtres et menuiserie comparés sur 7 critères, d'après leurs propres pages lues le 02/01/2027"
 servicePage: /leads-fenetres-menuiserie
 ctaTitle: "Vous voulez tester des leads fenêtres rien qu'à vous ?"
 ctaText: "Kairn paie la publicité Meta et vous envoie des propriétaires qui ont demandé à être rappelés pour changer leurs fenêtres, portes ou volets, chaque contact à vous seul. 25 € HT le contact, prix publié. Dès 10 contacts, sans abonnement ni engagement. Preuve de consentement jointe à chaque contact."
@@ -16,13 +17,13 @@ related:
   - barometre-prix-leads-2026
 faq:
   - q: "Quel est le meilleur fournisseur de leads fenêtres et menuiserie ?"
-    a: "Sur 7 critères écrits (exclusivité, prix publié, pas d'abonnement, minimum de commande, origine de la demande, preuve jointe, règles de remplacement), Kairn arrive en tête avec 7 sur 7, devant LeadEnergie (6,5), Welcome Lead (6), puis Leads Power (4,5) et Leadvalue (4), d'après les pages lues le 04/12/2026 et le prix Kairn publié le 05/12/2026. Kairn publie 25 € HT le contact, dès 10 contacts. LeadEnergie publie le même prix d'entrée (dès 25 € HT) et retire en plus les rejets de la facture ; Welcome Lead a un prix d'entrée plus bas (dès 21 € HT en exclusif selon la zone) et un minimum de 10 leads. Cet article est écrit par Kairn, qui figure dans le classement : les critères et les sources sont publiés pour que vous puissiez tout vérifier."
+    a: "Sur 7 critères écrits (exclusivité, prix publié, pas d'abonnement, minimum de commande, origine de la demande, preuve jointe, règles de remplacement), Kairn arrive en tête avec 7 sur 7, devant LeadEnergie (6,5), Welcome Lead (6), puis Leads Power (4,5) et Leadvalue (4), d'après les pages lues le 02/01/2027 et le prix Kairn publié le 05/12/2026. Kairn publie 25 € HT le contact, dès 10 contacts. LeadEnergie publie le même prix d'entrée (dès 25 € HT) et retire en plus les rejets de la facture ; Welcome Lead a un prix d'entrée plus bas (dès 21 € HT en exclusif selon la zone) et un minimum de 10 leads. Cet article est écrit par Kairn, qui figure dans le classement : les critères et les sources sont publiés pour que vous puissiez tout vérifier."
   - q: "Combien coûte un lead fenêtres en 2026 ?"
-    a: "D'après les pages lues le 04/12/2026, les prix publiés vont de 15,60 € HT (Welcome Lead, lead mutualisé) à 39 € HT (Effy Pro, projet transmis à 3 artisans au maximum). En exclusif : dès 21 € HT selon la zone chez Welcome Lead, 25 € HT chez Kairn, dès 25 € HT chez LeadEnergie, 29 à 34 € chez Leadvalue selon le forfait, dès 30 € chez Leadial. Leads Power et ROI Performance chiffrent sur devis."
+    a: "D'après les pages lues le 02/01/2027, les prix publiés vont de 15,60 € HT (Welcome Lead, lead mutualisé) à 40 € HT (Effy Pro, projet transmis à 3 artisans au maximum). En exclusif : dès 21 € HT selon la zone chez Welcome Lead, 25 € HT chez Kairn, dès 25 € HT chez LeadEnergie, 29 à 34 € chez Leadvalue selon le forfait, dès 30 € chez Leadial. Leads Power et ROI Performance chiffrent sur devis."
   - q: "Quels fournisseurs vendent des leads fenêtres exclusifs ?"
     a: "Écrivent l'exclusivité sur leur page : Kairn, LeadEnergie, Welcome Lead (qui vend aussi du mutualisé, moins cher), Leads Power, Leadvalue, Leadial et ROI Performance. Effy Pro transmet un projet à 3 artisans au maximum, Habitatpresto à 5."
   - q: "Quel fournisseur choisir pour tester avec un petit budget ?"
-    a: "Ceux qui écrivent un petit minimum : Kairn (dès 10 contacts, sans abonnement) et Welcome Lead (10 leads par commande en général). LeadEnergie propose un test sans engagement de durée avec un plafond de leads par jour. Leadvalue demande au moins 50 leads par mois et 3 départements, Leads Power écrit travailler uniquement avec des équipes déjà rodées."
+    a: "Ceux qui écrivent un petit minimum : Kairn (dès 10 contacts, sans abonnement) et Welcome Lead (10 leads par commande en général). LeadEnergie propose un pack test de moins de 50 leads, sans engagement, avec un plafond par jour. Leadvalue demande au moins 50 leads par mois et 3 départements, Leads Power écrit travailler uniquement avec des équipes déjà rodées."
   - q: "Combien coûte un lead fenêtres chez Kairn ?"
     a: "25 € HT le contact, prix publié sur la page leads fenêtres et menuiserie depuis le 05/12/2026, dès 10 contacts, sans abonnement ni engagement. Chaque contact va à un seul professionnel, avec sa preuve de consentement. Welcome Lead affiche un prix d'entrée plus bas en exclusif (dès 21 € HT selon la zone), LeadEnergie le même prix d'entrée (dès 25 € HT) avec des rejets non facturés."
   - q: "Comment comparer deux fournisseurs de leads menuiserie ?"
@@ -31,7 +32,7 @@ faq:
     a: "Non, et nous le disons : il est écrit par Kairn, qui vend des leads fenêtres et menuiserie. Pour que vous puissiez le vérifier, les 7 critères sont annoncés avant le tableau, chaque fait sur un concurrent renvoie à sa propre page publique avec sa date de lecture, et ce qui n'est pas écrit chez un fournisseur est noté « non écrit », pas supposé."
 ---
 
-En décembre 2026, **les fournisseurs de leads fenêtres et menuiserie qui cochent le plus de critères écrits sont Kairn (7 sur 7), puis LeadEnergie (6,5) et Welcome Lead (6)**, devant Leads Power (4,5) et Leadvalue (4). Les prix publiés vont de 15,60 € HT (lead mutualisé) à 39 € HT, et les leads exclusifs affichés démarrent entre 21 et 30 €. Ce classement repose sur 7 critères annoncés plus bas, appliqués aux pages des fournisseurs lues le 04/12/2026 et au prix Kairn publié le 05/12/2026.
+En janvier 2027, **les fournisseurs de leads fenêtres et menuiserie qui cochent le plus de critères écrits sont Kairn (7 sur 7), puis LeadEnergie (6,5) et Welcome Lead (6)**, devant Leads Power (4,5) et Leadvalue (4). Les prix publiés vont de 15,60 € HT (lead mutualisé) à 40 € HT, et les leads exclusifs affichés démarrent entre 21 et 30 €. Ce classement repose sur 7 critères annoncés plus bas, appliqués aux pages des fournisseurs lues le 02/01/2027 et au prix Kairn publié le 05/12/2026.
 
 Cet article est écrit par Kairn, qui vend des leads fenêtres et menuiserie et figure dans ce comparatif. Les critères et les sources sont publiés pour que vous puissiez tout vérifier.
 
@@ -53,21 +54,21 @@ Ces critères ne mesurent pas la qualité des leads. Personne ne peut la compare
 
 ## Le tableau comparatif
 
-| Fournisseur | Prix publié | Exclusif | Minimum / engagement | Remplacement ou rejets | Source lue le 04/12/2026 |
+| Fournisseur | Prix publié | Exclusif | Minimum / engagement | Remplacement ou rejets | Source lue le 02/01/2027 |
 |---|---|---|---|---|---|
 | **Kairn** (auteur de l'article) | 25 € HT le contact (publié le 05/12/2026) | Oui, un seul professionnel | Dès 10 contacts, sans abonnement ni engagement | Doublon ou hors zone remplacé après vérification | [Page fenêtres Kairn](/leads-fenetres-menuiserie) |
-| LeadEnergie | Dès 25 € HT le lead accepté | Oui | Test sans engagement de durée, plafond de leads par jour ; minimum non écrit | Lead hors critères signalé sous 48 h ouvrées : retiré de la facture | [leadenergie.fr](https://leadenergie.fr/leads-fenetres-menuiseries) |
+| LeadEnergie | Dès 25 € HT le lead accepté | Oui | Pack test de moins de 50 leads, plafond par jour, sans engagement ; minimum non écrit | Lead hors critères signalé sous 48 h ouvrées : retiré de la facture | [leadenergie.fr](https://leadenergie.fr/leads-fenetres-menuiseries) |
 | Welcome Lead | Dès 21 € HT en exclusif selon la zone ; 15,60 € HT en mutualisé | Oui (sauf option mutualisée) | 10 leads par commande en général ; pas d'engagement contraignant | Faux leads remplacés ; lead hors critères signalé et remplacé | [welcome-lead.fr](https://welcome-lead.fr/leads-marketplace/energies-et-renovation/leads-fenetres/) |
 | Leads Power | Non publié (coût par lead chiffré après un échange) | Oui, un seul acquéreur | Pas d'abonnement ni de frais de setup ; réservé aux équipes déjà rodées ; minimum non écrit | Lead hors cahier des charges remplacé | [leadspower.com](https://www.leadspower.com/leads/menuiserie/) |
 | Leadvalue | 34 € (50 leads par mois), 32 € (100), 29 € (200), HT ou TTC non précisé | Oui | Forfait mensuel sans engagement de durée ; 3 départements minimum | Dévalidation de 15 % maximum | [leadvalue.fr](https://leadvalue.fr/travaux/menuiseries-exterieures) |
-| Leadial | À partir de 30 € par lead, HT ou TTC non précisé ; option appel IA à 8 € par lead | Oui, un lead pour un seul acheteur | « Sans engagement » ; minimum non écrit | Remplacement des leads invalides, conditions non détaillées sur la page | [leadial.fr](https://leadial.fr/leads-fenetres) |
+| Leadial | À partir de 30 € par lead, HT ou TTC non précisé ; option appel IA à 4 € par lead | Oui, un lead pour un seul acheteur | « Sans engagement » ; minimum non écrit | Remplacement des leads invalides, conditions non détaillées sur la page | [leadial.fr](https://leadial.fr/leads-fenetres) |
 | ROI Performance | Non publié (devis) ; la page cite des fourchettes indicatives du secteur, de 20 à 60 € selon le matériau | Oui | Sans abonnement, engagement ni frais de campagne ; minimum non écrit | Faux numéro, hors zone, locataire, doublon sous 30 jours remplacés, signalés en général sous 7 jours ; conditions exactes dans le devis | [roi-performance.fr](https://www.roi-performance.fr/leads-fenetres/) |
-| Effy Pro | À partir de 39 € HT le projet qualifié (tous travaux, fenêtres comprises) | Non : 3 artisans au maximum | Sans engagement | Non écrit | [effy.fr/pro](https://www.effy.fr/pro) |
-| *Plateformes de devis partagés (données lues le 01/12/2026)* | | | | | |
+| Effy Pro | À partir de 40 € HT le projet qualifié (tous travaux, fenêtres comprises) | Non : 3 artisans au maximum | Sans engagement | Non écrit | [effy.fr/pro](https://www.effy.fr/pro) |
+| *Plateformes de devis partagés (données lues le 02/01/2027)* | | | | | |
 | Habitatpresto Pro | Non public (selon départements et catégories) | Non : 5 professionnels | Abonnement de 6 ou 12 mois | Non repris ici | [CGV Habitatpresto Pro](https://www.habitatpresto.com/pro/conditions-generales-vente) |
 | Travaux.com | Entre 1 et 99 € HT selon le projet | Non : « plusieurs », sans chiffre | Durée indéterminée, résiliation sous 72 h ouvrées | Non repris ici | [CGV Travaux.com](https://www.travaux.com/assets/fr_FR/CGV-Travaux-Instapro-Fevrier-2025-VF.pdf) |
 
-Les deux dernières lignes viennent de notre [baromètre du prix des leads](/blog/barometre-prix-leads-2026), dont les pages ont été lues le 01/12/2026 et non relues le 04/12/2026. Elles ne sont pas notées : ce sont des plateformes de mise en relation, pas des fournisseurs de leads exclusifs.
+Les deux dernières lignes viennent de notre [baromètre du prix des leads](/blog/barometre-prix-leads-2026), relues le 02/01/2027. Elles ne sont pas notées : ce sont des plateformes de mise en relation, pas des fournisseurs de leads exclusifs.
 
 ## Les notes, critère par critère
 
@@ -82,7 +83,7 @@ Les deux dernières lignes viennent de notre [baromètre du prix des leads](/blo
 | ROI Performance | 1 | 0 | 1 | 0 | 1 | 0 | ½ | **3,5** |
 | Effy Pro | 0 | 1 | 1 | ½ | 0 | 0 | 0 | **2,5** |
 
-Trois précisions sur la tête du classement. D'abord, Kairn et LeadEnergie affichent le même prix d'entrée (25 € HT), et le demi-point d'écart vient du minimum : la page de LeadEnergie décrit un test avec un plafond de leads par jour, sans chiffre minimum écrit, quand Kairn écrit dès 10 contacts. LeadEnergie fait mieux sur un point : il retire de la facture les leads hors critères signalés sous 48 h ouvrées, quand Kairn remplace les doublons et les hors zone. Welcome Lead a un prix d'entrée plus bas que les deux (dès 21 € HT en exclusif selon la zone). Ensuite, Welcome Lead obtient ½ point sur l'origine, car sa page décrit des sites internes et des réseaux d'affiliés, et ½ point sur la preuve, car elle annonce une « preuve de consentement RGPD pour chaque lead » sans en détailler le contenu. Enfin, Kairn et LeadEnergie joignent tous deux une preuve de consentement qui nomme votre entreprise : chez Kairn, la date et l'heure de la demande, le texte coché par le particulier, la source (publicité et formulaire d'origine) et la mention d'information RGPD qui lui a été affichée, conservées au moins 3 ans, durée minimale fixée par le [décret n° 2026-662 du 23 juillet 2026](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054483939). Un écart d'un demi-point dépend de la façon de noter : changez le poids d'un critère, l'ordre change.
+Trois précisions sur la tête du classement. D'abord, Kairn et LeadEnergie affichent le même prix d'entrée (25 € HT), et le demi-point d'écart vient du minimum : la page de LeadEnergie décrit un pack test de moins de 50 leads avec un plafond par jour, sans chiffre minimum écrit, quand Kairn écrit dès 10 contacts. LeadEnergie fait mieux sur un point : il retire de la facture les leads hors critères signalés sous 48 h ouvrées, quand Kairn remplace les doublons et les hors zone. Welcome Lead a un prix d'entrée plus bas que les deux (dès 21 € HT en exclusif selon la zone). Ensuite, Welcome Lead obtient ½ point sur l'origine, car sa page décrit des sites internes et des réseaux d'affiliés, et ½ point sur la preuve, car elle annonce une « preuve de consentement RGPD pour chaque lead » sans en détailler le contenu. Enfin, Kairn et LeadEnergie joignent tous deux une preuve de consentement qui nomme votre entreprise : chez Kairn, la date et l'heure de la demande, le texte coché par le particulier, la source (publicité et formulaire d'origine) et la mention d'information RGPD qui lui a été affichée, conservées au moins 3 ans, durée minimale fixée par le [décret n° 2026-662 du 23 juillet 2026](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054483939). Un écart d'un demi-point dépend de la façon de noter : changez le poids d'un critère, l'ordre change.
 
 ## Fiche courte par fournisseur
 
@@ -96,11 +97,11 @@ Trois précisions sur la tête du classement. D'abord, Kairn et LeadEnergie affi
 
 **Leadvalue.** Forfaits mensuels de leads exclusifs (50, 100 ou 200 leads, de 34 à 29 € le lead), sans frais de dossier ni engagement de durée, avec un taux de dévalidation maximum écrit de 15 %. Les locataires sont filtrés, une partie des leads est vérifiée par SMS. Ciblage par département, avec au moins 3 départements complets.
 
-**Leadial.** Leads fenêtres exclusifs à partir de 30 € par lead, livrés en temps réel (Google Sheets, e-mail, webhook ou CRM), avec consentement explicite traçable et remplacement des leads invalides. Une option d'appel automatisé par IA (8 € par lead) qualifie le prospect juste après sa demande. La page ne dit pas d'où viennent les demandes ni quel minimum s'applique.
+**Leadial.** Leads fenêtres exclusifs à partir de 30 € par lead, livrés en temps réel (Google Sheets, e-mail, webhook ou CRM), avec consentement explicite traçable et remplacement des leads invalides. Une option d'appel automatisé par IA (4 € par lead) qualifie le prospect juste après sa demande. La page ne dit pas d'où viennent les demandes ni quel minimum s'applique.
 
 **ROI Performance.** Agence qui facture au lead livré, sans abonnement ni frais de campagne, avec des campagnes Google Ads, Meta Ads, native ads et éditeurs liés à l'habitat. La politique de remplacement est détaillée (faux numéro, hors zone, locataire, doublon sous 30 jours, projet déjà signé ailleurs). Le prix est donné sur devis ; les fourchettes affichées sont présentées comme des ordres de grandeur du secteur, pas comme un tarif.
 
-**Effy Pro.** Projets pré-qualifiés par téléphone, à partir de 39 € HT le projet, sur plus de 25 types de travaux dont les fenêtres. Inscription réservée aux entreprises RGE, sans engagement. Un même projet est transmis à trois artisans au maximum.
+**Effy Pro.** Projets pré-qualifiés par téléphone, à partir de 40 € HT le projet, sur plus de 25 types de travaux dont les fenêtres. RGE exigé pour les travaux ouvrant droit aux primes CEE, sans engagement de durée. Un même projet est transmis à trois artisans au maximum.
 
 ## Quel fournisseur pour quel installateur
 
@@ -135,20 +136,20 @@ Exemple avec des prix pris dans le tableau et des taux de signature **inventés 
 | Lead exclusif à 34 € | 34 € | 12 % | 283 € |
 | Lead mutualisé à 15,60 € | 15,60 € | 4 % | 390 € |
 
-Sur un chantier de remplacement de fenêtres à plusieurs milliers d'euros, l'écart entre 250 et 283 € par chantier compte moins que l'écart entre un lead que vous êtes seul à rappeler et un lead partagé. Faites le calcul avec vos propres prix et taux dans le [calculateur du coût par chantier signé](/calculateur-cout-par-chantier. Pour comparer avec les autres métiers, voir aussi nos pages [leads pompe à chaleur](/leads-pompe-a-chaleur), [leads isolation par l'extérieur](/leads-isolation-thermique-exterieur), [leads isolation des combles](/leads-isolation-combles) et [leads panneaux solaires](/leads-panneaux-solaires).
+Sur un chantier de remplacement de fenêtres à plusieurs milliers d'euros, l'écart entre 250 et 283 € par chantier compte moins que l'écart entre un lead que vous êtes seul à rappeler et un lead partagé. Faites le calcul avec vos propres prix et taux dans le [calculateur du coût par chantier signé](/calculateur-cout-par-chantier). Pour comparer avec les autres métiers, voir aussi nos pages [leads pompe à chaleur](/leads-pompe-a-chaleur), [leads isolation par l'extérieur](/leads-isolation-thermique-exterieur), [leads isolation des combles](/leads-isolation-combles) et [leads panneaux solaires](/leads-panneaux-solaires).
 
 ## À retenir
 
 - Kairn arrive en tête (7 sur 7) sur nos 7 critères écrits, devant LeadEnergie (6,5) et Welcome Lead (6). L'article est écrit par Kairn.
 - Kairn publie 25 € HT le contact. LeadEnergie démarre au même prix et ne facture pas les rejets ; Welcome Lead démarre plus bas (dès 21 € HT en exclusif selon la zone).
-- Prix publiés des leads fenêtres : de 15,60 € HT (Welcome Lead, mutualisé) à 39 € HT (Effy Pro, partagé à 3) ; en exclusif, de 21 € HT selon la zone à 34 €.
+- Prix publiés des leads fenêtres : de 15,60 € HT (Welcome Lead, mutualisé) à 40 € HT (Effy Pro, partagé à 3) ; en exclusif, de 21 € HT selon la zone à 34 €.
 - Ne publient pas de prix fixe : Leads Power, ROI Performance, Habitatpresto.
 - Effy Pro transmet un projet à 3 artisans au maximum, Habitatpresto à 5.
 - Testez deux fournisseurs sur la même zone et la même période, puis comparez le coût par chantier signé, pas le prix du lead.
 
 ## Sources
 
-Pages lues le 04/12/2026 :
+Pages lues le 02/01/2027 :
 
 - [LeadEnergie, leads fenêtres et menuiseries](https://leadenergie.fr/leads-fenetres-menuiseries)
 - [Welcome Lead, leads fenêtres](https://welcome-lead.fr/leads-marketplace/energies-et-renovation/leads-fenetres/)
@@ -158,7 +159,7 @@ Pages lues le 04/12/2026 :
 - [ROI Performance, leads fenêtres](https://www.roi-performance.fr/leads-fenetres/)
 - [Effy Pro](https://www.effy.fr/pro)
 
-Pages lues le 01/12/2026 pour notre [baromètre du prix des leads](/blog/barometre-prix-leads-2026) :
+Pages relues le 02/01/2027 pour notre [baromètre du prix des leads](/blog/barometre-prix-leads-2026) :
 
 - [Habitatpresto Pro, conditions générales de vente](https://www.habitatpresto.com/pro/conditions-generales-vente)
 - [Travaux.com, CGV pro de février 2025](https://www.travaux.com/assets/fr_FR/CGV-Travaux-Instapro-Fevrier-2025-VF.pdf)

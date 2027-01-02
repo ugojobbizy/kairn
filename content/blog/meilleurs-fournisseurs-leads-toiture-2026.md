@@ -1,12 +1,13 @@
 ---
 title: "Meilleurs fournisseurs de leads toiture en 2026 : comparatif des prix, de l'exclusivité et des conditions"
 seoTitle: "Meilleurs fournisseurs de leads toiture 2026"
-description: "9 fournisseurs de leads toiture et couverture comparés sur 7 critères : prix publié (25 à 60 €, Kairn 30 € HT), exclusivité, minimum. Pages lues le 04/12/2026."
+description: "9 fournisseurs de leads toiture et couverture comparés sur 7 critères : prix publié (25 à 60 €, Kairn 30 € HT), exclusivité, minimum. Pages lues le 02/01/2027."
 category: acquisition
 datePublished: "2026-12-04"
+dateModified: "2027-01-02"
 cover:
   big: "9 fournisseurs"
-  caption: "de leads toiture et couverture comparés sur 7 critères, d'après leurs propres pages lues le 04/12/2026"
+  caption: "de leads toiture et couverture comparés sur 7 critères, d'après leurs propres pages lues le 02/01/2027"
 servicePage: /leads-toiture
 ctaTitle: "Vous voulez des leads toiture rien qu'à vous ?"
 ctaText: "Kairn paie la publicité Meta dans votre zone et vous envoie des propriétaires qui ont demandé à être rappelés pour leur toiture, chaque contact à vous seul. 30 € HT le contact, dès 10 contacts, sans abonnement ni engagement. Preuve de consentement jointe à chaque contact."
@@ -16,9 +17,9 @@ related:
   - lead-exclusif-ou-mutualise
 faq:
   - q: "Quel est le meilleur fournisseur de leads toiture ?"
-    a: "Sur 7 critères écrits (exclusivité, prix publié, pas d'abonnement, minimum de commande, origine de la demande, preuve jointe, règles de remplacement), Kairn arrive en tête avec 7 sur 7, devant LeadEnergie (6,5, sur l'isolation de toiture seulement), BATI LEADS (5), puis Leads Power, Ads Revolution et ONE ONLINE (4,5), d'après les pages lues le 04/12/2026. LeadEnergie a le prix d'entrée le plus bas (dès 25 € HT par lead accepté, contre 30 € HT chez Kairn) et retire de la facture les leads hors critères. Cet article est écrit par Kairn, qui figure dans le classement : les critères et les sources sont publiés pour que vous puissiez tout vérifier."
+    a: "Sur 7 critères écrits (exclusivité, prix publié, pas d'abonnement, minimum de commande, origine de la demande, preuve jointe, règles de remplacement), Kairn arrive en tête avec 7 sur 7, devant LeadEnergie (6,5, sur l'isolation de toiture seulement), BATI LEADS (5), puis Leads Power, Ads Revolution, ONE ONLINE et Sunleads (4,5), d'après les pages lues le 02/01/2027. LeadEnergie a le prix d'entrée le plus bas (dès 25 € HT par lead accepté, contre 30 € HT chez Kairn) et retire de la facture les leads hors critères. Cet article est écrit par Kairn, qui figure dans le classement : les critères et les sources sont publiés pour que vous puissiez tout vérifier."
   - q: "Combien coûte un lead toiture en 2026 ?"
-    a: "Les prix publiés vont de 25 € HT (LeadEnergie, isolation de toiture, par lead accepté) à 60 € (Ads Revolution et BATI LEADS, haut de fourchette), d'après les pages lues le 04/12/2026. Kairn publie 30 € HT le contact, Leadcall « à partir de 30 € HT », Ads Revolution 38 à 60 €, BATI LEADS 40 à 60 € en moyenne pour un lead couvreur. Leads Power, ONE ONLINE, Sunleads et Vos Travaux Réno chiffrent sur devis."
+    a: "Les prix publiés vont de 25 € HT (LeadEnergie, isolation de toiture, par lead accepté) à 60 € (Ads Revolution et BATI LEADS, haut de fourchette), d'après les pages lues le 02/01/2027. Kairn publie 30 € HT le contact, Leadcall « à partir de 30 € HT », Ads Revolution 38 à 60 €, BATI LEADS 40 à 60 € en moyenne pour un lead couvreur. Leads Power, ONE ONLINE, Sunleads et Vos Travaux Réno chiffrent sur devis."
   - q: "Quels fournisseurs vendent des leads toiture exclusifs ?"
     a: "Écrivent l'exclusivité sur leur page toiture : Kairn, LeadEnergie, Leads Power, Ads Revolution, ONE ONLINE, Leadcall et BATI LEADS (exclusivité sur votre zone). Sunleads écrit « exclusifs par défaut », avec une option non exclusive possible. Les plateformes de devis partagés transmettent une demande à plusieurs professionnels : 5 chez Habitatpresto, « plusieurs » sans chiffre chez Travaux.com."
   - q: "Quel fournisseur de leads toiture choisir pour tester avec un petit budget ?"
@@ -29,7 +30,7 @@ faq:
     a: "Non, et nous le disons : il est écrit par Kairn, qui vend des leads toiture. Pour que vous puissiez le vérifier, les 7 critères sont annoncés avant le tableau, chaque fait sur un concurrent renvoie à sa propre page publique avec sa date de lecture, et ce qui n'est pas écrit chez un fournisseur est noté « non écrit », pas supposé. Ce que font mieux les autres est écrit aussi : LeadEnergie a un prix d'entrée plus bas (25 € HT)."
 ---
 
-En décembre 2026, **les fournisseurs de leads toiture qui cochent le plus de critères écrits sont Kairn (7 sur 7), puis LeadEnergie (6,5, sur l'isolation de toiture seulement) et BATI LEADS (5)**, puis Leads Power, Ads Revolution et ONE ONLINE (4,5). Les prix publiés vont de 25 € HT à 60 € le lead (30 € HT chez Kairn), et quatre fournisseurs ne publient pas de prix pour la toiture. Ce classement repose sur 7 critères annoncés plus bas, appliqués aux pages des fournisseurs lues le 04/12/2026.
+En janvier 2027, **les fournisseurs de leads toiture qui cochent le plus de critères écrits sont Kairn (7 sur 7), puis LeadEnergie (6,5, sur l'isolation de toiture seulement) et BATI LEADS (5)**, puis Leads Power, Ads Revolution, ONE ONLINE et Sunleads (4,5). Les prix publiés vont de 25 € HT à 60 € le lead (30 € HT chez Kairn), et quatre fournisseurs ne publient pas de prix pour la toiture. Ce classement repose sur 7 critères annoncés plus bas, appliqués aux pages des fournisseurs lues le 02/01/2027.
 
 Cet article est écrit par Kairn, qui vend des leads toiture et figure dans ce comparatif. Les critères et les sources sont publiés pour que vous puissiez tout vérifier.
 
@@ -53,10 +54,10 @@ Ces critères ne mesurent pas la qualité des leads : elle dépend de votre zone
 
 ## Le tableau comparatif
 
-| Fournisseur | Prix publié | Exclusif | Minimum / engagement | Remplacement ou rejets | Source lue le 04/12/2026 |
+| Fournisseur | Prix publié | Exclusif | Minimum / engagement | Remplacement ou rejets | Source lue le 02/01/2027 |
 |---|---|---|---|---|---|
 | **Kairn** (auteur de l'article) | 30 € HT le contact | Oui, un seul professionnel | Dès 10 contacts, sans abonnement ni engagement | Doublon ou hors zone remplacé après vérification | [Page toiture Kairn](/leads-toiture) |
-| LeadEnergie (isolation de toiture seulement) | Dès 25 € HT le lead accepté | Oui | Sans engagement de durée, plafond par jour ; minimum non écrit | Rejets non facturés : hors critères signalé sous 48 h ouvrées | [leadenergie.fr](https://leadenergie.fr/leads-isolation-toiture) |
+| LeadEnergie (isolation de toiture seulement) | Dès 25 € HT le lead accepté | Oui | Pack test de moins de 50 leads, plafond par jour, sans engagement ; minimum non écrit | Rejets non facturés : hors critères signalé sous 48 h ouvrées | [leadenergie.fr](https://leadenergie.fr/leads-isolation-toiture) |
 | BATI LEADS | 40 à 60 € en moyenne (page couvreur) ; grille 49 € (10 leads par mois) et 39 € (50 par mois) ; HT ou TTC non précisé | Oui, sur votre zone | Sans engagement sur ces deux formules | Lead invalide ou hors critères remplacé | [Page couvreur](https://bati-leads.fr/leads-couvreur) et [tarifs](https://bati-leads.fr/tarifs) |
 | Leads Power | Non publié (chiffré après un échange) | Oui | Pas d'abonnement ni de frais de setup ; réservé aux équipes déjà rodées ; minimum non écrit | Lead hors cahier des charges remplacé | [leadspower.com](https://www.leadspower.com/leads/toiture/) |
 | Ads Revolution | 38 à 60 € par lead, HT ou TTC non précisé | Oui, « 100 % exclusifs » | 20 leads minimum ; offre d'essai sans engagement | Faux numéros et doublons remplacés sous 72 h | [ads-revolution.com](https://ads-revolution.com/leads-toiture/) |
@@ -64,11 +65,11 @@ Ces critères ne mesurent pas la qualité des leads : elle dépend de votre zone
 | Sunleads | Non publié (au lead ou au pack, selon devis) | Oui par défaut ; option non exclusive possible | Test pilote conseillé ; minimum et engagement non écrits | Numéro invalide, doublon, hors zone : remplacement ou avoir | [sunleads.fr](https://sunleads.fr/generation-de-leads/leads-toiture/) |
 | Leadcall | À partir de 30 € HT | Oui, non mutualisé | Non écrit | Échange en cas de faux numéro ou de doublon avéré | [leadcall.fr](https://leadcall.fr/leads-toiture/) |
 | Vos Travaux Réno | Non publié (package proposé par un conseiller) | Oui selon la FAQ ; ailleurs « des options de leads exclusifs » | Non écrit | Non écrit | [vos-travaux-reno.com](https://vos-travaux-reno.com/leads-toiture/) |
-| *Plateformes de devis partagés (données lues le 01/12/2026)* | | | | | |
+| *Plateformes de devis partagés (données lues le 02/01/2027)* | | | | | |
 | Habitatpresto Pro | Non public (selon départements et catégories) | Non : 5 professionnels | Abonnement de 6 ou 12 mois | Non repris ici | [CGV Habitatpresto Pro](https://www.habitatpresto.com/pro/conditions-generales-vente) |
 | Travaux.com | Entre 1 et 99 € HT selon le projet | Non : « plusieurs », sans chiffre | Durée indéterminée, résiliation sous 72 h ouvrées | Non repris ici | [CGV Travaux.com](https://www.travaux.com/assets/fr_FR/CGV-Travaux-Instapro-Fevrier-2025-VF.pdf) |
 
-Les deux dernières lignes viennent de notre [baromètre du prix des leads](/blog/barometre-prix-leads-2026), dont les pages ont été lues le 01/12/2026 et non relues le 04/12/2026. Elles ne sont pas notées : ce sont des plateformes de mise en relation, pas des fournisseurs de leads exclusifs. Deux autres sites qui vendent des leads toiture n'ont pas pu être lus le 04/12/2026 (page vide ou connexion refusée) : AM Performances et Spotinleads. Leurs conditions sont donc non vérifiables à cette date, et ils ne sont pas notés.
+Les deux dernières lignes viennent de notre [baromètre du prix des leads](/blog/barometre-prix-leads-2026), relues le 02/01/2027. Elles ne sont pas notées : ce sont des plateformes de mise en relation, pas des fournisseurs de leads exclusifs. Deux autres sites qui vendent des leads toiture n'ont pas pu être lus le 04/12/2026 (page vide ou connexion refusée) : AM Performances et Spotinleads. Leurs conditions sont donc non vérifiables à cette date, et ils ne sont pas notés.
 
 ## Les notes, critère par critère
 
@@ -80,15 +81,15 @@ Les deux dernières lignes viennent de notre [baromètre du prix des leads](/blo
 | Leads Power | 1 | 0 | 1 | ½ | 1 | 0 | 1 | **4,5** |
 | Ads Revolution | 1 | 1 | ½ | 0 | 1 | 0 | 1 | **4,5** |
 | ONE ONLINE | 1 | 0 | 1 | 0 | 1 | ½ | 1 | **4,5** |
-| Sunleads | 1 | 0 | ½ | ½ | 1 | 0 | 1 | **4** |
+| Sunleads | 1 | 0 | ½ | ½ | 1 | ½ | 1 | **4,5** |
 | Leadcall | 1 | 1 | 0 | 0 | 0 | 0 | 1 | **3** |
 | Vos Travaux Réno | ½ | 0 | 0 | 0 | 0 | 0 | 0 | **0,5** |
 
 Quatre précisions sur ces notes.
 
-- **Le demi-point d'écart avec LeadEnergie vient du minimum** : sa page décrit un test avec un plafond par jour, sans chiffre minimum écrit ; Kairn écrit « dès 10 contacts ». Sur le prix d'entrée, LeadEnergie est devant : à partir de 25 € HT par lead accepté, contre 30 € HT chez Kairn ; et LeadEnergie retire de la facture les leads hors critères signalés sous 48 h, quand Kairn remplace les doublons et les hors zone.
+- **Le demi-point d'écart avec LeadEnergie vient du minimum** : sa page décrit un pack test de moins de 50 leads avec un plafond par jour, sans chiffre minimum écrit ; Kairn écrit « dès 10 contacts ». Sur le prix d'entrée, LeadEnergie est devant : à partir de 25 € HT par lead accepté, contre 30 € HT chez Kairn ; et LeadEnergie retire de la facture les leads hors critères signalés sous 48 h, quand Kairn remplace les doublons et les hors zone.
 - **Les deux offres ne visent pas le même chantier.** La page lue de LeadEnergie porte sur l'isolation de toiture (sarking), avec la question « toiture à refaire ou non ». Nous n'avons pas trouvé chez LeadEnergie de page dédiée à la couverture seule. Si vous cherchez des réfections, des fuites ou de la zinguerie sans isolation, la comparaison utile commence à la ligne de Kairn.
-- **Sur la preuve**, Kairn et LeadEnergie ont 1 point : la preuve de la demande (date, source, case cochée qui nomme votre entreprise) arrive avec le lead. ONE ONLINE a ½ point : sa fiche offre écrit une preuve « conservée et transmise sur demande », sa FAQ une preuve « jointe à chaque lead ».
+- **Sur la preuve**, Kairn et LeadEnergie ont 1 point : la preuve de la demande (date, source, case cochée qui nomme votre entreprise) arrive avec le lead. ONE ONLINE a ½ point : sa fiche offre écrit une preuve « conservée et transmise sur demande », sa FAQ une preuve « jointe à chaque lead ». Sunleads a ½ point : sa FAQ écrit un consentement horodaté et une traçabilité des sources, sans dire que la preuve est jointe.
 - **Un demi-point dépend de la façon de noter.** Ads Revolution écrit une « offre d'essai sans engagement » mais ne dit pas si la suite est un abonnement : ½. Sunleads conseille un pilote sans en donner la taille : ½. Changez le poids d'un critère, l'ordre change.
 
 ## Fiche courte par fournisseur
@@ -158,7 +159,7 @@ L'écart entre deux leads exclusifs compte moins que l'écart entre un lead que 
 
 ## Sources
 
-Pages lues le 04/12/2026 :
+Pages lues le 02/01/2027 :
 
 - [LeadEnergie, leads isolation de toiture](https://leadenergie.fr/leads-isolation-toiture)
 - [BATI LEADS, leads couvreur](https://bati-leads.fr/leads-couvreur) et [tarifs](https://bati-leads.fr/tarifs)
@@ -171,7 +172,7 @@ Pages lues le 04/12/2026 :
 
 Non lisibles le 04/12/2026 (non vérifiables à cette date) : AM Performances, page leads couvreurs et étanchéité ; Spotinleads, page leads toiture.
 
-Pages lues le 01/12/2026 pour notre [baromètre du prix des leads](/blog/barometre-prix-leads-2026) :
+Pages relues le 02/01/2027 pour notre [baromètre du prix des leads](/blog/barometre-prix-leads-2026) :
 
 - [Habitatpresto Pro, conditions générales de vente](https://www.habitatpresto.com/pro/conditions-generales-vente)
 - [Travaux.com, CGV pro de février 2025](https://www.travaux.com/assets/fr_FR/CGV-Travaux-Instapro-Fevrier-2025-VF.pdf)

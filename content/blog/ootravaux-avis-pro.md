@@ -4,12 +4,13 @@ seoTitle: "Ootravaux avis pro : prix, contrat Solocal et résiliation"
 description: "Ootravaux côté artisan : une demande partagée à 4 pros, réservée aux clients Solocal, prix non public, engagement de 12 à 48 mois. Les clauses et le calcul."
 category: acquisition
 datePublished: "2026-11-28"
+dateModified: "2027-01-02"
 cover:
   big: "4 pros"
   caption: "au plus reçoivent la même demande de devis Ootravaux (conditions de parution du 09/02/2026)"
 servicePage: /leads
 ctaTitle: "Vous voulez des contacts sans abonnement annuel ?"
-ctaText: "Kairn paie la publicité et vous envoie des particuliers qui ont demandé à être rappelés, chaque contact à vous seul : 28 € HT en pompe à chaleur (25 € HT dès 100 leads), 27 € HT en isolation par l'extérieur, 35 € HT en photovoltaïque. Dès 10 contacts, sans abonnement ni engagement. Preuve de consentement jointe à chaque contact."
+ctaText: "Kairn paie la publicité et vous envoie des particuliers qui ont demandé à être rappelés, chaque contact à vous seul : 28 € HT en pompe à chaleur, 27 € HT en isolation par l'extérieur (25 € HT à la première commande pour les deux), 35 € HT en photovoltaïque. Dès 10 contacts, sans abonnement ni engagement. Preuve de consentement jointe à chaque contact."
 related:
   - travaux-com-avis-pro
   - habitatpresto-avis-pro
@@ -120,9 +121,9 @@ Ce qui compte pour un acheteur :
 
 ## Ce que disent les avis
 
-Il n'existe presque aucun avis public sur Ootravaux côté pro. Sa page [Trustpilot](https://fr.trustpilot.com/review/ootravaux.fr), revendiquée en avril 2021, n'affichait **aucun avis** le 28/11/2026. Les avis publiés sur ootravaux.fr portent sur les artisans, pas sur la plateforme.
+Il n'existe presque aucun avis public sur Ootravaux côté pro. Sa page [Trustpilot](https://fr.trustpilot.com/review/ootravaux.fr), revendiquée en avril 2021, n'affichait **aucun avis** le 28/11/2026 (page non vérifiable le 02/01/2027). Les avis publiés sur ootravaux.fr portent sur les artisans, pas sur la plateforme.
 
-La fiche [Trustpilot de Solocal](https://fr.trustpilot.com/review/solocal.com) (lue le 28/11/2026) affiche **4,3 sur 5 pour 12 535 avis**, avec une répartition très tranchée : **60 % de 5 étoiles et 32 % de 1 étoile**, presque rien entre les deux. Les 8 avis les plus récents, tous du 27/11/2026, notent surtout l'appel du conseiller commercial (écoute, patience), au moment de la vente. Les avis négatifs reviennent sur les mêmes sujets :
+La fiche [Trustpilot de Solocal](https://fr.trustpilot.com/review/solocal.com) (lue le 28/11/2026, page non vérifiable le 02/01/2027) affiche **4,3 sur 5 pour 12 535 avis**, avec une répartition très tranchée : **60 % de 5 étoiles et 32 % de 1 étoile**, presque rien entre les deux. Les 8 avis les plus récents, tous du 27/11/2026, notent surtout l'appel du conseiller commercial (écoute, patience), au moment de la vente. Les avis négatifs reviennent sur les mêmes sujets :
 
 - engagements longs et reconduction tacite, difficile à arrêter ;
 - écart entre ce qui a été dit au téléphone et la durée écrite au contrat ;
@@ -167,7 +168,7 @@ Les autres questions à poser à tout vendeur de contacts sont réunies dans [12
 | Ootravaux (Solocal) | Abonnement Solocal, prix non public | 4 pros au plus, plus d'autres numéros PagesJaunes | 12 à 48 mois pour MyConnect | Classement lié à l'offre payée, volume non garanti |
 | [Habitatpresto Pro](/blog/habitatpresto-avis-pro) | Abonnement mensuel | 5 professionnels | 6 ou 12 mois | Prix non public |
 | [Travaux.com](/blog/travaux-com-avis-pro) | Au contact, si le particulier vous choisit | Plusieurs pros | Sans durée | Prix variable, concurrence |
-| [Effy Projets Qualifiés](/blog/effy-pro-avis-partenaire) | Par projet, dès 39 € HT | 3 partenaires au plus | 30 jours de préavis | Réservé aux RGE, conditions particulières non publiques |
+| [Effy Projets Qualifiés](/blog/effy-pro-avis-partenaire) | Par projet, dès 40 € HT | 3 partenaires au plus | 30 jours de préavis | RGE exigé pour les travaux aidés, conditions particulières non publiques |
 | Leads exclusifs (dont Kairn) | Au contact | Un seul professionnel | Aucun | Ticket d'entrée |
 | Fiche Google, prescripteurs | Votre temps | Aucun | Aucun | Volume lent à construire |
 
@@ -180,11 +181,11 @@ Kairn est une autre façon d'acheter des contacts, utile si vous ne voulez ni en
 Kairn paie la publicité (Meta, dans votre zone) et vous envoie des particuliers qui ont demandé à être rappelés. Les conditions, telles qu'elles sont publiées sur la page [leads exclusifs](/leads) :
 
 - **chaque contact est envoyé à un seul professionnel** : personne d'autre ne le rappelle de la part de Kairn ;
-- **vous payez au contact** : 28 € HT en [pompe à chaleur](/leads-pompe-a-chaleur) (25 € HT dès 100 leads), 27 € HT en [isolation par l'extérieur](/leads-isolation-thermique-exterieur), 35 € HT en [photovoltaïque](/leads-panneaux-solaires) ; les autres thématiques sont sur devis ;
+- **vous payez au contact** : 28 € HT en [pompe à chaleur](/leads-pompe-a-chaleur) (25 € HT à la première commande ou dès 100 leads), 27 € HT en [isolation par l'extérieur](/leads-isolation-thermique-exterieur) (25 € HT à la première commande), 35 € HT en [photovoltaïque](/leads-panneaux-solaires), 25 € HT pour les [combles](/leads-isolation-combles) (23 € HT à la première commande) et les [fenêtres](/leads-fenetres-menuiserie), 30 € HT en [toiture](/leads-toiture) ; les autres thématiques (courtage, assurance) sont sur devis ;
 - **test possible dès 10 contacts, sans abonnement ni engagement** : vous arrêtez quand vous voulez ;
 - un contact en doublon ou hors zone que vous signalez est remplacé après vérification.
 
-Ce que Kairn ne fait pas : Kairn ne vous donne pas de fiche d'annuaire ni de visibilité durable, et ne garantit ni chantiers ni ventes. Votre taux de signature dépend de votre rappel, de votre devis et de votre zone. Le ticket d'entrée est réel : un test de 10 contacts en pompe à chaleur représente 280 € HT.
+Ce que Kairn ne fait pas : Kairn ne vous donne pas de fiche d'annuaire ni de visibilité durable, et ne garantit ni chantiers ni ventes. Votre taux de signature dépend de votre rappel, de votre devis et de votre zone. Le ticket d'entrée est réel : un test de 10 contacts en pompe à chaleur représente 250 € HT à la première commande.
 
 Si le calcul penche vers les contacts au volume, vous pouvez [commander vos premiers contacts](/commander). Quelle que soit la source, le premier appel décide de la suite : voici [comment rappeler un lead de rénovation](/blog/rappeler-un-lead-renovation).
 

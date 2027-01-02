@@ -4,6 +4,7 @@ seoTitle: "Devenir partenaire IZI by EDF : conditions, paiement, avis pro"
 description: "IZI by EDF ne vend pas de contacts : il sous-traite la pose. RGE ou IRVE, visite payée, forfait, règlement à 15 jours. Ce qu'il faut vérifier avant de signer."
 category: acquisition
 datePublished: "2026-12-20"
+dateModified: "2027-01-02"
 cover:
   big: "15 jours"
   caption: "après la facture : le délai de règlement qu'IZI by EDF annonce à ses artisans partenaires"
@@ -112,7 +113,7 @@ Les autres règles qui vous concernent :
 
 Nous n'avons trouvé **aucun avis public d'artisans partenaires** sur leur relation avec IZI by EDF (recherches du 20/12/2026 sur les sites d'avis et les forums). Les avis disponibles sont ceux des clients particuliers, et ils parlent aussi de vous : c'est votre pose qui est notée sous le nom d'IZI.
 
-Sur [Trustpilot](https://fr.trustpilot.com/review/izi-by-edf.fr) (page lue le 20/12/2026), IZI by EDF affiche une note de 4,7 sur 5 pour 16 457 avis, dont 3 805 sur les 12 derniers mois. Répartition : 83 % de 5 étoiles, 10 % de 4 étoiles, 1 % de 3 étoiles, 1 % de 2 étoiles et 5 % de 1 étoile. L'entreprise répond à 98 % des avis négatifs.
+Sur [Trustpilot](https://fr.trustpilot.com/review/izi-by-edf.fr) (page lue le 20/12/2026, non vérifiable le 02/01/2027), IZI by EDF affiche une note de 4,7 sur 5 pour 16 457 avis, dont 3 805 sur les 12 derniers mois. Répartition : 83 % de 5 étoiles, 10 % de 4 étoiles, 1 % de 3 étoiles, 1 % de 2 étoiles et 5 % de 1 étoile. L'entreprise répond à 98 % des avis négatifs.
 
 Les avis négatifs récents tournent autour de trois sujets : les délais et la coordination (dossier à refaire, pose repoussée de plusieurs mois), les interventions inachevées (technicien parti sans vérifier le chauffage) et le suivi après la pose (borne en panne sans retour). Sur un forum de propriétaires de voitures électriques ([automobile-propre](https://forums.automobile-propre.com/topic/avis-sur-devis-installation-borne-izi-by-edf-37552/), lu le 20/12/2026), des particuliers reprochent qu'un devis soit fait par IZI et la pose par un sous-traitant.
 
@@ -157,7 +158,7 @@ Trois éléments ne rentrent pas dans le tableau mais pèsent lourd :
 | Source | Comment vous êtes payé ou payez | Qui signe le client | Point fort | Point faible |
 |---|---|---|---|---|
 | IZI by EDF (sous-traitance) | IZI vous paie visite et pose au forfait | IZI | Aucun coût d'acquisition, administratif et aides pris en charge, règlement à 15 jours | Forfait non public, client qui n'est pas le vôtre, entrée selon les besoins d'IZI |
-| [Effy Pro](/blog/effy-pro-avis-partenaire) | Vous payez le projet, dès 39 € HT | Vous | Gestion des primes CEE | Projet partagé entre 3 partenaires au plus |
+| [Effy Pro](/blog/effy-pro-avis-partenaire) | Vous payez le projet, dès 40 € HT | Vous | Gestion des primes CEE | Projet partagé entre 3 partenaires au plus |
 | [Habitatpresto Pro](/blog/habitatpresto-avis-pro) | Abonnement mensuel | Vous | Tous métiers du bâtiment | Contacts partagés, engagement de durée |
 | Leads exclusifs (dont Kairn) | Vous payez au contact | Vous | Pas de concurrence sur le contact, vous gardez la marge | Ticket d'entrée, pas de gestion des aides |
 | Fiche Google, prescripteurs | Votre temps | Vous | Coût le plus bas | Volume lent à construire |

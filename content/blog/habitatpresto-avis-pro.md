@@ -4,12 +4,13 @@ seoTitle: "Habitatpresto avis pro : contrat, prix, avis d'artisans (2026)"
 description: "Habitatpresto côté artisan : abonnement de 6 ou 12 mois, demande transmise à 5 pros, prix non public. Les CGV, les avis et le calcul à faire avant de signer."
 category: acquisition
 datePublished: "2026-11-22"
+dateModified: "2027-01-02"
 cover:
   big: "5 pros"
   caption: "reçoivent les coordonnées d'une même demande de devis (CGV Habitatpresto Pro)"
 servicePage: /leads
 ctaTitle: "Vous préférez payer au contact plutôt qu'au mois ?"
-ctaText: "Kairn paie la publicité et vous envoie des particuliers qui ont demandé à être rappelés, chaque contact à vous seul : 28 € HT en pompe à chaleur (25 € HT dès 100 leads), 27 € HT en isolation par l'extérieur, 35 € HT en photovoltaïque. Dès 10 contacts, sans abonnement ni engagement. Preuve de consentement jointe à chaque contact."
+ctaText: "Kairn paie la publicité et vous envoie des particuliers qui ont demandé à être rappelés, chaque contact à vous seul : 28 € HT en pompe à chaleur, 27 € HT en isolation par l'extérieur (25 € HT à la première commande pour les deux), 35 € HT en photovoltaïque. Dès 10 contacts, sans abonnement ni engagement. Preuve de consentement jointe à chaque contact."
 related:
   - lead-exclusif-ou-mutualise
   - fournisseur-de-leads-comment-choisir
@@ -100,7 +101,7 @@ Nous avons lu trois sources d'avis publiques le 22/11/2026. Elles mélangent sou
 
 | Source | Note et volume lus | Ce qu'on y lit |
 |---|---|---|
-| [Trustpilot](https://fr.trustpilot.com/review/www.habitatpresto.com) | 4,4 sur 5, 2 060 avis ; 67 % de 5 étoiles, 20 % de 1 étoile ; réponse à 96 % des avis négatifs | Surtout des particuliers satisfaits de la mise en relation ; parmi les avis négatifs, des pros qui jugent les demandes inadaptées ou injoignables |
+| [Trustpilot](https://fr.trustpilot.com/review/www.habitatpresto.com) (page non vérifiable le 02/01/2027) | 4,4 sur 5, 2 060 avis ; 67 % de 5 étoiles, 20 % de 1 étoile ; réponse à 96 % des avis négatifs | Surtout des particuliers satisfaits de la mise en relation ; parmi les avis négatifs, des pros qui jugent les demandes inadaptées ou injoignables |
 | [Custplace](https://fr.custplace.com/devispresto) | 4 sur 5, 1 025 avis ; 72 % d'avis avec réponse de la marque | Les avis récents de professionnels sont majoritairement négatifs, avec quelques avis positifs de pros qui disent avoir rempli leur planning |
 | [Forum Que Choisir, fil « Habitat Presto »](https://forum.quechoisir.org/habitat-presto-t152449-10.html) | Messages de 2020 à 2024, surtout d'artisans et d'auto-entrepreneurs | Litiges sur l'engagement et la résiliation ; un participant signale aussi des clients reçus dès les premières semaines |
 
@@ -176,11 +177,11 @@ Kairn est une autre façon d'acheter des contacts, utile surtout si vous travail
 Kairn paie la publicité (Meta, dans votre zone) et vous envoie des particuliers qui ont demandé à être rappelés. Les conditions, telles qu'elles sont publiées sur la page [leads exclusifs](/leads) :
 
 - **chaque contact est envoyé à un seul professionnel** : vous n'êtes pas en concurrence avec d'autres acheteurs sur ce contact ;
-- **vous payez au contact** : 28 € HT en [pompe à chaleur](/leads-pompe-a-chaleur) (25 € HT dès 100 leads), 27 € HT en [isolation par l'extérieur](/leads-isolation-thermique-exterieur), 35 € HT en [photovoltaïque](/leads-panneaux-solaires) , 25 € HT pour les combles (23 € HT à la première commande) et les [fenêtres](/leads-fenetres-menuiserie), 30 € HT en [toiture](/leads-toiture) ; les autres thématiques (courtage, assurance) sont sur devis ;
+- **vous payez au contact** : 28 € HT en [pompe à chaleur](/leads-pompe-a-chaleur) (25 € HT à la première commande ou dès 100 leads), 27 € HT en [isolation par l'extérieur](/leads-isolation-thermique-exterieur) (25 € HT à la première commande), 35 € HT en [photovoltaïque](/leads-panneaux-solaires), 25 € HT pour les combles (23 € HT à la première commande) et les [fenêtres](/leads-fenetres-menuiserie), 30 € HT en [toiture](/leads-toiture) ; les autres thématiques (courtage, assurance) sont sur devis ;
 - **test possible dès 10 contacts, sans abonnement ni engagement** : vous arrêtez quand vous voulez ;
 - un contact en doublon ou hors zone que vous signalez est remplacé après vérification.
 
-Ce que Kairn ne fait pas : Kairn ne garantit ni chantiers ni ventes. Votre taux de signature dépend de votre rappel, de votre devis et de votre zone. Le ticket d'entrée est aussi réel : un test de 10 contacts en pompe à chaleur représente 280 € HT. Et Kairn ne couvre pas tous les métiers : pour un plombier, un peintre ou un électricien en petits travaux, une plateforme généraliste ou votre fiche Google seront plus adaptées.
+Ce que Kairn ne fait pas : Kairn ne garantit ni chantiers ni ventes. Votre taux de signature dépend de votre rappel, de votre devis et de votre zone. Le ticket d'entrée est aussi réel : un test de 10 contacts en pompe à chaleur représente 250 € HT à la première commande. Et Kairn ne couvre pas tous les métiers : pour un plombier, un peintre ou un électricien en petits travaux, une plateforme généraliste ou votre fiche Google seront plus adaptées.
 
 Avant de choisir entre un abonnement et des contacts exclusifs, faites le même calcul pour les deux dans le [calculateur](/calculateur-cout-par-chantier). Si le résultat penche vers les contacts exclusifs, vous pouvez [commander vos premiers contacts](/commander). Et quelle que soit la source, le premier rappel décide de la suite : voici [comment rappeler un lead de rénovation](/blog/rappeler-un-lead-renovation).
 
@@ -199,4 +200,4 @@ Avant de choisir entre un abonnement et des contacts exclusifs, faites le même 
 - [Trustpilot, page Habitatpresto](https://fr.trustpilot.com/review/www.habitatpresto.com), lue le 22/11/2026.
 - [Custplace, page Habitatpresto](https://fr.custplace.com/devispresto), lue le 22/11/2026.
 - [Forum Que Choisir, fil « Habitat Presto »](https://forum.quechoisir.org/habitat-presto-t152449-10.html), lu le 22/11/2026.
-- Les chiffres des exemples (abonnement, frais, visites, chantiers signés) sont des illustrations, pas des tarifs ni des moyennes. Les prix Kairn sont ceux de son offre en vigueur au 22/11/2026.
+- Les chiffres des exemples (abonnement, frais, visites, chantiers signés) sont des illustrations, pas des tarifs ni des moyennes. Les prix Kairn sont ceux de son offre en vigueur au 02/01/2027.
