@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { METIERS } from './crm-db.js';
 
 // Qualification pendant l'appel (Ugo, 02/01/2027) : des boutons, chaque clic s'enregistre tout seul.
-// Colonnes : supabase/2027-01-02-crm-qualification.sql. Les activités sont les « métiers » de la fiche.
+// Colonnes : supabase/2027-01-02-crm-qualification.sql et -prix.sql. Les activités sont les « métiers » de la fiche.
 const ACTIVITES = { ITE: 'ITE', PAC: 'PAC', COMBLES: 'ISO', TOITURE: 'Couverture', AUTRE: 'Autre' };
 const QUANTITES = [10, 20, 30, 50, 100];
 const nom = (k) => ACTIVITES[k] || METIERS[k] || k;
@@ -22,6 +22,8 @@ function Case({ valeur, montre = valeur, lire, enregistrer, ...props }) {
     onChange={(e) => { const texte = e.target.value; setBrouillon(texte); clearTimeout(attente.current?.minuteur); attente.current = { texte, minuteur: setTimeout(vider, 800) }; }} />;
 }
 const enNombre = (t) => Number(t.replace(/\D/g, '').slice(0, 6)) || null;
+// « 35 », « 35,50 € » ou « 35.5 » ; la base garde deux décimales.
+const enPrix = (t) => { const n = parseFloat(t.replace(/\s/g, '').replace(',', '.')); return n >= 0.01 && n < 1e6 ? Math.round(n * 100) / 100 : null; };
 const enTexte = (t) => t.trim() || null;
 
 const Puce = ({ on, ...props }) => <button type="button" aria-pressed={on} className={`cr-puce${on ? ' is-on' : ''}`} {...props} />;
@@ -78,6 +80,10 @@ export function Qualification({ contact, crm }) {
       </div>
       {c.achete_leads && <div className="cr-q"><p>Combien en prend-il par mois ?</p>
         <Quantite titre="Leads achetés par mois" valeur={c.leads_actuels_mois} enregistrer={(v) => enregistrer({ leads_actuels_mois: v })} />
+      </div>}
+      {c.achete_leads && <div className="cr-q cr-q-deux">
+        <label><span>À quel prix le lead ?</span><Case inputMode="decimal" placeholder="Prix en €" valeur={c.prix_lead_actuel} montre={c.prix_lead_actuel == null ? null : `${String(c.prix_lead_actuel).replace('.', ',')} €`} lire={enPrix} enregistrer={(v) => enregistrer({ prix_lead_actuel: v })} /></label>
+        <label><span>Chez qui ?</span><Case placeholder="Fournisseur" valeur={c.fournisseur_leads} lire={enTexte} enregistrer={(v) => enregistrer({ fournisseur_leads: v })} /></label>
       </div>}
       <div className="cr-q"><p>Quels leads veut-il ?</p>
         <div className="cr-puces">{choix(c.metiers, Object.keys(voulus)).map((k) => <Puce key={k} on={k in voulus} onClick={() => vouloir(k)}>{nom(k)}</Puce>)}</div>

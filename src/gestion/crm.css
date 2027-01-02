@@ -134,10 +134,12 @@
 /* Qualification pendant l'appel (02/01/2027) */
 .v2 .cr-qualif h2 { font-size: 17px; font-weight: 600; }
 .v2 .cr-q { margin-top: 18px; }
-.v2 .cr-q > p { margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.v2 .cr-q > p, .v2 .cr-q-deux span { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
 .v2 .cr-q input { min-height: 38px; padding: 0 12px; border: 1px solid #D3DAE8; border-radius: 10px; background: #fff; font: 16px var(--font); color: var(--ink); }
 .v2 .cr-q input:focus { outline: none; border-color: #3B82F6; box-shadow: 0 0 0 3px rgba(59,130,246,.15); }
 .v2 .cr-q-nombre { width: 136px; }
+.v2 .cr-q-deux { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; max-width: 520px; align-items: end; }
+.v2 .cr-q-deux input { width: 100%; }
 .v2 .cr-q-texte { width: 100%; max-width: 420px; margin-top: 10px; }
 .v2 .cr-q-ligne { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px 12px; align-items: center; }
 .v2 .cr-q-ligne + .cr-q-ligne { margin-top: 10px; }
